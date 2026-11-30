@@ -1854,12 +1854,13 @@
   opacity: 0.92;
 }
 
-/* Broad diagonal folds: alternating highlight / shadow bands, blurred into drapes */
+/* Broad diagonal folds: alternating highlight / shadow bands (the gradients are already soft).
+   No CSS blur and only a small overhang: these layers animate forever and up to three silk
+   backdrops (loader, envelope, home hero) are alive at once — a blur on a 180%-of-screen layer
+   at 3× DPR ran phones out of GPU memory during the opening card → loader hand-off (tab crash). */
 .loading-screen__silk-fold {
   position: absolute;
-  inset: -40%;
-  filter: blur(28px);
-  will-change: transform;
+  inset: -12%;
 }
 
 .loading-screen__silk-fold--a {
@@ -1899,17 +1900,16 @@
 /* Satin sheen: a narrow band of light gliding across the fabric */
 .loading-screen__silk-sheen {
   position: absolute;
-  inset: -20%;
+  inset: 0;
   background: linear-gradient(
     105deg,
-    transparent 38%,
-    rgb(255 255 255 / 0%) 44%,
+    transparent 36%,
+    rgb(255 255 255 / 0%) 42%,
     rgb(255 255 255 / 55%) 50%,
-    rgb(255 255 255 / 0%) 56%,
-    transparent 62%
+    rgb(255 255 255 / 0%) 58%,
+    transparent 64%
   );
   background-size: 250% 100%;
-  filter: blur(14px);
   mix-blend-mode: soft-light;
   animation: ls-silk-sheen 9s ease-in-out infinite;
 }

@@ -183,7 +183,10 @@ export function InvitationPage({ sponsorsList, showEntourage = true }: Invitatio
       setMainMounted(true)
       return
     }
-    if (!loaderStarted) return
+    // Wait until the opening card's doors have fully opened: mounting every section mid-swing
+    // (Safari has no requestIdleCallback, so it used to land ~400ms into the 3D door animation)
+    // piled the whole page on top of the card + loader and crashed phone tabs
+    if (!loaderStarted || openingCardVisible) return
     let idle = 0
     const timer = window.setTimeout(() => {
       if ("requestIdleCallback" in window) {
@@ -196,7 +199,7 @@ export function InvitationPage({ sponsorsList, showEntourage = true }: Invitatio
       window.clearTimeout(timer)
       if (idle) window.cancelIdleCallback(idle)
     }
-  }, [appState, loaderStarted, mainMounted])
+  }, [appState, loaderStarted, mainMounted, openingCardVisible])
 
   const handleOpeningCardOpenStart = useCallback(() => setLoaderStarted(true), [])
   const handleOpeningCardOpened = useCallback(() => setOpeningCardVisible(false), [])

@@ -185,7 +185,7 @@ const ATTIRE = {
 
   entourage: {
     title: "Entourage",
-    image: "/Details/entourage.png",
+    image: "",
     dressCode: "Classic Filipino",
     palette: [
       { name: "Fuchsia Pink", hex: "#D6337A" },
@@ -213,7 +213,7 @@ const ATTIRE = {
 
   family: {
     title: "Family",
-    image: "/Details/Family.png",
+    image: "",
     dressCode: "Formal Attire",
     palette: [] as AttireColor[],
     note: "",
@@ -247,7 +247,7 @@ const ATTIRE = {
 
   guests: {
     title: "Wedding Guests",
-    image: "/Details/reviseGuestAttire.png",
+    image: "",
     dressCode: "Summer Palette",
     palette: DRESS_CODE_PALETTE,
     note: "Ladies, choose a floor-length dress in green, yellow, or orange from our summer palette.",
@@ -339,12 +339,12 @@ const DECOR = {
   cornerTopRight: "/deco/top-right.png",
   cornerBottomLeft: "/deco/bottom-left.png",
   cornerBottomRight: "/deco/bottom-right.png",
-  cornerOverlayTopLeft: "/deco/ivory-peach-v1/top-left-corner.png", // floral corner layered over the top vines (loader + envelope)
-  cornerOverlayTopRight: "/deco/ivory-peach-v1/top-right-corner.png",
+  cornerOverlayTopLeft: "", // floral corner layered over the top vines (loader + envelope)
+  cornerOverlayTopRight: "",
   headerOrnament:  "/deco/bottom.png", // small sprig above titles
   footerVine: "/deco/bottom.png", // long vine at section ends
-  sideLeft: "/deco/ivory-peach-v1/side-left.png", // love story side sprigs
-  sideRight: "/deco/ivory-peach-v1/side-right.png",
+  sideLeft: "", // love story side sprigs
+  sideRight: "",
 }
 
 // The four corners as one set
@@ -467,7 +467,7 @@ export const siteConfig = {
     // couple / wedding / ceremony; corners from `cornerDecos` below; headline from `headline`
     poster: {
       // Couple photo with a transparent background, shown in the middle (PNG/WebP; "" to hide)
-      coupleImage: "/Details/new-couple.png",
+      coupleImage: "",
       kicker: "Together with their families", // small line above "Save the Date" ("" to hide)
       // Short lines either side of the couple, one entry per line ([] to hide a side)
       sideLeft: ["Two hearts", "One love", "Forever"],
@@ -517,9 +517,6 @@ export const siteConfig = {
     coupleNameImage: BRAND.coupleNameImage,
     // Shown in the three date cards (Month / Day / Year), left to right (display: "photos")
     photos: [
-      "/box/box (1).webp",
-      "/box/box (2).webp",
-      "/box/box (3).webp",
     ],
     dateLabels: ["Month", "Day", "Year"],
     // Plain mode invitation card — classic invitation wording around the couple's names ("" to hide a line)
@@ -635,7 +632,7 @@ export const siteConfig = {
     // YouTube video ID or full link (youtu.be/…, watch?v=…, /shorts/…, /embed/…)
     youtubeId: "poC3qotRpO4",
     // Cover image shown before the video plays
-    thumbnail: "/desktop-background/couple (19).webp",
+    thumbnail: "",
     thumbnailAlt: `${COUPLE_LABEL} — video cover`,
     playLabel: "Play our video",
   },
@@ -679,7 +676,7 @@ chapters: [
   {
     date: "How We Met",
     title: "Crossing Paths",
-    image: "/mobile-background/couple (1).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -689,7 +686,7 @@ chapters: [
   {
     date: "How We Met",
     title: "“Master”",
-    image: "/mobile-background/couple (2).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -699,7 +696,7 @@ chapters: [
   {
     date: "How We Met",
     title: "A Simple Kumustahan",
-    image: "/mobile-background/couple (3).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -709,7 +706,7 @@ chapters: [
   {
     date: "How We Met",
     title: "In the Right Time",
-    image: "/mobile-background/couple (4).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -720,7 +717,7 @@ chapters: [
   {
     date: "September 3, 2026 · Baguio City",
     title: "The Proposal",
-    image: "/mobile-background/couple (5).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -730,7 +727,7 @@ chapters: [
   {
     date: "The Proposal",
     title: "A Prayer in the Chapel",
-    image: "/mobile-background/couple (6).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -740,7 +737,7 @@ chapters: [
   {
     date: "The Proposal",
     title: "A Faith Rekindled",
-    image: "/mobile-background/couple (7).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -750,7 +747,7 @@ chapters: [
   {
     date: "The Proposal",
     title: "Before the Altar",
-    image: "/mobile-background/couple (8).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -761,7 +758,7 @@ chapters: [
   {
     date: "Our Story",
     title: "Like a Novel",
-    image: "/mobile-background/couple (9).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -771,7 +768,7 @@ chapters: [
   {
     date: "Our Story",
     title: "Our Forever",
-    image: "/mobile-background/couple (10).webp",
+    image: "",
     imageAlt: "{groom} and {bride} together",
     imagePosition: "center 28%",
     paragraphs: [
@@ -866,10 +863,6 @@ chapters: [
       description: "A few thoughtful notes to help everyone enjoy our celebration.",
       // Small photos that take turns above the "Gentle Reminders" title (files in /public/box)
       images: [
-        "/box/box (1).png",
-        "/box/box (2).png",
-        "/box/box (3).png",
-        "/box/box (4).png",
       ],
       // Keep this to the 3 most important notes — everything else lives in the FAQ (faq.items)
       // showPalette: shows the dress code palette after the first paragraph
@@ -1465,7 +1458,7 @@ chapters: [
     // {couple} → "Groom & Bride" nicknames. "" hides a line or image.
     qrCard: {
       coupleNameImage: BRAND.coupleNameImage, // unused: the card sets the names in type like the loader
-      coupleImage: "/Details/new-couple.png", // couple illustration beside the text
+      coupleImage: "", // couple illustration beside the text
       eyebrow: "The wedding of",
       title: "Find Your Table",
       script: "please be seated",
@@ -1758,13 +1751,13 @@ chapters: [
       ninang: {
         label: "Ninang",
         description: "Long gown in the shade of silver gray.",
-        image: "/Details/Ninang.png",
+        image: "",
         palette: ["#CDD2D8", "#C0C0C0", "#A9A9A9", "#969090", "#8C8686"],
       },
       ninong: {
         label: "Ninong",
         description: "Barong Tagalog and black slacks.",
-        image: "/Details/Ninong.png",
+        image: "",
         palette: ["#89A9CD", "#B6CAE0", "#E1E4E9"],
       },
     },
@@ -1773,13 +1766,13 @@ chapters: [
       bridesmaid: {
         label: "Bridesmaids",
         description: "Long gown that suits our color motif.",
-        image: "/Details/bridesmaid.png",
+        image: "",
         palette: ["#B4A3D4", "#C8A2C8"],
       },
       groomsmen: {
         label: "Groomsmen",
         description: "Long sleeve Barong Tagalog and black slacks.",
-        image: "/Details/Groomsmen.png",
+        image: "",
         palette: ["#89A9CD", "#B6CAE0", "#E1E4E9"],
       },
     },
@@ -1787,7 +1780,7 @@ chapters: [
       title: "Guests",
       label: "Guests",
       description: "Casual attire: Whimsical Spring.",
-      image: "/Details/guest.png",
+      image: "",
       palette: ["#436183", "#7499C3", "#C5D3E3", "#A1B5CB", "#E2E9F2"],
     },
     paletteNote:
@@ -1927,7 +1920,7 @@ Sa loob ng isang taon na pagmamahalan, sa wakas magaganap o mangyayari na ang am
   snapShare: {
     googleDriveLink:
       "https://weduploader.com/upload/x2kqPwdYOMbQ5Dto?utm_source=site&utm_medium=qrcode&utm_campaign=dashboard&utm_content=x2kqPwdYOMbQ5Dto",
-    albumQR: "/QR/AlbumQR.png",
+    albumQR: "",
     hashtag: HASHTAGS,
     instructions: "Please scan this QR Code and upload the photos and videos you have taken during our wedding reception. We are delighted to see your snaps too!",
     title: "Snap and Share",
@@ -1942,9 +1935,6 @@ Sa loob ng isang taon na pagmamahalan, sa wakas magaganap o mangyayari na ang am
       caption: "Share your snapshots to be featured in our keepsake gallery.",
       // 3 portrait photos: one tall feature on the left, two stacked on the right
       images: [
-        "/mobile-background/couple (1).webp",
-        "/mobile-background/couple (2).webp",
-        "/mobile-background/couple (12).webp",
       ],
     },
     website: {
@@ -1987,9 +1977,6 @@ Sa loob ng isang taon na pagmamahalan, sa wakas magaganap o mangyayari na ang am
     puhon: {
       show: true,
       images: [
-        "/desktop-background/couple (3).webp",
-        "/desktop-background/couple (22).webp",
-        "/desktop-background/couple (17).webp",
       ],
       intervalMs: 5000, // time each photo stays before fading to the next
     },

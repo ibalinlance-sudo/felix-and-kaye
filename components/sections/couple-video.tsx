@@ -520,13 +520,16 @@ export function CoupleVideo(_props: { skyBackdrop?: boolean } = {}) {
                     onClick={handleStart}
                     aria-label={content.playLabel}
                   >
-                    <Image
-                      src={encodeURI(content.thumbnail)}
-                      alt={content.thumbnailAlt}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      priority
-                    />
+                    {/* thumbnail "" = no cover photo (the play button sits on the plain frame) */}
+                    {content.thumbnail && (
+                      <Image
+                        src={encodeURI(content.thumbnail)}
+                        alt={content.thumbnailAlt}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        priority
+                      />
+                    )}
                     <span
                       className="absolute inset-0"
                       style={{

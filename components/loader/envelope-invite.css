@@ -89,6 +89,11 @@
   opacity: 0;
   pointer-events: none;
 }
+/* Invisible envelope (behind the opening card / loader): don't keep a second animated silk
+   backdrop composited — it doubles the GPU memory on phones during the hand-off */
+.env-invite-screen.is-hidden .silk-backdrop {
+  display: none;
+}
 
 .env-invite-screen::before {
   content: "";
