@@ -887,7 +887,8 @@ function ProposalPageInner({ role }: ProposalPageProps) {
       <RevealContext.Provider value={proposalVisible}>
       <motion.div
         initial={false}
-        animate={proposalVisible ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 40, filter: "blur(8px)" }}
+        // Fade + slide only — a blur filter on this full-height wrapper is costly on iPhones
+        animate={proposalVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
         transition={cinematicEntry ? { duration: 1.08, ease: proposalEntryEase, delay: 0.86 } : { duration: 0.01 }}
         // Centered on every screen: fills the viewport height (minus the page padding) and
         // centers the card; taller cards simply grow and scroll from the top, never clipped

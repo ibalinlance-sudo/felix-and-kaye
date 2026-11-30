@@ -31,7 +31,7 @@ export type AttireColor = string | { name: string; hex: string }
      3. VENUES          ceremony + reception name, address, Google Maps link, photos;
                         VENUE_CARDS = one combined card or two separate cards + their labels
      4. RSVP            deadline, coordinator, phone; HASHTAGS
-     5. WEBSITE         SITE_URL = the live domain (keep the trailing "/").
+     5. WEBSITE         SITE_URL = "" uses Vercel's production domain; set it to force one.
                         LINK_PREVIEW_IMAGE = 1200×630 JPG for Facebook/Messenger.
                         Both feed app/layout.tsx, app/robots.ts, app/sitemap.ts,
                         lib/proposal-metadata.ts and the table finder.
@@ -267,8 +267,10 @@ const ATTIRE = {
 }
 
 // ── Website address (used for QR codes, link previews, table finder) ────────
-// NEXT_PUBLIC_SITE_URL (env) overrides this when set.
-const SITE_URL = "https://ben-and-via-wedding.digitalinvitationrsvp.com/"
+// Leave "" to use Vercel's production domain automatically (the custom domain once one is
+// added, otherwise the .vercel.app address). Set it only to force a specific address.
+// NEXT_PUBLIC_SITE_URL (env) overrides both.
+const SITE_URL = ""
 // Image shown when the link is shared (Facebook, Messenger, Viber, WhatsApp, X, …).
 // Keep it a 1200×630 JPG under ~300 KB — Messenger/WhatsApp silently drop larger images,
 // which is why forwarded links can lose their preview. Made from /Details/newLinkPreview.png.
@@ -278,8 +280,15 @@ const LINK_PREVIEW_IMAGE = "/Details/link-preview-1200x630.jpg"
 // Square (600×600) for apps that show a small square thumbnail (WhatsApp, Viber)
 const LINK_PREVIEW_IMAGE_SQUARE = "/Details/link-preview-square-600.jpg"
 
-// Site address with env override applied and no trailing slash — no need to edit
-export const canonicalSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL).replace(/\/$/, "")
+// Site address with no trailing slash — no need to edit. Order: NEXT_PUBLIC_SITE_URL → SITE_URL →
+// Vercel's production domain (system env vars, set on every Vercel build) → localhost in dev.
+const vercelProductionHost =
+  process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || ""
+export const canonicalSiteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  SITE_URL ||
+  (vercelProductionHost ? `https://${vercelProductionHost}` : "http://localhost:3000")
+).replace(/\/$/, "")
 
 // ── Look & feel ─────────────────────────────────────────────────────────────
 // "plain"  = no photo backgrounds anywhere (botanical cards, hides photo-only blocks)
@@ -376,7 +385,7 @@ const COUPLE_LABEL = `${COUPLE.groomNickname} & ${COUPLE.brideNickname}`
 const SPONSORS_API = "https://script.google.com/macros/s/AKfycbwe788KcaYXkSdjX1-AsBbhLc8FkU8d7xar-yiScOOFTmHr2pI36sDDj4kDVroqgJ8m/exec"
 
 export const siteConfig = {
-  siteUrl: SITE_URL,
+  siteUrl: canonicalSiteUrl,
   linkPreviewImage: LINK_PREVIEW_IMAGE,
   linkPreviewImageSquare: LINK_PREVIEW_IMAGE_SQUARE,
   couple: {
@@ -427,16 +436,16 @@ export const siteConfig = {
     ribbonY: "47.5%",
     images: {
       // Front of the card, split down the middle into the two doors (portrait, ~9:16)
-      card: "/loading-deco/card.png",
+      card: "/loading-deco/card.webp",
       // Bow with its tails and short band ends, transparent background (1322×1190 — knot at
       // 50% across, 29% down; band ends are 0.22× its width tall)
-      bow: "/loading-deco/full-ribbon.png",
+      bow: "/loading-deco/full-ribbon.webp",
       // A straight piece of the same satin band, transparent margins (1402×1122) — one copy per
       // side of the card, meeting under the bow
-      band: "/loading-deco/band.png",
+      band: "/loading-deco/band.webp",
       // Close-up of the knot laid over the bow's own knot, so the knot can loosen on its own
       // (same 1322×1190 canvas as `bow`, lined up with it: loops + knot only; "" to hide)
-      knot: "/loading-deco/Knot.png",
+      knot: "/loading-deco/knot.webp",
       // Gold light map for the tap shimmer, same size/framing as `card` — red = gold areas,
       // green = order the light reaches them, blue = sparkle points. "" = simple CSS shimmer
       // (the old map was drawn for the previous card art, so it is off for front-card.png)

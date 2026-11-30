@@ -71,13 +71,16 @@ const navbarRevealVariants = {
   },
 }
 
+// No CSS filter (blur) on these page-sized wrappers: WebKit paints a filtered element into one
+// offscreen image, and the sections wrapper is thousands of pixels tall — on iPhones (3× screens)
+// that runs to hundreds of MB and iOS kills the tab ("A problem repeatedly occurred…").
+// `blur(0px)` counts too, so the cost stayed after the reveal. Fade + slide only.
 const heroRevealVariants = {
-  hidden: { opacity: 0, y: 52, scale: 1.05, filter: "blur(12px)" },
+  hidden: { opacity: 0, y: 52, scale: 1.05 },
   show: {
     opacity: 1,
     y: 0,
     scale: 1,
-    filter: "blur(0px)",
     transition: { duration: 1.28, ease: mainEntryEase, delay: 0.58 },
   },
   // Photo hand-off: the envelope's photo card flies into the hero's cover, so the hero must
@@ -86,17 +89,15 @@ const heroRevealVariants = {
     opacity: 1,
     y: 0,
     scale: 1,
-    filter: "blur(0px)",
     transition: { duration: 0 },
   },
 }
 
 const sectionsRevealVariants = {
-  hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
+  hidden: { opacity: 0, y: 40 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { duration: 1.08, ease: mainEntryEase, delay: 0.86 },
   },
 }
