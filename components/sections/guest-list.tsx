@@ -49,29 +49,29 @@ const NAVY = "var(--color-welcome-navy)"
 const TEAL = "var(--color-welcome-text)"
 const BUTTON = "var(--color-welcome-heading)"
 const PEACH = "var(--color-motif-medium)"
-const IVORY = "#FFF8F2"
+const IVORY = "#F8F9FB"
 // Light modal motif: white / sage-mist surfaces, sage edges, charcoal text, yellow + orange
 // accents from the guests' summer palette. Burgundy stays on buttons only.
 const SAGE = "var(--color-motif-silver)"
-const SAGE_DEEP = "color-mix(in srgb, var(--color-motif-silver) 62%, #1F2618)"
+const SAGE_DEEP = "color-mix(in srgb, var(--color-motif-silver) 62%, #2E3A4A)"
 const SAGE_MIST = (pct: number) => `color-mix(in srgb, var(--color-motif-silver) ${pct}%, white)`
 const CHARCOAL = "var(--color-welcome-text)"
-const YELLOW = "#F2C230"
-const ORANGE = "#E8833A"
+const YELLOW = "#A7C4C9"
+const ORANGE = "#6A8F98"
 const SUN_GRADIENT = `linear-gradient(90deg, ${YELLOW} 0%, ${ORANGE} 100%)`
 const SUN_LINE = `linear-gradient(to right, transparent, ${YELLOW}, ${ORANGE}, transparent)`
 // Guest names and avatars
 const LEAF = CHARCOAL
-const DEEP_GRADIENT = "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)" // burgundy satin buttons
+const DEEP_GRADIENT = "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)" // burgundy satin buttons
 // Round sage avatar / icon badges (white icon on top)
 const SAGE_GRADIENT =
-  "linear-gradient(160deg, color-mix(in srgb, var(--color-motif-silver) 88%, white) 0%, var(--color-motif-silver) 45%, color-mix(in srgb, var(--color-motif-silver) 70%, #1F2618) 100%)"
+  "linear-gradient(160deg, color-mix(in srgb, var(--color-motif-silver) 88%, white) 0%, var(--color-motif-silver) 45%, color-mix(in srgb, var(--color-motif-silver) 70%, #2E3A4A) 100%)"
 const HAIRLINE = "color-mix(in srgb, var(--color-motif-silver) 55%, transparent)"
 // Secondary text / unselected options (muted navy, still readable)
 const TEAL_SOFT = "color-mix(in srgb, var(--color-welcome-text) 70%, white)"
 // Light ivory veil (with blur) behind modals; slightly stronger for alerts
-const LIGHT_OVERLAY = "rgb(246 233 223 / 55%)"
-const DARK_OVERLAY = "color-mix(in srgb, #44413C 30%, rgb(246 233 223 / 40%))"
+const LIGHT_OVERLAY = "rgb(247 244 238 / 55%)"
+const DARK_OVERLAY = "color-mix(in srgb, #3E4A5C 30%, rgb(247 244 238 / 40%))"
 
 const palette = {
   body: TEAL,
@@ -85,7 +85,7 @@ const modalCardStyle = {
   background: `radial-gradient(90% 38% at 50% 0%, color-mix(in srgb, ${YELLOW} 14%, white) 0%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 62%, ${SAGE_MIST(12)} 100%)`,
   border: `1px solid ${HAIRLINE}`,
   boxShadow:
-    `0 0 0 6px rgb(255 255 255 / 55%), 0 0 0 7px ${SAGE_MIST(40)}, 0 30px 60px -24px rgb(31 38 24 / 40%)`,
+    `0 0 0 6px rgb(255 255 255 / 55%), 0 0 0 7px ${SAGE_MIST(40)}, 0 30px 60px -24px rgb(24 31 38 / 40%)`,
 } as const
 
 const innerSurfaceStyle = {
@@ -93,7 +93,7 @@ const innerSurfaceStyle = {
   borderColor: HAIRLINE,
 } as const
 
-const modalInputClass = `w-full rounded-xl border bg-white px-3 py-2 font-goudy-italic ${sectionType.text} transition-all duration-300 outline-none focus:border-[#E8833A] focus:ring-[3px] focus:ring-[color-mix(in_srgb,#F2C230_35%,transparent)] placeholder:text-[0.92em] placeholder:text-[color-mix(in_srgb,var(--color-welcome-text)_50%,white)] sm:px-3.5 sm:py-2.5`
+const modalInputClass = `w-full rounded-xl border bg-white px-3 py-2 font-goudy-italic ${sectionType.text} transition-all duration-300 outline-none focus:border-[#6A8F98] focus:ring-[3px] focus:ring-[color-mix(in_srgb,#F2C230_35%,transparent)] placeholder:text-[0.92em] placeholder:text-[color-mix(in_srgb,var(--color-welcome-text)_50%,white)] sm:px-3.5 sm:py-2.5`
 
 const modalInputStyle = {
   borderColor: HAIRLINE,

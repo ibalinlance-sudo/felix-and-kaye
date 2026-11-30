@@ -36,15 +36,15 @@ const aboveTheBeyond = localFont({
 // Motif colors (app/globals.css) — no yellow for text (hard to read):
 // navy titles, dusty-blue labels, body-blue text, deep sage green for your name,
 // dusty-blue buttons; sunshine only as a tiny ornament.
-const IVORY = "#FFF8F2"
+const IVORY = "#F8F9FB"
 const GOLD = "var(--color-welcome-heading)" // accent labels & icons (dusty blue)
 const NAVY = "var(--color-welcome-navy)"
 const SCRIPT = "var(--color-welcome-heading)"
 const BODY = "var(--color-welcome-text)"
-const LEAF = "color-mix(in srgb, var(--color-motif-yellow) 70%, #44413C)" // deep sage green
+const LEAF = "color-mix(in srgb, var(--color-motif-yellow) 70%, #3E4A5C)" // deep sage green
 const SUN = "var(--color-motif-accent)"
 const NAV_GOLD =
-  "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)"
+  "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)"
 const GOLD_BORDER = "color-mix(in srgb, var(--color-motif-medium) 65%, transparent)"
 const GOLD_BORDER_SOFT = "color-mix(in srgb, var(--color-motif-medium) 35%, transparent)"
 const CHAMPAGNE = "var(--color-motif-medium)" // sky — used for soft highlight tints

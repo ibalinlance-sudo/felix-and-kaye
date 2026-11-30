@@ -24,11 +24,11 @@ const aboveTheBeyond = localFont({
 })
 
 const C = {
-  forest: "#44413C",
-  sage: "#44413C",
-  mustard: "#B97865",
-  butter: "#D9A08C",
-  cream: "#FFF8F2",
+  forest: "#3E4A5C",
+  sage: "#3E4A5C",
+  mustard: "#7F95AB",
+  butter: "#9DB2C7",
+  cream: "#F8F9FB",
 } as const
 
 const sectionBackground = `

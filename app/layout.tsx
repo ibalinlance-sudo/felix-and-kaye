@@ -14,16 +14,12 @@ import {
 } from "@/lib/loading-bg-photos"
 import { anastasiaScript } from "@/lib/fonts"
 import { inter, greatVibes, imperialScript, cinzel } from "@/lib/self-hosted-fonts"
+import { getLinkPreview } from "@/lib/link-preview"
 
 const canonicalUrl = canonicalSiteUrl
 // Link preview (Facebook, Messenger, Viber, WhatsApp, X). Absolute https URLs are required:
 // a forwarded message is re-scraped without the original page, so relative paths break.
 const OG_IMAGE_FALLBACK = `${canonicalUrl}${siteConfig.linkPreviewImage}`
-const OG_IMAGE_SQUARE = `${canonicalUrl}${siteConfig.linkPreviewImageSquare}`
-const eventImageUrl = OG_IMAGE_FALLBACK
-// og:image:type must match the real file — Facebook / Messenger drop the image on a mismatch
-const imageType = (path: string) =>
-  /\.png$/i.test(path) ? "image/png" : /\.webp$/i.test(path) ? "image/webp" : "image/jpeg"
 
 // Phones open on the tap-to-open card (content/site.ts → openingCard), so the loader comes later
 const phoneOpeningCard = siteConfig.openingCard?.enabled !== false
@@ -86,7 +82,7 @@ const playlistScript = localFont({
   display: "swap",
 })
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(canonicalUrl),
   title: {
     default: eventTitle,
@@ -124,44 +120,6 @@ export const metadata: Metadata = {
     ],
   },
   manifest: "/favicon_io/site.webmanifest",
-  openGraph: {
-    title: `${coupleNames} | ${siteConfig.wedding.date}`,
-    description:
-      `Celebrate the union of ${siteConfig.couple.groomNickname} & ${siteConfig.couple.brideNickname} on ${siteConfig.wedding.date}. Discover their story, RSVP, and find important details for the ceremony and reception.`,
-    url: canonicalUrl,
-    siteName: `${coupleNames} Wedding`,
-    locale: "en_PH",
-    type: "website",
-    // Wide image first (what Facebook / Messenger / Viber show); square second for apps that prefer it.
-    // width/height must match the real files, or Messenger may skip the image.
-    images: [
-      {
-        url: OG_IMAGE_FALLBACK,
-        secureUrl: OG_IMAGE_FALLBACK,
-        width: 1200,
-        height: 630,
-        type: imageType(siteConfig.linkPreviewImage),
-        alt: `${coupleNames} Wedding Invitation - ${siteConfig.wedding.date}`,
-      },
-      {
-        url: OG_IMAGE_SQUARE,
-        secureUrl: OG_IMAGE_SQUARE,
-        width: 600,
-        height: 600,
-        type: imageType(siteConfig.linkPreviewImageSquare),
-        alt: `${coupleNames} Wedding Invitation`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${coupleNames} Wedding Invitation`,
-    description:
-      `You're invited to the wedding of ${siteConfig.couple.groomNickname} & ${siteConfig.couple.brideNickname} on ${siteConfig.wedding.date}. RSVP, explore their story, and get all the details for the big day! #${siteConfig.couple.groomNickname}And${siteConfig.couple.brideNickname}SayIDo`,
-    images: [eventImageUrl],
-    creator: `@${siteConfig.couple.groomNickname}And${siteConfig.couple.brideNickname}`,
-    site: `@${siteConfig.couple.groomNickname}And${siteConfig.couple.brideNickname}`,
-  },
   robots: {
     index: true,
     follow: true,
@@ -180,12 +138,56 @@ export const metadata: Metadata = {
   },
 }
 
+// Link preview: content/site.ts → linkPreview + dashboard edits (lib/link-preview.ts)
+export async function generateMetadata(): Promise<Metadata> {
+  const preview = await getLinkPreview()
+  return {
+    ...baseMetadata,
+    openGraph: {
+      title: preview.title,
+      description: preview.description,
+      url: canonicalUrl,
+      siteName: `${coupleNames} Wedding`,
+      locale: "en_PH",
+      type: "website",
+      // Wide image first (what Facebook / Messenger / Viber show); square second for apps that prefer it.
+      // width/height must match the real files, or Messenger may skip the image.
+      images: [
+        {
+          url: preview.image,
+          secureUrl: preview.image,
+          width: 1200,
+          height: 630,
+          type: preview.imageType,
+          alt: `${coupleNames} Wedding Invitation - ${siteConfig.wedding.date}`,
+        },
+        {
+          url: preview.imageSquare,
+          secureUrl: preview.imageSquare,
+          width: 600,
+          height: 600,
+          type: preview.imageSquareType,
+          alt: `${coupleNames} Wedding Invitation`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: preview.title,
+      description: preview.description,
+      images: [preview.image],
+      creator: `@${siteConfig.couple.groomNickname}And${siteConfig.couple.brideNickname}`,
+      site: `@${siteConfig.couple.groomNickname}And${siteConfig.couple.brideNickname}`,
+    },
+  }
+}
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "light",
-  themeColor: "#D9A08C",
+  themeColor: "#9DB2C7",
 }
 
 export default function RootLayout({
@@ -198,7 +200,7 @@ export default function RootLayout({
       <head>
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="color-scheme" content="light" />
-        <meta name="theme-color" content="#D9A08C" />
+        <meta name="theme-color" content="#9DB2C7" />
         <meta name="format-detection" content="telephone=yes,email=no,address=no" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

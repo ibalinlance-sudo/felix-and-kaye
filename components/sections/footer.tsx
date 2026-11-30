@@ -41,10 +41,10 @@ const aboveTheBeyond = localFont({
 // White cards, navy headings, body-blue text; dusty-blue buttons that deepen to navy on hover.
 const TEAL = "var(--color-welcome-navy)"
 const BUTTON =
-  "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)"
-const BUTTON_HOVER = "#4E0A1E"
+  "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)"
+const BUTTON_HOVER = "#3A4658"
 const BUTTON_SHADOW = "0 8px 18px -10px color-mix(in srgb, var(--color-welcome-navy) 60%, transparent)"
-const IVORY = "#FFF8F2"
+const IVORY = "#F8F9FB"
 const HAIRLINE = "color-mix(in srgb, var(--color-motif-medium) 60%, transparent)"
 
 const palette = {
@@ -301,9 +301,9 @@ export function Footer({ background = true }: { background?: boolean } = {}) {
       {/* Corner florals (content/site.ts → footer.decos) — bottom only; See You There sits above */}
       <DecoCorners decos={{ bottomLeft: decos.bottomLeft, bottomRight: decos.bottomRight }} />
 
-      <footer className="relative z-20 pt-14 pb-10 sm:pt-16 sm:pb-12 md:pt-20 md:pb-14">
+      <footer id="site-footer" className="relative z-20 pt-14 pb-10 sm:pt-16 sm:pb-12 md:pt-20 md:pb-14">
         {/* Header: monogram + couple */}
-        <motion.div
+        <motion.div data-part="footer:header"
           className="relative mx-auto mb-8 flex max-w-xl flex-col items-center px-6 text-center sm:mb-10 md:mb-12"
           variants={stagger}
           initial={initial}
@@ -378,7 +378,7 @@ export function Footer({ background = true }: { background?: boolean } = {}) {
             viewport={{ once: true, amount: 0.15 }}
           >
             {/* Note from us */}
-            <motion.div className="min-w-0 md:col-span-2 lg:col-span-1" variants={rise}>
+            <motion.div data-part="footer:note" className="min-w-0 md:col-span-2 lg:col-span-1" variants={rise}>
               <FooterCard className="h-full">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <Label>{content.noteTitle}</Label>
@@ -418,7 +418,7 @@ export function Footer({ background = true }: { background?: boolean } = {}) {
             </motion.div>
 
             {/* Date + RSVP */}
-            <motion.div className="min-w-0 space-y-5" variants={rise}>
+            <motion.div data-part="footer:date" className="min-w-0 space-y-5" variants={rise}>
               <FooterCard>
                 <div className="flex items-start gap-3">
                   <span
@@ -438,7 +438,7 @@ export function Footer({ background = true }: { background?: boolean } = {}) {
 
                 {/* Day at a glance — mirrors the Event Details cards (eventDetails.venues.layout) */}
                 {content.summary.show && summaryRows.length > 0 && (
-                  <div className="mt-4 space-y-2">
+                  <div data-part="footer:summary" className="mt-4 space-y-2">
                     {summaryRows.map(({ key, Icon, label, place, times }) => (
                       <div
                         key={key}
@@ -517,7 +517,7 @@ export function Footer({ background = true }: { background?: boolean } = {}) {
             </motion.div>
 
             {/* Social + quick links */}
-            <motion.div className="min-w-0" variants={rise}>
+            <motion.div data-part="footer:links" className="min-w-0" variants={rise}>
               <FooterCard>
                 {socials.length > 0 && (
                   <>
@@ -596,7 +596,7 @@ export function Footer({ background = true }: { background?: boolean } = {}) {
           </motion.div>
 
           {/* Bottom bar */}
-          <div className="pt-6 sm:pt-8">
+          <div data-part="footer:bottom" className="pt-6 sm:pt-8">
             <span className="mb-6 block h-px w-full sm:mb-8" style={onBgLineStyle} aria-hidden />
             <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:gap-6 md:text-left">
               <div className="min-w-0">

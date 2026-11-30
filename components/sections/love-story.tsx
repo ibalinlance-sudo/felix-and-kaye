@@ -50,7 +50,7 @@ function OrnamentalDivider() {
       />
       <span
         className="h-1 w-1 rounded-full sm:h-1.5 sm:w-1.5"
-        style={{ background: IVORY_GOLD, boxShadow: "0 0 0 2px rgb(184 146 90 / 18%)" }}
+        style={{ background: IVORY_GOLD, boxShadow: "0 0 0 2px rgb(90 134 184 / 18%)" }}
         aria-hidden
       />
       <span
@@ -194,7 +194,7 @@ export function LoveStory(_props: { skyBackdrop?: boolean } = {}) {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-10 top-0 z-[1] h-px"
-        style={{ background: `linear-gradient(to right, transparent, ${IVORY_GOLD}, #E9D3A6, ${IVORY_GOLD}, transparent)` }}
+        style={{ background: `linear-gradient(to right, transparent, ${IVORY_GOLD}, #D4DFEA, ${IVORY_GOLD}, transparent)` }}
       />
 
       {/* Corner florals at the section's four corners, sized per corner like the loader
@@ -226,7 +226,7 @@ export function LoveStory(_props: { skyBackdrop?: boolean } = {}) {
           />
         ))}
 
-      <header
+      <header data-part="loveStory:header"
         className="love-story-header relative z-20 pb-6 pt-24 text-center sm:pb-12 sm:pt-36 md:pb-14 md:pt-44"
       >
         <motion.div
@@ -275,7 +275,7 @@ export function LoveStory(_props: { skyBackdrop?: boolean } = {}) {
         />
       ))}
 
-      <footer
+      <footer data-part="loveStory:closing"
         className="relative z-20 px-4 pb-16 pt-8 text-center sm:px-6 sm:pb-20 sm:pt-10 md:pb-24 md:px-8 md:pt-12"
       >
         <motion.div

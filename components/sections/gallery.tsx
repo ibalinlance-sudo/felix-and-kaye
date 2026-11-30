@@ -481,7 +481,7 @@ export function Gallery() {
         <DecoCorners decos={decos} />
 
       {/* Header */}
-      <div className="relative z-20 mx-auto mb-8 max-w-5xl px-3 text-center sm:mb-10 sm:px-4 md:mb-12">
+      <div data-part="gallery:header" className="relative z-20 mx-auto mb-8 max-w-5xl px-3 text-center sm:mb-10 sm:px-4 md:mb-12">
         <DecoImg
           src={decos.headerOrnament}
           className="mx-auto mb-3 block h-auto w-28 select-none sm:mb-4 sm:w-36 md:w-44"
@@ -569,7 +569,7 @@ export function Gallery() {
                 href={gallery.buttonHref}
                 className={`${cinzel.className} inline-flex items-center justify-center rounded-full border px-8 py-3 text-[0.625rem] font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98] sm:text-[0.6875rem] sm:tracking-[0.22em]`}
                 style={{
-                  background: "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)",
+                  background: "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)",
                   borderColor: "rgb(255 255 255 / 70%)",
                   color: "#FFFFFF",
                   boxShadow: "0 0 0 4px rgb(255 255 255 / 35%), 0 10px 22px -10px color-mix(in srgb, var(--color-welcome-navy) 55%, transparent)",

@@ -303,7 +303,7 @@
 }
 
 .loading-screen__std-box-label {
-  color: rgb(255 248 242 / 92%);
+  color: rgb(248 249 251 / 92%);
   font-family: var(--font-cinzel, "Cinzel", serif);
   letter-spacing: 0.24em;
   text-shadow: 0 1px 8px color-mix(in srgb, var(--ls-shadow) 60%, transparent);
@@ -490,7 +490,7 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ls-butter);
-  text-shadow: 0 1px 12px rgb(68 65 60 / 55%);
+  text-shadow: 0 1px 12px rgb(62 74 92 / 55%);
 }
 
 .loading-screen__verse-text {
@@ -508,7 +508,7 @@
   font-size: clamp(1.15rem, 5.2vw, 1.72rem);
   line-height: 1.58;
   color: var(--ls-cream);
-  text-shadow: 0 2px 16px rgb(68 65 60 / 62%);
+  text-shadow: 0 2px 16px rgb(62 74 92 / 62%);
 }
 
 .loading-screen__quote-mark {
@@ -520,7 +520,7 @@
   line-height: 1;
   color: var(--ls-mustard);
   opacity: 0.72;
-  text-shadow: 0 2px 12px rgb(68 65 60 / 45%);
+  text-shadow: 0 2px 12px rgb(62 74 92 / 45%);
   pointer-events: none;
   user-select: none;
 }
@@ -554,7 +554,7 @@
   color: var(--ls-cream);
   opacity: 0.94;
   text-align: center;
-  text-shadow: 0 1px 12px rgb(68 65 60 / 55%);
+  text-shadow: 0 1px 12px rgb(62 74 92 / 55%);
 }
 
 .loading-screen__kicker {
@@ -565,7 +565,7 @@
   text-transform: uppercase;
   color: var(--ls-butter);
   opacity: 0.92;
-  text-shadow: 0 1px 10px rgb(68 65 60 / 50%);
+  text-shadow: 0 1px 10px rgb(62 74 92 / 50%);
 }
 
 .loading-screen__names {
@@ -589,7 +589,7 @@
   );
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 4px 18px rgb(68 65 60 / 45%));
+  filter: drop-shadow(0 4px 18px rgb(62 74 92 / 45%));
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -623,7 +623,7 @@
   border-radius: 50%;
   background: var(--ls-mustard);
   transform: translate(-50%, -50%) rotate(45deg);
-  box-shadow: 0 0 0 2px rgb(255 248 242 / 18%);
+  box-shadow: 0 0 0 2px rgb(248 249 251 / 18%);
 }
 
 .loading-screen__date-block {
@@ -640,7 +640,7 @@
   text-transform: uppercase;
   color: var(--ls-cream);
   opacity: 0.82;
-  text-shadow: 0 1px 10px rgb(68 65 60 / 50%);
+  text-shadow: 0 1px 10px rgb(62 74 92 / 50%);
 }
 
 .loading-screen__date {
@@ -649,7 +649,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ls-cream);
-  text-shadow: 0 1px 12px rgb(68 65 60 / 55%);
+  text-shadow: 0 1px 12px rgb(62 74 92 / 55%);
 }
 
 .loading-screen__ceremony {
@@ -667,7 +667,7 @@
   text-transform: uppercase;
   color: var(--ls-butter);
   opacity: 0.95;
-  text-shadow: 0 1px 10px rgb(68 65 60 / 50%);
+  text-shadow: 0 1px 10px rgb(62 74 92 / 50%);
 }
 
 .loading-screen__ceremony-meta {
@@ -677,7 +677,7 @@
   text-transform: uppercase;
   color: var(--ls-cream);
   opacity: 0.9;
-  text-shadow: 0 1px 10px rgb(68 65 60 / 50%);
+  text-shadow: 0 1px 10px rgb(62 74 92 / 50%);
 }
 
 .loading-screen__footer {
@@ -731,7 +731,7 @@
   text-transform: uppercase;
   color: var(--ls-cream);
   opacity: 0.88;
-  text-shadow: 0 1px 10px rgb(68 65 60 / 50%);
+  text-shadow: 0 1px 10px rgb(62 74 92 / 50%);
 }
 
 .loading-screen__track {
@@ -739,8 +739,8 @@
   height: 3px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgb(255 248 242 / 28%);
-  box-shadow: inset 0 0 0 1px rgb(255 248 242 / 12%);
+  background: rgb(248 249 251 / 28%);
+  box-shadow: inset 0 0 0 1px rgb(248 249 251 / 12%);
 }
 
 .loading-screen__bar {
@@ -3451,13 +3451,13 @@
    Sunshine yellow is used once — the glowing dot on the progress bar.
    ========================================================================== */
 .loading-screen--plain {
-  --ls-sky: var(--color-motif-medium);          /* #C5BDB5 */
-  --ls-blue: var(--color-welcome-heading);      /* #44413C */
-  --ls-navy: var(--color-welcome-navy);         /* #44413C */
-  --ls-ink: var(--color-welcome-text);          /* #44413C */
-  --ls-leaf: var(--color-motif-yellow);         /* #C5BDB5 sage */
-  --ls-leaf-ink: color-mix(in srgb, var(--color-motif-yellow) 78%, #44413C);
-  --ls-sun: var(--color-motif-accent);          /* #44413C */
+  --ls-sky: var(--color-motif-medium);          /* #BCC5D6 */
+  --ls-blue: var(--color-welcome-heading);      /* #3E4A5C */
+  --ls-navy: var(--color-welcome-navy);         /* #3E4A5C */
+  --ls-ink: var(--color-welcome-text);          /* #3E4A5C */
+  --ls-leaf: var(--color-motif-yellow);         /* #BCC5D6 sage */
+  --ls-leaf-ink: color-mix(in srgb, var(--color-motif-yellow) 78%, #3E4A5C);
+  --ls-sun: var(--color-motif-accent);          /* #3E4A5C */
 
   --ls-text-dark: var(--ls-ink);
   --ls-text-accent-dark: var(--ls-blue);
@@ -3565,12 +3565,12 @@
    holds up over bright frames. Sage + sunshine appear only as accents.
    ========================================================================== */
 .home-hero--plain {
-  --hh-navy: var(--color-welcome-navy);       /* #44413C */
-  --hh-blue: var(--color-welcome-heading);    /* #44413C */
-  --hh-ink: var(--color-welcome-text);        /* #44413C */
-  --hh-sky: var(--color-motif-medium);        /* #C5BDB5 */
-  --hh-leaf: var(--color-motif-yellow);       /* #C5BDB5 */
-  --hh-butter: var(--color-motif-silver);     /* #D9A08C */
+  --hh-navy: var(--color-welcome-navy);       /* #3E4A5C */
+  --hh-blue: var(--color-welcome-heading);    /* #3E4A5C */
+  --hh-ink: var(--color-welcome-text);        /* #3E4A5C */
+  --hh-sky: var(--color-motif-medium);        /* #BCC5D6 */
+  --hh-leaf: var(--color-motif-yellow);       /* #BCC5D6 */
+  --hh-butter: var(--color-motif-silver);     /* #9DB2C7 */
   /* Tight white edge: keeps thin strokes crisp instead of washing them out */
   --hh-edge:
     0 0 1px rgb(255 255 255 / 100%),
@@ -3668,12 +3668,12 @@
 }
 
 .home-hero--plain .home-hero-countdown-heading {
-  color: #FFF8F2;
+  color: #F8F9FB;
   text-shadow: 0 1px 8px color-mix(in srgb, var(--hh-navy) 70%, transparent);
 }
 
 .home-hero--plain .home-hero-countdown-value {
-  color: #FFF8F2;
+  color: #F8F9FB;
   text-shadow: 0 2px 10px color-mix(in srgb, var(--hh-navy) 65%, transparent);
 }
 
@@ -3696,9 +3696,9 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(
     ellipse at center,
-    rgb(255 248 242 / 62%) 0%,
-    rgb(255 248 242 / 45%) 40%,
-    rgb(255 248 242 / 15%) 60%,
+    rgb(248 249 251 / 62%) 0%,
+    rgb(248 249 251 / 45%) 40%,
+    rgb(248 249 251 / 15%) 60%,
     transparent 74%
   );
 }
@@ -3763,7 +3763,7 @@
   color: var(--hh-blue);
   -webkit-text-fill-color: var(--hh-blue);
   -webkit-text-stroke: 0;
-  filter: drop-shadow(0 1px 0 rgb(255 248 242 / 80%));
+  filter: drop-shadow(0 1px 0 rgb(248 249 251 / 80%));
 }
 
 /* Time in spaced small caps, venue in italic serif */
@@ -3936,7 +3936,7 @@
 }
 
 .story-open-divider svg {
-  filter: drop-shadow(0 1px 0 rgb(255 248 242 / 80%));
+  filter: drop-shadow(0 1px 0 rgb(248 249 251 / 80%));
 }
 
 /* Phones: slightly smaller body so long paragraphs sit comfortably beside the photo */
@@ -3949,18 +3949,18 @@
    dusty rose script, rose-ink small caps, sage hairlines.
    ========================================================================== */
 .loading-screen--plain {
-  --ls-blush: #D9A08C;
-  --ls-pastel: #FFF8F2;
-  --ls-ivory: #FFF8F2;
-  --ls-burgundy: #44413C;
-  --ls-rose: #44413C;
-  --ls-rose-ink: #44413C;
-  --ls-sage: #B97865;
+  --ls-blush: #9DB2C7;
+  --ls-pastel: #F8F9FB;
+  --ls-ivory: #F8F9FB;
+  --ls-burgundy: #3E4A5C;
+  --ls-rose: #3E4A5C;
+  --ls-rose-ink: #3E4A5C;
+  --ls-sage: #7F95AB;
 
   --ls-sky: var(--ls-rose);
   --ls-blue: var(--ls-rose-ink);
   --ls-navy: var(--ls-burgundy);
-  --ls-ink: #44413C;
+  --ls-ink: #3E4A5C;
   --ls-leaf: var(--ls-sage);
   --ls-leaf-ink: var(--ls-rose);
   --ls-sun: var(--ls-rose);
@@ -3971,11 +3971,11 @@
 
 .loading-screen--plain .loading-screen__save-date {
   background:
-    radial-gradient(85% 38% at 50% 0%, rgb(255 248 242 / 90%) 0%, transparent 72%) padding-box,
+    radial-gradient(85% 38% at 50% 0%, rgb(248 249 251 / 90%) 0%, transparent 72%) padding-box,
     linear-gradient(180deg, var(--ls-ivory) 0%, var(--ls-ivory) 55%, color-mix(in srgb, var(--ls-blush) 55%, var(--ls-ivory)) 100%) padding-box,
-    linear-gradient(180deg, rgb(255 248 242 / 95%) 0%, color-mix(in srgb, var(--ls-rose) 45%, #FFF8F2) 100%) border-box;
+    linear-gradient(180deg, rgb(248 249 251 / 95%) 0%, color-mix(in srgb, var(--ls-rose) 45%, #F8F9FB) 100%) border-box;
   box-shadow:
-    0 0 0 6px rgb(255 248 242 / 45%),
+    0 0 0 6px rgb(248 249 251 / 45%),
     0 30px 60px -30px color-mix(in srgb, var(--ls-burgundy) 22%, transparent),
     0 10px 24px -16px color-mix(in srgb, var(--ls-rose) 40%, transparent);
 }
@@ -4012,7 +4012,7 @@
 }
 
 .loading-screen--plain .ls-plain-glow {
-  background: radial-gradient(55% 45% at 50% 50%, rgb(255 248 242 / 55%) 0%, transparent 70%);
+  background: radial-gradient(55% 45% at 50% 50%, rgb(248 249 251 / 55%) 0%, transparent 70%);
 }
 
 /* Petals: fewer, softer */
@@ -4028,14 +4028,14 @@
    Desktop: photo left, wording right.
    ========================================================================== */
 .home-hero--plain {
-  --hh-navy: #44413C;
-  --hh-blue: #44413C;
-  --hh-ink: #44413C;
-  --hh-sky: #D9A08C;
-  --hh-leaf: #B97865;
-  --hh-butter: #D9A08C;
+  --hh-navy: #3E4A5C;
+  --hh-blue: #3E4A5C;
+  --hh-ink: #3E4A5C;
+  --hh-sky: #9DB2C7;
+  --hh-leaf: #7F95AB;
+  --hh-butter: #9DB2C7;
   --hh-edge: none;
-  background: #FFF8F2;
+  background: #F8F9FB;
 }
 
 .home-hero--plain .home-hero-title-main,
@@ -4046,8 +4046,8 @@
 }
 
 .home-hero--plain .home-hero-title-script {
-  color: #44413C;
-  -webkit-text-fill-color: #44413C;
+  color: #3E4A5C;
+  -webkit-text-fill-color: #3E4A5C;
   text-shadow: none;
 }
 
@@ -4095,7 +4095,7 @@
   aspect-ratio: 3 / 4;
   width: calc(100% + 18px);
   border-radius: 999px 999px 22px 22px;
-  border: 1px solid color-mix(in srgb, #B97865 55%, transparent);
+  border: 1px solid color-mix(in srgb, #7F95AB 55%, transparent);
   pointer-events: none;
 }
 
@@ -4105,12 +4105,12 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 999px 999px 16px 16px;
-  background: #D9A08C;
-  border: 5px solid #FFF8F2;
+  background: #9DB2C7;
+  border: 5px solid #F8F9FB;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, #B97865 35%, transparent),
-    0 30px 55px -30px color-mix(in srgb, #44413C 40%, transparent),
-    0 10px 24px -14px color-mix(in srgb, #B97865 45%, transparent);
+    0 0 0 1px color-mix(in srgb, #7F95AB 35%, transparent),
+    0 30px 55px -30px color-mix(in srgb, #3E4A5C 40%, transparent),
+    0 10px 24px -14px color-mix(in srgb, #7F95AB 45%, transparent);
 }
 
 /* Soft blush vignette at the base so the photo melts into the frame */
@@ -4120,7 +4120,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 72%, color-mix(in srgb, #FFF8F2 35%, transparent) 100%);
+  background: linear-gradient(180deg, transparent 72%, color-mix(in srgb, #F8F9FB 35%, transparent) 100%);
 }
 
 /* Natural colour, only the faintest warm lift — no heavy filter */
@@ -4140,7 +4140,7 @@
   aspect-ratio: 2170 / 725;
   margin: -1.6rem auto 0;
   background: url("/deco/new-deco/small-center.png") center / contain no-repeat;
-  filter: drop-shadow(0 4px 6px color-mix(in srgb, #44413C 15%, transparent));
+  filter: drop-shadow(0 4px 6px color-mix(in srgb, #3E4A5C 15%, transparent));
 }
 
 @media (min-width: 768px) {
@@ -4177,8 +4177,8 @@
 }
 
 .loading-screen--plain .ls-headline__letter {
-  color: #44413C;
-  -webkit-text-fill-color: #44413C;
+  color: #3E4A5C;
+  -webkit-text-fill-color: #3E4A5C;
 }
 
 .ls-headline__break {
@@ -4228,14 +4228,14 @@
   /* Translucent light white-warm-gray wash: the circle pattern (PlainBubbles)
      behind the section shows through softly */
   background:
-    radial-gradient(90% 16% at 50% 0%, rgb(255 248 242 / 65%) 0%, transparent 70%),
-    radial-gradient(60% 14% at 0% 30%, color-mix(in srgb, #D9A08C 30%, transparent) 0%, transparent 70%),
-    radial-gradient(60% 14% at 100% 62%, color-mix(in srgb, #D9A08C 26%, transparent) 0%, transparent 70%),
+    radial-gradient(90% 16% at 50% 0%, rgb(248 249 251 / 65%) 0%, transparent 70%),
+    radial-gradient(60% 14% at 0% 30%, color-mix(in srgb, #9DB2C7 30%, transparent) 0%, transparent 70%),
+    radial-gradient(60% 14% at 100% 62%, color-mix(in srgb, #9DB2C7 26%, transparent) 0%, transparent 70%),
     linear-gradient(
       180deg,
-      rgb(255 248 242 / 58%) 0%,
-      color-mix(in srgb, #FFF8F2 52%, transparent) 50%,
-      rgb(255 248 242 / 50%) 100%
+      rgb(248 249 251 / 58%) 0%,
+      color-mix(in srgb, #F8F9FB 52%, transparent) 50%,
+      rgb(248 249 251 / 50%) 100%
     );
 }
 
@@ -4260,8 +4260,8 @@
   border: 1.5px solid color-mix(in srgb, var(--color-motif-medium) 70%, transparent);
   border-radius: 6px;
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, #FFF8F2 45%, transparent),
-    0 0 0 1px color-mix(in srgb, #FFF8F2 30%, transparent);
+    inset 0 0 0 1px color-mix(in srgb, #F8F9FB 45%, transparent),
+    0 0 0 1px color-mix(in srgb, #F8F9FB 30%, transparent);
 }
 
 .love-story-frame::after {
@@ -4296,7 +4296,7 @@
   font-size: clamp(0.95rem, 1vw + 0.7rem, 1.1rem);
   line-height: 1.7;
   color: var(--color-welcome-text);
-  text-shadow: 0 0 8px rgb(255 248 242 / 75%);
+  text-shadow: 0 0 8px rgb(248 249 251 / 75%);
 }
 
 /* blush-pink wash behind each chapter on the photo's side */
@@ -4314,43 +4314,43 @@
 
 .story-open-wash--left {
   left: -18%;
-  background: radial-gradient(closest-side, color-mix(in srgb, #44413C 30%, transparent) 0%, color-mix(in srgb, #D9A08C 50%, transparent) 55%, transparent 100%);
+  background: radial-gradient(closest-side, color-mix(in srgb, #3E4A5C 30%, transparent) 0%, color-mix(in srgb, #9DB2C7 50%, transparent) 55%, transparent 100%);
 }
 
 .story-open-wash--right {
   right: -18%;
-  background: radial-gradient(closest-side, color-mix(in srgb, #44413C 30%, transparent) 0%, color-mix(in srgb, #D9A08C 50%, transparent) 55%, transparent 100%);
+  background: radial-gradient(closest-side, color-mix(in srgb, #3E4A5C 30%, transparent) 0%, color-mix(in srgb, #9DB2C7 50%, transparent) 55%, transparent 100%);
 }
 
 /* Text colors (loading screen palette): charcoal title, slate details, warm-gray rule */
 .story-open-date {
-  color: #44413C;
+  color: #3E4A5C;
 }
 
 .story-open-title {
-  color: #44413C;
-  text-shadow: 0 1px 0 rgb(255 248 242 / 85%);
+  color: #3E4A5C;
+  text-shadow: 0 1px 0 rgb(248 249 251 / 85%);
 }
 
 .story-open-rule {
-  background: #B97865;
+  background: #7F95AB;
 }
 
 .story-open-text {
-  color: #44413C;
-  text-shadow: 0 0 8px rgb(255 248 242 / 75%);
+  color: #3E4A5C;
+  text-shadow: 0 0 8px rgb(248 249 251 / 75%);
 }
 
 .story-open-number {
-  color: color-mix(in srgb, #D9A08C 30%, transparent);
+  color: color-mix(in srgb, #9DB2C7 30%, transparent);
 }
 
 /* Photo frame: light paper mat with a warm-gray edge */
 .story-open-photo {
-  background: #FFF8F2;
+  background: #F8F9FB;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, #B97865 35%, transparent),
-    0 18px 34px -16px color-mix(in srgb, #44413C 32%, transparent);
+    0 0 0 1px color-mix(in srgb, #7F95AB 35%, transparent),
+    0 18px 34px -16px color-mix(in srgb, #3E4A5C 32%, transparent);
 }
 
 
@@ -4421,7 +4421,7 @@
   margin: -1.9rem auto 0;
   user-select: none;
   pointer-events: none;
-  filter: drop-shadow(0 4px 6px color-mix(in srgb, #44413C 15%, transparent));
+  filter: drop-shadow(0 4px 6px color-mix(in srgb, #3E4A5C 15%, transparent));
 }
 
 
@@ -4442,7 +4442,7 @@
   letter-spacing: 0.22em;
   line-height: 1.3;
   text-transform: uppercase;
-  color: #9B6554;
+  color: #4F647A;
 }
 
 
@@ -4453,7 +4453,7 @@
    behind the card and lets the photos come through at the edges.
    ========================================================================== */
 .loading-screen--plain .background-video__veil {
-  background: linear-gradient(180deg, #F1C8B8 0%, #FFF8F2 50%, #F1C8B8 100%);
+  background: linear-gradient(180deg, #C5D6E8 0%, #F8F9FB 50%, #C5D6E8 100%);
 }
 
 .loading-screen--plain .loading-screen__plain-photo-vignette {
@@ -4463,8 +4463,8 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse 70% 62% at 50% 50%,
-    rgb(255 248 242 / 55%) 0%,
-    rgb(255 248 242 / 22%) 55%,
+    rgb(248 249 251 / 55%) 0%,
+    rgb(248 249 251 / 22%) 55%,
     transparent 100%
   );
 }
@@ -4490,12 +4490,12 @@
 /* Frosted card: the photos glow faintly through it, text stays crisp */
 .loading-screen--plain .loading-screen__save-date {
   background:
-    radial-gradient(85% 38% at 50% 0%, rgb(255 248 242 / 70%) 0%, transparent 72%) padding-box,
+    radial-gradient(85% 38% at 50% 0%, rgb(248 249 251 / 70%) 0%, transparent 72%) padding-box,
     linear-gradient(
       180deg,
-      rgb(255 248 242 / 86%) 0%,
-      rgb(255 248 242 / 82%) 55%,
-      color-mix(in srgb, var(--ls-blush) 45%, rgb(255 248 242 / 80%)) 100%
+      rgb(248 249 251 / 86%) 0%,
+      rgb(248 249 251 / 82%) 55%,
+      color-mix(in srgb, var(--ls-blush) 45%, rgb(248 249 251 / 80%)) 100%
     ) padding-box;
   -webkit-backdrop-filter: blur(10px) saturate(1.1);
   backdrop-filter: blur(10px) saturate(1.1);
@@ -4520,12 +4520,12 @@
    No panel behind the couple names. Kept last so it wins.
    ========================================================================== */
 .loading-screen--invitation:not(.loading-screen--plain) {
-  --ls-navy: #44413C;
-  --ls-navy-soft: #44413C;
-  --ls-peach: #D9A08C;
-  --ls-peach-warm: #B97865;
-  --ls-peach-light: #F1C8B8;
-  --ls-ivory: #FFF8F2;
+  --ls-navy: #3E4A5C;
+  --ls-navy-soft: #3E4A5C;
+  --ls-peach: #9DB2C7;
+  --ls-peach-warm: #7F95AB;
+  --ls-peach-light: #C5D6E8;
+  --ls-ivory: #F8F9FB;
   /* Type turns navy; the "shadow" token becomes a soft ivory halo so text lifts off the photos */
   --ls-type-light: var(--ls-navy);
   --ls-type-muted: var(--ls-navy-soft);
@@ -4541,16 +4541,16 @@
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 62% 48% at 50% 46%, rgb(255 248 242 / 62%) 0%, rgb(255 248 242 / 28%) 55%, transparent 100%),
-    linear-gradient(180deg, rgb(241 200 184 / 55%) 0%, transparent 22%, transparent 78%, rgb(241 200 184 / 60%) 100%);
+    radial-gradient(ellipse 62% 48% at 50% 46%, rgb(248 249 251 / 62%) 0%, rgb(248 249 251 / 28%) 55%, transparent 100%),
+    linear-gradient(180deg, rgb(195 211 230 / 55%) 0%, transparent 22%, transparent 78%, rgb(195 211 230 / 60%) 100%);
 }
 
 /* Headline + small caps in navy with an ivory halo */
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-headline {
   color: var(--ls-navy);
   text-shadow:
-    0 0 1px rgb(255 248 242 / 90%),
-    0 2px 18px rgb(255 248 242 / 85%);
+    0 0 1px rgb(248 249 251 / 90%),
+    0 2px 18px rgb(248 249 251 / 85%);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) :is(
@@ -4562,8 +4562,8 @@
   .loading-screen__std-venue-name
 ) {
   text-shadow:
-    0 0 1px rgb(255 248 242 / 90%),
-    0 1px 12px rgb(255 248 242 / 90%);
+    0 0 1px rgb(248 249 251 / 90%),
+    0 1px 12px rgb(248 249 251 / 90%);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-kicker,
@@ -4594,13 +4594,13 @@
   font-size: clamp(2.8rem, 13vw, 5rem);
   letter-spacing: 0.08em;
   text-shadow:
-    0 0 2px rgb(255 248 242 / 95%),
-    0 0 14px rgb(255 248 242 / 90%),
-    0 0 30px rgb(255 248 242 / 75%);
+    0 0 2px rgb(248 249 251 / 95%),
+    0 0 14px rgb(248 249 251 / 90%),
+    0 0 30px rgb(248 249 251 / 75%);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .ls-names__and {
-  text-shadow: 0 0 2px rgb(255 248 242 / 95%), 0 0 14px rgb(255 248 242 / 90%);
+  text-shadow: 0 0 2px rgb(248 249 251 / 95%), 0 0 14px rgb(248 249 251 / 90%);
   display: flex;
   align-items: center;
   gap: 0.45em;
@@ -4624,14 +4624,14 @@
 
 /* Date cards: ivory frame, light bottom fade so the navy numbers read on the photos */
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-box {
-  border: 1px solid rgb(255 248 242 / 85%);
+  border: 1px solid rgb(248 249 251 / 85%);
   box-shadow:
-    0 0 0 4px rgb(255 248 242 / 45%),
+    0 0 0 4px rgb(248 249 251 / 45%),
     0 14px 30px -14px color-mix(in srgb, var(--ls-navy) 45%, transparent);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-box-overlay {
-  background: linear-gradient(180deg, transparent 0%, transparent 45%, rgb(255 248 242 / 88%) 100%);
+  background: linear-gradient(180deg, transparent 0%, transparent 45%, rgb(248 249 251 / 88%) 100%);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-box-label {
@@ -4648,7 +4648,7 @@
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-track {
-  background: rgb(255 248 242 / 80%);
+  background: rgb(248 249 251 / 80%);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ls-navy) 15%, transparent);
 }
 
@@ -4738,7 +4738,7 @@
 /* Warm placeholder while a tile is still downloading, so the strip never looks empty */
 .background-video .loading-screen__slide-photo {
   background:
-    linear-gradient(135deg, #F1C8B8 0%, #D9A08C 55%, #F1C8B8 100%);
+    linear-gradient(135deg, #C5D6E8 0%, #9DB2C7 55%, #C5D6E8 100%);
 }
 
 /* ==========================================================================
@@ -4764,7 +4764,7 @@
   font-weight: 500;
   font-style: italic;
   letter-spacing: 0.08em;
-  color: var(--color-welcome-heading, #44413C);
+  color: var(--color-welcome-heading, #3E4A5C);
 }
 
 /* Small peach dots either side of the time */
@@ -4774,7 +4774,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #B97865;
+  background: #7F95AB;
 }
 
 .loading-screen--invitation .loading-screen__std-venue-name {
@@ -4783,7 +4783,7 @@
   font-style: normal;
   line-height: 1.15;
   letter-spacing: 0.02em;
-  color: var(--color-welcome-navy, #44413C);
+  color: var(--color-welcome-navy, #3E4A5C);
 }
 
 /* ==========================================================================
@@ -4849,9 +4849,9 @@
   background: linear-gradient(
     105deg,
     transparent 30%,
-    rgb(255 248 242 / 0%) 38%,
-    rgb(255 248 242 / 55%) 48%,
-    rgb(241 200 184 / 0%) 58%,
+    rgb(248 249 251 / 0%) 38%,
+    rgb(248 249 251 / 55%) 48%,
+    rgb(195 211 230 / 0%) 58%,
     transparent 70%
   );
   transform: translateX(-130%);
@@ -4897,18 +4897,18 @@
   height: 6px;
   overflow: visible;
   border-radius: 999px;
-  background: linear-gradient(90deg, #F1C8B8, #F1C8B8);
+  background: linear-gradient(90deg, #C5D6E8, #C5D6E8);
   box-shadow:
-    inset 0 1px 2px color-mix(in srgb, #B97865 35%, transparent),
-    0 0 0 1px rgb(255 248 242 / 85%),
-    0 2px 8px -2px color-mix(in srgb, #B97865 45%, transparent);
+    inset 0 1px 2px color-mix(in srgb, #7F95AB 35%, transparent),
+    0 0 0 1px rgb(248 249 251 / 85%),
+    0 2px 8px -2px color-mix(in srgb, #7F95AB 45%, transparent);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-bar {
   position: relative;
   border-radius: 999px;
-  background: linear-gradient(90deg, #D9A08C 0%, #B97865 50%, #B97865 100%);
-  box-shadow: 0 0 10px color-mix(in srgb, #B97865 55%, transparent);
+  background: linear-gradient(90deg, #9DB2C7 0%, #7F95AB 50%, #7F95AB 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, #7F95AB 55%, transparent);
 }
 
 /* Sheen rides on its own layer so it doesn't share the bar's inline animation-duration */
@@ -4928,14 +4928,14 @@
   z-index: 1;
   width: 12px;
   height: 12px;
-  background: radial-gradient(circle at 35% 35%, #FFF8F2 0%, #D9A08C 45%, #B97865 100%);
+  background: radial-gradient(circle at 35% 35%, #F8F9FB 0%, #9DB2C7 45%, #7F95AB 100%);
   box-shadow:
-    0 0 0 2px rgb(255 248 242 / 90%),
-    0 0 14px 3px color-mix(in srgb, #B97865 60%, transparent);
+    0 0 0 2px rgb(248 249 251 / 90%),
+    0 0 14px 3px color-mix(in srgb, #7F95AB 60%, transparent);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-status {
-  color: #9B6554;
+  color: #4F647A;
 }
 
 /* ==========================================================================
@@ -4964,10 +4964,10 @@
   font-weight: 500;
   letter-spacing: 0.03em;
   text-transform: none;
-  color: #44413C; /* slate navy, matches the rest of the loader text */
+  color: #3E4A5C; /* slate navy, matches the rest of the loader text */
   text-shadow:
-    0 0 2px rgb(255 248 242 / 95%),
-    0 0 12px rgb(255 248 242 / 90%);
+    0 0 2px rgb(248 249 251 / 95%),
+    0 0 12px rgb(248 249 251 / 90%);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-status::after {
@@ -4993,13 +4993,13 @@
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-track {
   height: 3px;
   overflow: hidden;
-  background: color-mix(in srgb, #D9A08C 45%, #FFF8F2);
-  box-shadow: 0 0 0 1px rgb(255 248 242 / 70%);
+  background: color-mix(in srgb, #9DB2C7 45%, #F8F9FB);
+  box-shadow: 0 0 0 1px rgb(248 249 251 / 70%);
 }
 
 .loading-screen--invitation:not(.loading-screen--plain) .loading-screen__std-bar {
-  background: linear-gradient(90deg, #D9A08C 0%, #B97865 60%, #B97865 100%);
-  box-shadow: 0 0 8px color-mix(in srgb, #B97865 60%, transparent);
+  background: linear-gradient(90deg, #9DB2C7 0%, #7F95AB 60%, #7F95AB 100%);
+  box-shadow: 0 0 8px color-mix(in srgb, #7F95AB 60%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5031,8 +5031,8 @@
   font-family: "Cormorant Garamond", "SortsMillGoudy", Georgia, serif;
   text-transform: none;
   text-shadow:
-    0 0 2px rgb(255 248 242 / 95%),
-    0 0 14px rgb(255 248 242 / 85%);
+    0 0 2px rgb(248 249 251 / 95%),
+    0 0 14px rgb(248 249 251 / 85%);
 }
 
 .home-hero--plain .home-hero-meta-time {
@@ -5043,7 +5043,7 @@
   font-style: italic;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: #44413C;
+  color: #3E4A5C;
 }
 
 .home-hero--plain .home-hero-meta-time::before,
@@ -5052,7 +5052,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #B97865;
+  background: #7F95AB;
 }
 
 .home-hero--plain .home-hero-meta-venue {
@@ -5061,7 +5061,7 @@
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: 0.02em;
-  color: #44413C;
+  color: #3E4A5C;
 }
 
 /* Countdown band — light peach fade rising from the bottom edge */
@@ -5069,9 +5069,9 @@
   padding-top: clamp(1.5rem, 5vh, 2.75rem);
   background: linear-gradient(
     to top,
-    rgb(217 160 140 / 92%) 0%,
-    rgb(241 200 184 / 85%) 45%,
-    rgb(241 200 184 / 40%) 75%,
+    rgb(157 178 199 / 92%) 0%,
+    rgb(195 211 230 / 85%) 45%,
+    rgb(195 211 230 / 40%) 75%,
     transparent 100%
   );
 }
@@ -5083,7 +5083,7 @@
   width: min(12rem, 50%);
   height: 1px;
   margin: 0 auto 0.7rem;
-  background: linear-gradient(90deg, transparent, #B97865, transparent);
+  background: linear-gradient(90deg, transparent, #7F95AB, transparent);
 }
 
 .home-hero--plain .home-hero-countdown-heading {
@@ -5093,59 +5093,59 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: none;
-  color: #44413C;
+  color: #3E4A5C;
   text-shadow: none;
 }
 
 .home-hero--plain .home-hero-countdown-value {
-  color: #44413C;
-  text-shadow: 0 1px 0 rgb(255 248 242 / 70%);
+  color: #3E4A5C;
+  text-shadow: 0 1px 0 rgb(248 249 251 / 70%);
 }
 
 .home-hero--plain .home-hero-countdown-label {
-  color: #9B6554;
+  color: #4F647A;
   text-shadow: none;
 }
 
 /* ==========================================================================
    Home hero (plain) — ivory & gold lace colour pass, matching the welcome card and
    the envelope. Kept last so it wins over the older passes above.
-     cream       #FBF6EE → #F0E5D5 — page ground, with the welcome card's faint gold lace
-     gold        #B8925A — rules, frames, dots, countdown labels (#9C7A43 for "Invited!")
-     burgundy    #6A0D28 — "YOU'RE", the date, the venue, countdown numbers
-     charcoal    #44413C — the quieter lines ("We are getting married", the time)
+     cream       #FBF9F7 → #EDE6E1 — page ground, with the welcome card's faint gold lace
+     gold        #7F95AB — rules, frames, dots, countdown labels (#436D9C for "Invited!")
+     burgundy    #4D5C73 — "YOU'RE", the date, the venue, countdown numbers
+     charcoal    #3E4A5C — the quieter lines ("We are getting married", the time)
    ========================================================================== */
 .home-hero--plain {
-  --hh-burgundy: #6A0D28;
-  --hh-gold: #B8925A;
-  --hh-gold-deep: #9C7A43;
-  --hh-gold-light: #E9D3A6;
-  --hh-cream: #FBF6EE;
-  --hh-cream-deep: #F0E5D5;
-  --hh-charcoal: #44413C;
+  --hh-burgundy: #4D5C73;
+  --hh-gold: #7F95AB;
+  --hh-gold-deep: #436D9C;
+  --hh-gold-light: #D4DFEA;
+  --hh-cream: #FBF9F7;
+  --hh-cream-deep: #EDE6E1;
+  --hh-charcoal: #3E4A5C;
   background:
     radial-gradient(120% 60% at 50% 0%, rgb(255 253 248 / 85%) 0%, transparent 60%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E %3Cg fill='%23B8925A' fill-opacity='0.16'%3E%3Ccircle cx='11' cy='11' r='1.2'/%3E%3Ccircle cx='14.20' cy='11.00' r='1.1'/%3E%3Ccircle cx='12.60' cy='13.77' r='1.1'/%3E%3Ccircle cx='9.40' cy='13.77' r='1.1'/%3E%3Ccircle cx='7.80' cy='11.00' r='1.1'/%3E%3Ccircle cx='9.40' cy='8.23' r='1.1'/%3E%3Ccircle cx='12.60' cy='8.23' r='1.1'/%3E%3Ccircle cx='33' cy='33' r='1.2'/%3E%3Ccircle cx='36.20' cy='33.00' r='1.1'/%3E%3Ccircle cx='34.60' cy='35.77' r='1.1'/%3E%3Ccircle cx='31.40' cy='35.77' r='1.1'/%3E%3Ccircle cx='29.80' cy='33.00' r='1.1'/%3E%3Ccircle cx='31.40' cy='30.23' r='1.1'/%3E%3Ccircle cx='34.60' cy='30.23' r='1.1'/%3E%3C/g%3E %3Cg fill='%23B8925A' fill-opacity='0.12'%3E%3Ccircle cx='33' cy='11' r='0.8'/%3E%3Ccircle cx='11' cy='33' r='0.8'/%3E%3Ccircle cx='22' cy='22' r='0.6'/%3E%3Ccircle cx='0' cy='22' r='0.6'/%3E%3Ccircle cx='44' cy='22' r='0.6'/%3E%3Ccircle cx='22' cy='0' r='0.6'/%3E%3Ccircle cx='22' cy='44' r='0.6'/%3E%3C/g%3E %3C/svg%3E") 0 0 / 44px 44px,
-    linear-gradient(180deg, var(--hh-cream) 0%, #F6EEE2 55%, var(--hh-cream-deep) 100%);
+    linear-gradient(180deg, var(--hh-cream) 0%, #F7F4EE 55%, var(--hh-cream-deep) 100%);
 }
 
 /* Soft cream mist behind the wording */
 .home-hero--plain .home-hero-mist {
   background: radial-gradient(
     ellipse at center,
-    rgb(251 246 238 / 80%) 0%,
-    rgb(251 246 238 / 55%) 40%,
-    rgb(251 246 238 / 15%) 60%,
+    rgb(240 244 249 / 80%) 0%,
+    rgb(240 244 249 / 55%) 40%,
+    rgb(240 244 249 / 15%) 60%,
     transparent 74%
   );
 }
 
 /* Double frame in champagne gold */
 .home-hero-plain-frame {
-  border-color: color-mix(in srgb, var(--hh-gold, #B8925A) 60%, transparent);
+  border-color: color-mix(in srgb, var(--hh-gold, #7F95AB) 60%, transparent);
 }
 .home-hero-plain-frame::after {
-  border-color: color-mix(in srgb, var(--hh-gold, #B8925A) 35%, transparent);
+  border-color: color-mix(in srgb, var(--hh-gold, #7F95AB) 35%, transparent);
 }
 
 /* Title: "YOU'RE" burgundy, "Invited!" in deep gold script */
@@ -5205,18 +5205,18 @@
 
 /* Cover photo: cream mat, gold hairline frame and arch, warm golden shadow */
 .home-hero-cover::before {
-  border-color: color-mix(in srgb, var(--hh-gold, #B8925A) 60%, transparent);
+  border-color: color-mix(in srgb, var(--hh-gold, #7F95AB) 60%, transparent);
 }
 .home-hero-cover__frame {
-  background: var(--hh-cream-deep, #F0E5D5);
-  border-color: var(--hh-cream, #FBF6EE);
+  background: var(--hh-cream-deep, #EDE6E1);
+  border-color: var(--hh-cream, #FBF9F7);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--hh-gold, #B8925A) 55%, transparent),
-    0 30px 55px -30px rgb(120 90 50 / 35%),
-    0 10px 24px -14px rgb(184 146 90 / 35%);
+    0 0 0 1px color-mix(in srgb, var(--hh-gold, #7F95AB) 55%, transparent),
+    0 30px 55px -30px rgb(51 83 119 / 35%),
+    0 10px 24px -14px rgb(90 134 184 / 35%);
 }
 .home-hero-cover__frame::after {
-  background: linear-gradient(180deg, transparent 72%, rgb(251 246 238 / 35%) 100%);
+  background: linear-gradient(180deg, transparent 72%, rgb(240 244 249 / 35%) 100%);
 }
 
 /* Countdown band: soft champagne rising from the bottom edge, gold hairline, burgundy numbers,
@@ -5224,9 +5224,9 @@
 .home-hero--plain .home-hero-countdown-bar {
   background: linear-gradient(
     to top,
-    rgb(240 229 213 / 98%) 0%,
-    rgb(246 238 226 / 92%) 50%,
-    rgb(251 246 238 / 40%) 80%,
+    rgb(215 226 238 / 98%) 0%,
+    rgb(228 235 244 / 92%) 50%,
+    rgb(240 244 249 / 40%) 80%,
     transparent 100%
   );
   border-top: 0;
@@ -5254,7 +5254,7 @@
 
 /* ==========================================================================
    Love story chapters — hearts & shadows in the story motif
-     golden yellow #F6C44F · cream #FFF8E6 · olive sage #7A8F5A · warm taupe #C4B49A
+     golden yellow #A7C4C9 · cream #EDF2F8 · olive sage #6A8F98 · warm taupe #BCC5D6
    (rising heart colours are set in StorySection.tsx → STORY_HEART_COLORS)
    ========================================================================== */
 /* Soft glow behind each chapter on the photo's side: warm taupe at the heart of it, a breath of
@@ -5263,19 +5263,19 @@
 .love-story-root .story-open-wash--right {
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, #C4B49A 42%, transparent) 0%,
-    color-mix(in srgb, #F6C44F 18%, transparent) 55%,
+    color-mix(in srgb, #BCC5D6 42%, transparent) 0%,
+    color-mix(in srgb, #A7C4C9 18%, transparent) 55%,
     transparent 100%
   );
 }
 
 /* Photo frame: cream mat, taupe hairline, a soft olive-tinted shadow */
 .love-story-root .story-open-photo {
-  background: #FFF8E6;
+  background: #EDF2F8;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, #C4B49A 70%, transparent),
-    0 18px 34px -16px rgb(122 143 90 / 38%),
-    0 6px 14px -8px rgb(196 180 154 / 45%);
+    0 0 0 1px color-mix(in srgb, #BCC5D6 70%, transparent),
+    0 18px 34px -16px rgb(90 115 143 / 38%),
+    0 6px 14px -8px rgb(154 174 196 / 45%);
 }
 
 /* Guest arrival time under the ceremony time (hero.tsx) */
@@ -5289,8 +5289,210 @@
 }
 
 .home-hero--plain .home-hero-meta-arrival {
-  color: #44413C;
+  color: #3E4A5C;
   text-shadow:
-    0 0 2px rgb(255 248 242 / 95%),
-    0 0 14px rgb(255 248 242 / 85%);
+    0 0 2px rgb(248 249 251 / 95%),
+    0 0 14px rgb(248 249 251 / 85%);
+}
+
+
+/* ==========================================================================
+   Silk-only background (components/silk-backdrop.tsx) — loader, envelope and
+   home hero; no photos. Powder-blue satin (#C5D6E8): a lit base, broad diagonal
+   drapes, a gliding sheen and a fine blue weave. Change --silk to retint it.
+   ========================================================================== */
+.silk-backdrop {
+  --silk: #C5D6E8;
+  --silk-hi: color-mix(in srgb, var(--silk) 28%, white);        /* light catching the satin */
+  --silk-lo: color-mix(in srgb, var(--silk) 72%, #5B7A99);      /* shadow in a fold */
+  --silk-deep: color-mix(in srgb, var(--silk) 58%, #4D5C73);    /* deepest crease */
+  /* the shared fold / sheen layers above read these */
+  --ls-plain-bg: var(--silk);
+  --ls-silk-light: var(--silk-hi);
+  --ls-silk-shade: var(--silk-lo);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 75% 50% at 28% 18%, color-mix(in srgb, var(--silk-hi) 85%, transparent) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 45% at 78% 52%, color-mix(in srgb, var(--silk-hi) 55%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 95% 60% at 85% 100%, color-mix(in srgb, var(--silk-deep) 55%, transparent) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 50% at 0% 70%, color-mix(in srgb, var(--silk-lo) 60%, transparent) 0%, transparent 65%),
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--silk) 65%, white) 0%,
+      var(--silk) 42%,
+      color-mix(in srgb, var(--silk) 88%, #5B7A99) 100%);
+}
+
+/* Broad satin drapes: soft light ridges and shadowed valleys running diagonally */
+.silk-backdrop::before,
+.silk-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+}
+
+.silk-backdrop::before {
+  background:
+    radial-gradient(120% 9% at 30% 24%, color-mix(in srgb, var(--silk-hi) 90%, transparent) 0%, transparent 70%),
+    radial-gradient(120% 11% at 62% 38%, color-mix(in srgb, var(--silk-lo) 70%, transparent) 0%, transparent 72%),
+    radial-gradient(120% 8% at 40% 52%, color-mix(in srgb, var(--silk-hi) 80%, transparent) 0%, transparent 70%),
+    radial-gradient(120% 12% at 70% 66%, color-mix(in srgb, var(--silk-deep) 45%, transparent) 0%, transparent 72%),
+    radial-gradient(120% 9% at 35% 80%, color-mix(in srgb, var(--silk-hi) 75%, transparent) 0%, transparent 70%);
+  transform: rotate(-24deg);
+  filter: blur(14px);
+  animation: silk-drape 26s ease-in-out infinite alternate;
+}
+
+.silk-backdrop::after {
+  background:
+    radial-gradient(110% 7% at 55% 30%, color-mix(in srgb, var(--silk-lo) 55%, transparent) 0%, transparent 70%),
+    radial-gradient(110% 6% at 45% 60%, color-mix(in srgb, white 55%, transparent) 0%, transparent 70%),
+    radial-gradient(110% 8% at 60% 86%, color-mix(in srgb, var(--silk-lo) 50%, transparent) 0%, transparent 70%);
+  transform: rotate(18deg);
+  filter: blur(18px);
+  opacity: 0.75;
+  animation: silk-drape-b 32s ease-in-out infinite alternate;
+}
+
+.silk-backdrop .loading-screen__silk-fold {
+  filter: blur(20px);
+}
+.silk-backdrop .loading-screen__silk-fold--a { opacity: 0.7; }
+.silk-backdrop .loading-screen__silk-fold--b { opacity: 0.35; }
+
+/* Brighter gliding sheen so it reads as satin */
+.silk-backdrop .loading-screen__silk-sheen {
+  mix-blend-mode: screen;
+  opacity: 0.65;
+}
+
+/* Fine blue weave (the shared grain is tinted brown) */
+.silk-backdrop .loading-screen__silk-grain {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.29  0 0 0 0 0.36  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@keyframes silk-drape {
+  from { transform: rotate(-24deg) translate3d(-3%, -2%, 0) scale(1); }
+  to { transform: rotate(-21deg) translate3d(3%, 2%, 0) scale(1.05); }
+}
+
+@keyframes silk-drape-b {
+  from { transform: rotate(18deg) translate3d(2%, 1%, 0) scale(1.03); }
+  to { transform: rotate(15deg) translate3d(-3%, -2%, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silk-backdrop::before,
+  .silk-backdrop::after,
+  .silk-backdrop .loading-screen__silk-fold,
+  .silk-backdrop .loading-screen__silk-sheen {
+    animation: none;
+  }
+}
+
+/* Venue address under the venue name */
+.loading-screen__plain-venue-address {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: "SortsMillGoudy", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(0.78rem, 3vw, 0.92rem);
+  line-height: 1.35;
+  color: var(--color-welcome-text-soft);
+}
+
+/* Countdown — a quiet script-free line above the loading status */
+.loading-screen__plain-countdown {
+  margin: 0.35rem 0 0;
+  text-align: center;
+  font-size: clamp(0.6rem, 2.6vw, 0.74rem);
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-motif-accent);
+}
+
+@media (max-height: 680px) {
+  .loading-screen__plain-venue-address {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Envelope → home hero hand-off (components/loader/Hero.tsx sets <html data-hero-handoff>)
+   flying  — the photo card is in the air: hold back the real cover and the copy
+   landing — the card has landed on the cover: show the cover at once, ease the copy in
+   ========================================================================== */
+html[data-hero-handoff="flying"] .home-hero-cover__frame {
+  visibility: hidden;
+}
+
+html[data-hero-handoff="flying"] .home-hero-cover__vine,
+html[data-hero-handoff="flying"] .home-hero-cover::before {
+  opacity: 0;
+}
+
+html[data-hero-handoff="flying"] .home-hero-copy {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+html[data-hero-handoff="flying"] .home-hero-countdown-bar {
+  opacity: 0 !important;
+}
+
+html[data-hero-handoff="landing"] .home-hero-cover__vine,
+html[data-hero-handoff="landing"] .home-hero-cover::before {
+  transition: opacity 0.8s ease 0.2s;
+}
+
+html[data-hero-handoff="landing"] .home-hero-copy {
+  transition:
+    opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+html[data-hero-handoff="landing"] .home-hero-countdown-bar {
+  transition: opacity 0.9s ease 0.45s;
+}
+
+/* Home hero background photos (content/site.ts → homeHero.backgroundImages) */
+.home-hero-bg-photos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-hero-bg-photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+}
+
+.home-hero-bg-photo[data-active] {
+  opacity: 1;
+}
+
+/* Ivory wash (opacity from homeHero.backgroundVeil), a little stronger behind the centre text */
+.home-hero-bg-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgb(251 249 247 / 70%) 0%, transparent 75%),
+    rgb(251 249 247 / 85%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-bg-photo {
+    transition: none;
+  }
 }

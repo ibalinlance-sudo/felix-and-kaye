@@ -37,7 +37,7 @@ const CORNER_DECO_CLASS =
 
 // Light palette — the section has no background and sits on the bright peach Silk backdrop.
 // Everything is white (titles, times, descriptions, bullets) with a navy halo so it reads on peach.
-const IVORY = "#FFF8F2"
+const IVORY = "#F8F9FB"
 const CREAM = "#FFFFFF"
 const PALE = "#FFFFFF"
 const LINE = "rgb(255 255 255 / 92%)"
@@ -225,7 +225,7 @@ export function WeddingTimeline() {
       </div>
 
       {/* Header */}
-      <div className="relative z-20 mx-auto mb-8 max-w-5xl px-3 text-center @container/timeline sm:mb-10 sm:px-4 md:mb-12">
+      <div data-part="weddingTimeline:header" className="relative z-20 mx-auto mb-8 max-w-5xl px-3 text-center @container/timeline sm:mb-10 sm:px-4 md:mb-12">
         <div className="mx-auto mb-4 sm:mb-5 md:mb-6">
           <OutsideDivider />
         </div>
@@ -247,7 +247,7 @@ export function WeddingTimeline() {
       </div>
 
       {/* Timeline */}
-      <div className="relative z-20 mx-auto max-w-6xl px-3 sm:px-5 lg:px-8">
+      <div data-part="weddingTimeline:timeline" className="relative z-20 mx-auto max-w-6xl px-3 sm:px-5 lg:px-8">
         <TimelineSpine>
           <div className="space-y-7 sm:space-y-8 md:space-y-10 lg:space-y-12">
             {timelineEvents.map((event, index) => (

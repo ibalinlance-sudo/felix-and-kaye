@@ -8,7 +8,7 @@ import { useSiteConfig } from '@/hooks/use-site-config';
 import { siteConfig as defaultSiteConfig } from '@/content/site';
 import { PhotoBackground } from '@/components/loader/invite-photo-backdrop';
 import { TintedDeco } from '@/components/tinted-deco';
-import { SectionBackdrop } from '@/components/section-backdrop';
+import { SilkBackdrop } from '@/components/silk-backdrop';
 import { LoaderPoster } from '@/components/loader/LoaderPoster';
 import { posterThemeVars } from '@/components/loader/PosterBackdrop';
 import './loading-screen.css';
@@ -91,8 +91,10 @@ const PLAIN_MOTES = Array.from({ length: 14 }, (_, i) => ({
   petal: i % 3 === 0,
 }))
 
-// "ZION EVENT PLACE" → "Zion Event Place" (the venue is stored in caps for other sections)
+// "ZION EVENT PLACE" → "Zion Event Place" (the venue is stored in caps for other sections).
+// Mixed-case names are left alone so abbreviations like "SRP" keep their capitals.
 function toTitleCase(text: string) {
+  if (text !== text.toUpperCase()) return text;
   return text.toLowerCase().replace(/(^|[\s\-/(])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase());
 }
 
@@ -122,9 +124,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, onFade
   const plainTheme = content.plainTheme ?? defaultSiteConfig.loadingScreen.plainTheme;
   const cornerDecos = content.cornerDecos ?? defaultSiteConfig.loadingScreen.cornerDecos;
   const plainInvite = content.plainInvite ?? defaultSiteConfig.loadingScreen.plainInvite;
-  // Word between the couple's names ("and", "&", …) and the plain loader's photo wash
+  // Word between the couple's names ("and", "&", …)
   const namesJoiner = content.namesJoiner ?? defaultSiteConfig.loadingScreen.namesJoiner;
-  const plainPhotoVeil = content.plainPhotoVeil ?? defaultSiteConfig.loadingScreen.plainPhotoVeil;
   const posterTheme = { ...defaultSiteConfig.loadingScreen.poster.theme, ...content.poster?.theme };
 
   const reduceMotion = useReducedMotion();
@@ -311,16 +312,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, onFade
 
       {isPlain && (
         <>
-          <PhotoBackground
-            photos={backgroundPhotos}
-            desktopPhotos={backgroundPhotosDesktop}
-            veil={plainPhotoVeil}
-          />
-          <div className="loading-screen__plain-photo-vignette" aria-hidden="true" />
-          <div className="ls-plain-glow" aria-hidden="true" />
-          {/* Paper grain + rising pink hearts, same as the invitation sections (section-backdrop.tsx);
-              no extra wash — the photo background already has its blush veil */}
-          <SectionBackdrop wash={false} overlay />
+          {/* Plain invitation: silk fabric only — no photo marquee (components/silk-backdrop.tsx) */}
+          <SilkBackdrop />
           {!reduceMotion && (
             <div className="ls-plain-motes" aria-hidden="true">
               {PLAIN_MOTES.map((m, i) => (
@@ -418,7 +411,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, onFade
               {content.headline}
             </h1>
           )}
-          {countdownText && (
+          {countdownText && !isPlain && (
             <p className="loading-screen__std-kicker ls-reveal" style={revealDelay(250, 0)}>
               {countdownText}
             </p>
@@ -519,23 +512,45 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, onFade
         )}
 
         <footer className="loading-screen__std-footer flex flex-col items-center w-full pt-1 px-6 flex-shrink-0">
-          {content.showCeremonyDetails && (ceremonyLine || siteConfig.ceremony.location) && (
+          {content.showCeremonyDetails && (ceremonyLine || venueName) && (
             <div className="loading-screen__std-venue ls-reveal" style={revealDelay(900, 3200)}>
-              {ceremonyLine && <span className="loading-screen__std-venue-time">{ceremonyLine}</span>}
-              {arrivalLine && (
-                <span className="loading-screen__std-venue-time">Guest Arrival · {arrivalLine}</span>
+              {isPlain ? (
+                // Plain invitation: one time line, then the venue
+                (ceremonyLine || arrivalLine) && (
+                  <span className="loading-screen__std-venue-time">
+                    {[ceremonyLine, arrivalLine && `Guest Arrival ${arrivalLine}`].filter(Boolean).join(' · ')}
+                  </span>
+                )
+              ) : (
+                <>
+                  {ceremonyLine && <span className="loading-screen__std-venue-time">{ceremonyLine}</span>}
+                  {arrivalLine && (
+                    <span className="loading-screen__std-venue-time">Guest Arrival · {arrivalLine}</span>
+                  )}
+                </>
               )}
-              {siteConfig.ceremony.location && (
-                <span className="loading-screen__std-venue-name">{toTitleCase(siteConfig.ceremony.location)}</span>
+              {venueName && <span className="loading-screen__std-venue-name">{toTitleCase(venueName)}</span>}
+              {isPlain && venueAddress && (
+                <span className="loading-screen__plain-venue-address">{venueAddress}</span>
               )}
             </div>
           )}
-          <p className="loading-screen__std-eyebrow ls-reveal" style={revealDelay(1100, 3400)}>
-            {content.eyebrow}
-          </p>
-          <p className="loading-screen__std-copy ls-reveal" style={revealDelay(1250, 3550)}>
-            {content.message}
-          </p>
+          {isPlain ? (
+            countdownText && (
+              <p className="loading-screen__plain-countdown ls-reveal" style={revealDelay(0, 3500)}>
+                {countdownText}
+              </p>
+            )
+          ) : (
+            <>
+              <p className="loading-screen__std-eyebrow ls-reveal" style={revealDelay(1100, 3400)}>
+                {content.eyebrow}
+              </p>
+              <p className="loading-screen__std-copy ls-reveal" style={revealDelay(1250, 3550)}>
+                {content.message}
+              </p>
+            </>
+          )}
           <div className="loading-screen__std-rule" aria-hidden="true" />
           {statusMessages.length > 0 && (
             <p key={statusIndex} className="loading-screen__std-status">

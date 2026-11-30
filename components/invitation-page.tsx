@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useState, useCallback, useEffect } from "react"
+import { Fragment, Suspense, useState, useCallback, useEffect, type ReactNode } from "react"
 import { motion } from "motion/react"
 import dynamic from "next/dynamic"
 import { Hero as MainHero } from "@/components/sections/hero"
@@ -16,6 +16,8 @@ import { WeddingPlaylist } from "@/components/sections/wedding-playlist"
 import { PlainBubbles } from "@/components/loader/PlainBubbles"
 import type { SponsorsList } from "@/components/sections/entourage"
 import { IvoryBackdrop, ivorySectionStyle } from "@/components/ivory-backdrop"
+import { hiddenPartsCss, normalizeHiddenSections, normalizeSectionOrder } from "@/lib/site-sections"
+import { textStylesCss } from "@/lib/site-text-styles"
 
 // Wait this long after the loader starts before mounting the invitation sections behind it
 const MAIN_MOUNT_DELAY_MS = 400
@@ -78,6 +80,15 @@ const heroRevealVariants = {
     filter: "blur(0px)",
     transition: { duration: 1.28, ease: mainEntryEase, delay: 0.58 },
   },
+  // Photo hand-off: the envelope's photo card flies into the hero's cover, so the hero must
+  // already be in its final place (its cover and copy are revealed by loading-screen.css)
+  inPlace: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0 },
+  },
 }
 
 const sectionsRevealVariants = {
@@ -92,8 +103,8 @@ const sectionsRevealVariants = {
 
 /** WebGL Silk needs a hex color. */
 // Silk behind the invitation sections (React Bits Silk, components/silk.jsx), in the motif sage
-const SILK_COLOR = "#8A9A72" // motif sage
-const SILK_SHEEN_COLOR = "#F6E9DF" // highlights tinted blush ivory
+const SILK_COLOR = "#8FABC6" // motif sage
+const SILK_SHEEN_COLOR = "#F7F4EE" // highlights tinted blush ivory
 
 type InvitationPageProps = {
   /** Which principal-sponsor sheet the entourage shows (googleAPI.sponsorsInviteOne / Two) */
@@ -133,6 +144,7 @@ export function InvitationPage({ sponsorsList, showEntourage = true }: Invitatio
   )
   const [heroEnterFromLoading, setHeroEnterFromLoading] = useState(false)
   const [enteringFromInvite, setEnteringFromInvite] = useState(false)
+  const [photoHandoff, setPhotoHandoff] = useState(false)
 
   // When returning from /gallery, scroll to the #gallery hash in the URL
   useEffect(() => {
@@ -198,7 +210,8 @@ export function InvitationPage({ sponsorsList, showEntourage = true }: Invitatio
     setLoadingOverlayVisible(false)
   }, [])
 
-  const handleTransitionStart = useCallback(() => {
+  const handleTransitionStart = useCallback((mode?: "photo") => {
+    setPhotoHandoff(mode === "photo")
     setEnteringFromInvite(true)
     setAppState(AppState.DETAILS)
     window.scrollTo({ top: 0, behavior: "instant" })
@@ -214,12 +227,68 @@ export function InvitationPage({ sponsorsList, showEntourage = true }: Invitatio
   const pageScrollLocked = appState !== AppState.DETAILS
   const cinematicEntry = enteringFromInvite && detailsVisible
 
+  // Each reorderable section (ids from lib/site-sections.ts)
+  const renderSection = (id: string): ReactNode => {
+    switch (id) {
+      case "welcome":
+        return <Welcome />
+      case "loveStory":
+        return (
+          // Circle pattern behind the love story
+          <div className="relative">
+            <PlainBubbles />
+            <LoveStory skyBackdrop={false} />
+          </div>
+        )
+      case "countdown":
+        return <Countdown />
+      case "gallery":
+        return <Gallery />
+      case "messages":
+        return <Messages />
+      case "details":
+        return <Details />
+      case "weddingTimeline":
+        return <WeddingTimeline />
+      case "entourage":
+        return showEntourage ? <Entourage sponsorsList={sponsorsList} /> : null
+      case "guestList":
+        return <GuestList />
+      case "bookOfGuestsFaq":
+        return (
+          // One continuous cream lace ground behind Book of Guests and FAQ — no seam between them
+          <div className="relative isolate" style={ivorySectionStyle}>
+            {/* Lace edging + gilded top rule, and one double border around both sections */}
+            <IvoryBackdrop />
+            {siteConfig.bookOfGuests.showFrame && <div className="deco-frame" aria-hidden="true" />}
+            <BookOfGuests background={false} />
+            <FAQ background={false} />
+          </div>
+        )
+      case "registry":
+        return <Registry />
+      case "playlist":
+        return <WeddingPlaylist />
+      case "snapShare":
+        return <SnapShare />
+      case "seeYouThere":
+        // Full-bleed photo section — paints its own background
+        return <SeeYouThere />
+      default:
+        return null
+    }
+  }
+
   useEffect(() => {
     prefetchInvitationData({ sponsorsList, entourage: showEntourage })
   }, [sponsorsList, showEntourage])
 
   return (
       <div className={`relative min-h-screen bg-cloud text-charcoal selection:bg-birch selection:text-nut font-sans ${pageScrollLocked ? "overflow-hidden" : ""}`}>
+        {/* Dashboard → Site content: hidden parts and per-section text styles */}
+        {(siteConfig.hiddenParts?.length > 0 || Object.keys(siteConfig.textStyles ?? {}).length > 0) && (
+          <style>{hiddenPartsCss(siteConfig.hiddenParts) + textStylesCss(siteConfig.textStyles)}</style>
+        )}
         {openingCardVisible && (
           <OpeningCard
             onOpenStart={handleOpeningCardOpenStart}
@@ -255,9 +324,9 @@ export function InvitationPage({ sponsorsList, showEntourage = true }: Invitatio
             variants={detailsShellVariants}
             animate={detailsVisible ? "show" : "hidden"}
           >
-            {cinematicEntry && (
+            {cinematicEntry && !photoHandoff && (
               <motion.div
-                className="fixed inset-0 z-[28] pointer-events-none bg-[#FFF8F2]"
+                className="fixed inset-0 z-[28] pointer-events-none bg-[#F8F9FB]"
                 aria-hidden="true"
                 initial={{ clipPath: "circle(0% at 50% 46%)", opacity: 0.98 }}
                 animate={{ clipPath: "circle(145% at 50% 46%)", opacity: 0 }}
@@ -312,7 +381,9 @@ export function InvitationPage({ sponsorsList, showEntourage = true }: Invitatio
               <motion.div
                 variants={heroRevealVariants}
                 initial={false}
-                animate={cinematicEntry ? "show" : detailsVisible ? "show" : "hidden"}
+                animate={
+                  cinematicEntry && photoHandoff ? "inPlace" : cinematicEntry ? "show" : detailsVisible ? "show" : "hidden"
+                }
                 transition={cinematicEntry ? undefined : { duration: 0.01 }}
               >
                 <MainHero />
@@ -323,34 +394,13 @@ export function InvitationPage({ sponsorsList, showEntourage = true }: Invitatio
                 animate={cinematicEntry ? "show" : detailsVisible ? "show" : "hidden"}
                 transition={cinematicEntry ? undefined : { duration: 0.01 }}
               >
-               <Welcome />
-              {/* One continuous circle pattern behind the video and love story (same as Details) — no seam between them */}
-              <div className="relative">
-                <PlainBubbles />
-               {/* <CoupleVideo skyBackdrop={false} /> */}
-                <LoveStory skyBackdrop={false} />
-              </div>
-              <Countdown />
-              <Gallery />
-             {/*  <MessageVideo />*/}
-              <Messages />
-              <Details />
-              <WeddingTimeline />
-              {showEntourage && <Entourage sponsorsList={sponsorsList} />}
-              <GuestList />
-              {/* One continuous cream lace ground behind Book of Guests and FAQ — no seam between them */}
-              <div className="relative isolate" style={ivorySectionStyle}>
-                {/* Lace edging + gilded top rule, and one double border around both sections */}
-                <IvoryBackdrop />
-                {siteConfig.bookOfGuests.showFrame && <div className="deco-frame" aria-hidden="true" />}
-                <BookOfGuests background={false} />
-                <FAQ background={false} />
-              </div>
-              <Registry />
-              <WeddingPlaylist /> 
-              <SnapShare />
-              {/* Full-bleed photo section — paints its own background, so it sits outside the footer's pattern */}
-              <SeeYouThere />
+              {/* Hero and footer stay put; the rest follow siteConfig.sectionOrder, minus
+                  siteConfig.hiddenSections (dashboard → Site content) */}
+              {normalizeSectionOrder(siteConfig.sectionOrder)
+                .filter((id) => !normalizeHiddenSections(siteConfig.hiddenSections).includes(id))
+                .map((id) => (
+                <Fragment key={id}>{renderSection(id)}</Fragment>
+              ))}
               <div className="relative isolate" style={ivorySectionStyle}>
                 {/* Cream lace ground + lace edging (same as the other sections) and a double border around the footer */}
                 <IvoryBackdrop />

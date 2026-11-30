@@ -28,11 +28,11 @@ const aboveTheBeyond = localFont({
 // Cream mat with a fine gold edge and a warm golden shadow (same look as the welcome card)
 const videoFrameStyle = {
   borderColor: `color-mix(in srgb, ${IVORY_GOLD} 65%, transparent)`,
-  background: "#FBF6EE",
+  background: "#FBF9F7",
   boxShadow: [
-    "0 0 0 6px #FBF6EE",
+    "0 0 0 6px #FBF9F7",
     `0 0 0 7px color-mix(in srgb, ${IVORY_GOLD} 40%, transparent)`,
-    "0 22px 44px -20px rgb(120 90 50 / 38%)",
+    "0 22px 44px -20px rgb(51 83 119 / 38%)",
   ].join(", "),
 } as const
 
@@ -436,7 +436,7 @@ export function CoupleVideo(_props: { skyBackdrop?: boolean } = {}) {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-10 top-0 h-px"
-        style={{ background: `linear-gradient(to right, transparent, ${IVORY_GOLD}, #E9D3A6, ${IVORY_GOLD}, transparent)` }}
+        style={{ background: `linear-gradient(to right, transparent, ${IVORY_GOLD}, #D4DFEA, ${IVORY_GOLD}, transparent)` }}
       />
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -452,7 +452,7 @@ export function CoupleVideo(_props: { skyBackdrop?: boolean } = {}) {
           </div>
           <p
             className={`font-goudy-italic mx-auto mt-4 max-w-xl sm:mt-5 md:mt-6 ${sectionType.textSnug}`}
-            style={{ color: "#44413C", textShadow: onBgGlow, fontWeight: 600 }}
+            style={{ color: "#3E4A5C", textShadow: onBgGlow, fontWeight: 600 }}
           >
             {content.subtitle}
           </p>
@@ -531,17 +531,17 @@ export function CoupleVideo(_props: { skyBackdrop?: boolean } = {}) {
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(to top, rgb(58 4 20 / 45%), transparent 60%)",
+                          "linear-gradient(to top, rgb(24 31 38 / 45%), transparent 60%)",
                       }}
                     />
                     <span className="absolute inset-0 flex items-center justify-center">
                       <span
                         className="relative flex h-16 w-16 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20 md:h-24 md:w-24"
                         style={{
-                          background: "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)",
-                          border: "2px solid #E9D3A6",
+                          background: "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)",
+                          border: "2px solid #D4DFEA",
                           boxShadow:
-                            "0 0 0 6px rgb(251 246 238 / 35%), 0 10px 26px rgb(58 4 20 / 35%)",
+                            "0 0 0 6px rgb(240 244 249 / 35%), 0 10px 26px rgb(24 31 38 / 35%)",
                         }}
                       >
                         {started && !player.failed && !player.playing && !player.ended && player.time === 0 ? (
@@ -577,7 +577,7 @@ export function CoupleVideo(_props: { skyBackdrop?: boolean } = {}) {
                     }`}
                     style={{
                       background:
-                        "linear-gradient(to top, rgb(40 20 16 / 70%), transparent)",
+                        "linear-gradient(to top, rgb(22 28 34 / 70%), transparent)",
                     }}
                   >
                     <button
@@ -608,11 +608,11 @@ export function CoupleVideo(_props: { skyBackdrop?: boolean } = {}) {
                     >
                       <span
                         className="absolute inset-y-0 left-0 rounded-full"
-                        style={{ width: `${progress * 100}%`, background: "#E9D3A6" }}
+                        style={{ width: `${progress * 100}%`, background: "#D4DFEA" }}
                       />
                       <span
                         className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                        style={{ left: `${progress * 100}%`, background: IVORY_GOLD, boxShadow: "0 0 0 2px #FBF6EE" }}
+                        style={{ left: `${progress * 100}%`, background: IVORY_GOLD, boxShadow: "0 0 0 2px #FBF9F7" }}
                       />
                     </div>
                     <span

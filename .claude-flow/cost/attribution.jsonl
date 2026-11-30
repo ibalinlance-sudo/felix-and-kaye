@@ -4,3 +4,4 @@
 {"v":1,"endedAt":1794994230314,"reason":"other","totalUsd":6.96216,"byAgent":{"main":6.96216},"byTool":{"Bash":5.710128,"Read":0.963818,"(model)":0.288215},"refusals":0,"budget":null}
 {"v":1,"endedAt":1794998139751,"reason":"other","totalUsd":2.36401,"byAgent":{"main":2.36401},"byTool":{"Bash":2.097142,"Read":0.266868},"refusals":0,"budget":null}
 {"v":1,"endedAt":1795092597234,"reason":"other","totalUsd":0.893601,"byAgent":{"main":0.893601},"byTool":{"Bash":0.457665,"AskUserQuestion":0.309687,"Read":0.063125,"Edit":0.063125},"refusals":0,"budget":null}
+{"v":1,"endedAt":1795360330632,"reason":"other","totalUsd":4.13265,"byAgent":{"main":4.13265},"byTool":{"Bash":3.325033,"(model)":0.412666,"Edit":0.270377,"Write":0.124574},"refusals":0,"budget":null}

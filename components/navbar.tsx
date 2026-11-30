@@ -84,7 +84,12 @@ export function Navbar() {
 
     const sync = () => {
       frame = null
-      const present = navLinks.filter(l => document.getElementById(l.href.substring(1)))
+      // Only sections on the page (some can be hidden), in the order they appear (they can be reordered)
+      const present = navLinks
+        .map(l => ({ link: l, el: document.getElementById(l.href.substring(1)) }))
+        .filter((entry): entry is { link: typeof navLinks[number]; el: HTMLElement } => entry.el !== null)
+        .sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+        .map(entry => entry.link)
       setVisibleLinks(prev =>
         prev.length === present.length && prev.every((l, i) => l.href === present[i].href) ? prev : present,
       )

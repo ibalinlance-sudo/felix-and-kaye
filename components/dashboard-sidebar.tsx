@@ -12,6 +12,7 @@ import {
   Sheet,
   Globe,
   X,
+  PanelsTopLeft,
 } from "lucide-react"
 import { cinzel } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
@@ -32,8 +33,8 @@ function daysUntil(dateStr: string, now: Date): number | null {
 }
 
 interface DashboardSidebarProps {
-  activeTab: "dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals"
-  onTabChange: (tab: "dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals") => void
+  activeTab: "dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals" | "content"
+  onTabChange: (tab: "dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals" | "content") => void
   guestRequestCount: number
   messageCount: number
   /** Phones / tablets: drawer state (desktop always shows the sidebar) */
@@ -116,6 +117,13 @@ export function DashboardSidebar({
       icon: Heart,
       badge: null,
     },
+    {
+      id: "content" as const,
+      group: "Invitation",
+      label: "Site Content",
+      icon: PanelsTopLeft,
+      badge: null,
+    },
   ]
 
   const groom = siteConfig.couple.groomNickname || siteConfig.couple.groom
@@ -124,7 +132,7 @@ export function DashboardSidebar({
   const weddingDay = siteConfig.ceremony?.day || ""
   const weddingTime = siteConfig.ceremony?.time || siteConfig.wedding.time || ""
   const daysLeft = now && weddingDate ? daysUntil(weddingDate, now) : null
-  const groups = ["Overview", "Guests", "Wedding Party"] as const
+  const groups = ["Overview", "Guests", "Wedding Party", "Invitation"] as const
 
   const panel = (
     <>

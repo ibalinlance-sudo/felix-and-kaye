@@ -4,6 +4,11 @@ import {
   emptyWeddingDetails,
 } from "@/lib/wedding-details-types"
 import { normalizeWeddingDateString, parseWeddingDate } from "@/lib/wedding-date"
+import {
+  type SiteContentOverrides,
+  applySiteContentOverrides,
+  fetchSiteContentOverrides,
+} from "@/lib/site-content"
 
 export type SiteConfig = typeof baseSiteConfig
 
@@ -13,7 +18,8 @@ function pick(value: string | undefined, fallback: string): string {
 }
 
 export function mergeWeddingDetailsIntoSiteConfig(
-  details: WeddingDetails
+  details: WeddingDetails,
+  overrides: SiteContentOverrides = {},
 ): SiteConfig {
   const merged = JSON.parse(JSON.stringify(baseSiteConfig)) as SiteConfig
 
@@ -97,7 +103,8 @@ export function mergeWeddingDetailsIntoSiteConfig(
     }
   }
 
-  return merged
+  // Dashboard → Site content edits go on top
+  return applySiteContentOverrides(merged, overrides)
 }
 
 async function fetchWeddingDetailsFromGoogle(): Promise<WeddingDetails> {
@@ -124,8 +131,11 @@ async function fetchWeddingDetailsFromGoogle(): Promise<WeddingDetails> {
 
 export async function getSiteConfig(): Promise<SiteConfig> {
   try {
-    const details = await fetchWeddingDetailsFromGoogle()
-    return mergeWeddingDetailsIntoSiteConfig(details)
+    const [details, overrides] = await Promise.all([
+      fetchWeddingDetailsFromGoogle(),
+      fetchSiteContentOverrides(),
+    ])
+    return mergeWeddingDetailsIntoSiteConfig(details, overrides)
   } catch {
     return baseSiteConfig
   }

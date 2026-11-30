@@ -117,11 +117,11 @@ export function Registry() {
   const cardStyle = {
     background: c.card,
     border: `1px solid ${c.cardEdge}`,
-    boxShadow: `0 0 0 6px rgb(255 255 255 / 40%), 0 26px 56px -30px rgb(31 38 24 / 45%)`,
+    boxShadow: `0 0 0 6px rgb(255 255 255 / 40%), 0 26px 56px -30px rgb(24 31 38 / 45%)`,
   }
   // Sage seal / avatar gradient
   const sageGradient =
-    "linear-gradient(160deg, color-mix(in srgb, var(--color-motif-silver) 88%, white) 0%, var(--color-motif-silver) 45%, color-mix(in srgb, var(--color-motif-silver) 70%, #1F2618) 100%)"
+    "linear-gradient(160deg, color-mix(in srgb, var(--color-motif-silver) 88%, white) 0%, var(--color-motif-silver) 45%, color-mix(in srgb, var(--color-motif-silver) 70%, #2E3A4A) 100%)"
   const sunGradient = `linear-gradient(135deg, ${c.highlight} 0%, ${c.accent} 100%)`
   const dividerLineStyle = { background: `linear-gradient(to right, transparent, ${onBgLine}, transparent)` }
 
@@ -162,7 +162,7 @@ export function Registry() {
         className="relative z-10 overflow-hidden pt-14 pb-12 sm:pt-16 sm:pb-14 md:pt-20 md:pb-16 lg:pt-24 lg:pb-20"
       >
         {/* Header */}
-        <motion.div
+        <motion.div data-part="registry:header"
           className="relative z-20 mx-auto mb-8 max-w-5xl px-3 text-center @container/registry sm:mb-10 sm:px-4 md:mb-12"
           variants={revealVariants}
           initial={initial}
@@ -206,7 +206,7 @@ export function Registry() {
                 className="flex h-14 w-14 items-center justify-center rounded-full sm:h-16 sm:w-16"
                 style={{
                   background: sageGradient,
-                  boxShadow: `0 0 0 5px ${c.card}, 0 0 0 7px ${c.highlight}, 0 16px 30px -12px rgb(31 38 24 / 45%)`,
+                  boxShadow: `0 0 0 5px ${c.card}, 0 0 0 7px ${c.highlight}, 0 16px 30px -12px rgb(24 31 38 / 45%)`,
                 }}
                 aria-hidden
               >
@@ -214,7 +214,7 @@ export function Registry() {
               </span>
             </motion.div>
 
-            <div className={`font-goudy-italic relative mx-auto max-w-xl space-y-4 ${ct.bodyLg} leading-relaxed`} style={{ color: c.body }}>
+            <div data-part="registry:letter" className={`font-goudy-italic relative mx-auto max-w-xl space-y-4 ${ct.bodyLg} leading-relaxed`} style={{ color: c.body }}>
               {content.paragraphs.map((text, i) => (
                 <motion.p
                   key={i}
@@ -244,7 +244,7 @@ export function Registry() {
 
             {/* E-gift accounts — toggle between them; tap the QR to enlarge, Save QR to download */}
             {active && (
-              <motion.div variants={itemVariants} className="relative mt-8 sm:mt-9">
+              <motion.div data-part="registry:accounts" variants={itemVariants} className="relative mt-8 sm:mt-9">
                 <div className="flex items-center justify-center gap-2" aria-hidden>
                   <span className="h-px w-8 sm:w-12" style={{ background: `linear-gradient(to right, transparent, ${c.line})` }} />
                   <span className="h-1.5 w-1.5 rotate-45" style={{ background: sunGradient }} />
@@ -271,7 +271,7 @@ export function Registry() {
                     style={{
                       gridTemplateColumns: `repeat(${accounts.length}, minmax(0, 1fr))`,
                       background: c.accountCard,
-                      boxShadow: `inset 0 0 0 1px ${c.cardEdge}, 0 6px 16px -10px rgb(31 38 24 / 30%)`,
+                      boxShadow: `inset 0 0 0 1px ${c.cardEdge}, 0 6px 16px -10px rgb(24 31 38 / 30%)`,
                     }}
                   >
                     {accounts.map((account, i) => {
@@ -324,7 +324,7 @@ export function Registry() {
                       style={{
                         background: "#FFFFFF",
                         border: `1px solid ${c.cardEdge}`,
-                        boxShadow: "0 12px 28px -20px rgb(31 38 24 / 40%)",
+                        boxShadow: "0 12px 28px -20px rgb(24 31 38 / 40%)",
                       }}
                     >
                       {/* Single account (no toggle): show its name on top */}
@@ -398,7 +398,7 @@ export function Registry() {
             <div className="h-6 sm:h-7" aria-hidden />
 
             {/* Sign-off */}
-            <motion.div variants={itemVariants} className="relative space-y-1.5">
+            <motion.div data-part="registry:signoff" variants={itemVariants} className="relative space-y-1.5">
               {content.thankYou ? (
                 <p className={`font-goudy-italic ${ct.body}`} style={{ color: c.body }}>
                   {content.thankYou}
@@ -449,7 +449,7 @@ export function Registry() {
       {mounted && zoomQr && createPortal(
         <div
           className="fixed inset-0 z-[9999] flex items-center justify-center p-5 backdrop-blur-md animate-in fade-in duration-200"
-          style={{ background: "rgb(246 233 223 / 60%)" }}
+          style={{ background: "rgb(247 244 238 / 60%)" }}
           role="dialog"
           aria-modal="true"
           aria-label={`${zoomQr.label} QR code`}

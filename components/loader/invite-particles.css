@@ -2,10 +2,10 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  --particle-1: #FFF8F2;
+  --particle-1: #F8F9FB;
   --particle-2: var(--color-motif-accent);
-  --particle-3: #D9A08C;
-  --particle-4: #B97865;
+  --particle-3: #9DB2C7;
+  --particle-4: #7F95AB;
 }
 
 .invite-particles__particle {

@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { siteConfig } from "@/content/site"
 import { mergeWeddingDetailsIntoSiteConfig } from "@/lib/site-config"
+import { type SiteContentOverrides, fetchSiteContentOverrides } from "@/lib/site-content"
 import {
   type WeddingDetails,
   emptyWeddingDetails,
@@ -34,8 +35,8 @@ async function fetchWeddingDetailsFromGoogle(): Promise<WeddingDetails> {
   return data as WeddingDetails
 }
 
-function buildResponse(details: WeddingDetails) {
-  const siteConfigMerged = mergeWeddingDetailsIntoSiteConfig(details)
+function buildResponse(details: WeddingDetails, overrides: SiteContentOverrides = {}) {
+  const siteConfigMerged = mergeWeddingDetailsIntoSiteConfig(details, overrides)
 
   return {
     ...details,
@@ -47,11 +48,15 @@ function buildResponse(details: WeddingDetails) {
 // GET: Fetch wedding details from Google Sheets (includes merged siteConfig)
 export async function GET() {
   try {
-    const details = await fetchWeddingDetailsFromGoogle()
-    return NextResponse.json(buildResponse(details), { status: 200 })
+    const [details, overrides] = await Promise.all([
+      fetchWeddingDetailsFromGoogle(),
+      fetchSiteContentOverrides(),
+    ])
+    return NextResponse.json(buildResponse(details, overrides), { status: 200 })
   } catch (error) {
     console.error("Error fetching wedding details:", error)
-    return NextResponse.json(buildResponse(emptyWeddingDetails), { status: 200 })
+    const overrides = await fetchSiteContentOverrides()
+    return NextResponse.json(buildResponse(emptyWeddingDetails, overrides), { status: 200 })
   }
 }
 
@@ -111,7 +116,10 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: errorMessage }, { status: response.status || 500 })
     }
 
-    const mergedSiteConfig = mergeWeddingDetailsIntoSiteConfig(body as WeddingDetails)
+    const mergedSiteConfig = mergeWeddingDetailsIntoSiteConfig(
+      body as WeddingDetails,
+      await fetchSiteContentOverrides(),
+    )
 
     return NextResponse.json(
       {

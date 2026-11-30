@@ -16,11 +16,11 @@ const theSeasons = localFont({
 })
 
 const BURGUNDY = "var(--color-welcome-navy)"
-const ROSE = "#44413C"
-const INK = "#44413C" // soft cocoa for the long verse line — gentler than burgundy, still high contrast
-const QUOTE_MARK = "color-mix(in srgb, #D9A08C 70%, transparent)"
+const ROSE = "#3E4A5C"
+const INK = "#3E4A5C" // soft cocoa for the long verse line — gentler than burgundy, still high contrast
+const QUOTE_MARK = "color-mix(in srgb, #9DB2C7 70%, transparent)"
 // Soft ivory edge keeps burgundy text crisp over pink or photos
-const glow = "0 1px 0 rgb(255 248 242 / 90%), 0 0 14px rgb(255 248 242 / 85%)"
+const glow = "0 1px 0 rgb(248 249 251 / 90%), 0 0 14px rgb(248 249 251 / 85%)"
 
 // Two looks: burgundy on light pink (love story) or ivory over photos (Snap & Share banner)
 const TONES = {
@@ -30,20 +30,20 @@ const TONES = {
     lead: BURGUNDY,
     body: INK,
     mark: QUOTE_MARK,
-    rule: "#B97865",
+    rule: "#7F95AB",
     shadow: glow,
   },
   // Ivory text, summer-yellow accents, deep sage shadow (matches "See you there")
   light: {
-    title: "#FFF8F2",
-    accent: "#F2C230",
+    title: "#F8F9FB",
+    accent: "#A7C4C9",
     lead: "#FFFFFF",
-    body: "rgb(255 248 242 / 96%)",
-    mark: "rgb(242 194 48 / 80%)",
-    rule: "rgb(232 131 58 / 90%)",
+    body: "rgb(248 249 251 / 96%)",
+    mark: "rgb(167 196 201 / 80%)",
+    rule: "rgb(106 143 152 / 90%)",
     // Layered deep-sage shadow: crisp edge plus a soft halo so ivory reads on any photo
     shadow:
-      "0 1px 2px rgb(31 38 24 / 90%), 0 2px 8px rgb(31 38 24 / 65%), 0 0 22px rgb(31 38 24 / 50%)",
+      "0 1px 2px rgb(24 31 38 / 90%), 0 2px 8px rgb(24 31 38 / 65%), 0 0 22px rgb(24 31 38 / 50%)",
   },
 } as const
 
@@ -138,7 +138,7 @@ export function PuhonBanner() {
       className="relative isolate overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]"
       style={{
         boxShadow:
-          "0 0 0 1px color-mix(in srgb, var(--color-motif-silver) 60%, transparent), 0 0 0 6px rgb(255 248 242 / 35%), 0 26px 50px -28px rgb(31 38 24 / 55%)",
+          "0 0 0 1px color-mix(in srgb, var(--color-motif-silver) 60%, transparent), 0 0 0 6px rgb(248 249 251 / 35%), 0 26px 50px -28px rgb(24 31 38 / 55%)",
       }}
     >
       {images.map((src, i) => (
@@ -170,7 +170,7 @@ export function PuhonBanner() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(80% 62% at 50% 50%, rgb(31 38 24 / 62%) 0%, rgb(31 38 24 / 42%) 60%, rgb(31 38 24 / 26%) 100%), linear-gradient(180deg, rgb(31 38 24 / 30%) 0%, rgb(197 106 74 / 12%) 45%, rgb(31 38 24 / 45%) 100%)",
+            "radial-gradient(80% 62% at 50% 50%, rgb(24 31 38 / 62%) 0%, rgb(24 31 38 / 42%) 60%, rgb(24 31 38 / 26%) 100%), linear-gradient(180deg, rgb(24 31 38 / 30%) 0%, rgb(91 122 153 / 12%) 45%, rgb(24 31 38 / 45%) 100%)",
         }}
       />
       {/* Golden-hour glow along the bottom edge */}
@@ -179,7 +179,7 @@ export function PuhonBanner() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(75% 40% at 50% 100%, rgb(232 131 58 / 28%) 0%, rgb(242 194 48 / 10%) 55%, transparent 100%)",
+            "radial-gradient(75% 40% at 50% 100%, rgb(106 143 152 / 28%) 0%, rgb(167 196 201 / 10%) 55%, transparent 100%)",
           mixBlendMode: "soft-light",
         }}
       />

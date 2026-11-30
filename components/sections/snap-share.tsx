@@ -29,21 +29,21 @@ const aboveTheBeyond = localFont({
 // with a deep olive halo.
 const OUTSIDE_TEXT = "#FFFFFF"
 const OUTSIDE_TEXT_MUTED = "rgb(255 255 255 / 92%)"
-const OUTSIDE_SCRIPT = "#F6E9DF"
+const OUTSIDE_SCRIPT = "#F7F4EE"
 const OUTSIDE_TITLE_SHADOW =
-  "0 1px 1px rgb(18 22 14 / 60%), 0 2px 10px rgb(18 22 14 / 55%), 0 8px 28px rgb(18 22 14 / 40%)"
-const READABLE_SHADOW = "0 1px 2px rgb(18 22 14 / 70%), 0 2px 10px rgb(18 22 14 / 50%)"
+  "0 1px 1px rgb(14 18 22 / 60%), 0 2px 10px rgb(14 18 22 / 55%), 0 8px 28px rgb(14 18 22 / 40%)"
+const READABLE_SHADOW = "0 1px 2px rgb(14 18 22 / 70%), 0 2px 10px rgb(14 18 22 / 50%)"
 
 // Card palette — light motif: white / sage-mist cards, sage edges, charcoal headings,
 // deep-sage labels, yellow + orange accents. Burgundy stays on buttons only.
-const YELLOW = "#F2C230"
-const ORANGE = "#E8833A"
+const YELLOW = "#A7C4C9"
+const ORANGE = "#6A8F98"
 const SUN_LINE = `linear-gradient(to right, transparent, ${YELLOW}, ${ORANGE}, transparent)`
 const TEAL = "var(--color-welcome-text)" // charcoal headings
 const BUTTON =
-  "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)"
-const BLUE = "color-mix(in srgb, var(--color-motif-silver) 62%, #1F2618)" // deep sage labels
-const IVORY = "#FFF8F2"
+  "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)"
+const BLUE = "color-mix(in srgb, var(--color-motif-silver) 62%, #2E3A4A)" // deep sage labels
+const IVORY = "#F8F9FB"
 const HAIRLINE = "color-mix(in srgb, var(--color-motif-silver) 55%, transparent)"
 const PALE = "color-mix(in srgb, var(--color-motif-silver) 14%, white)"
 const TEAL_SOFT = "color-mix(in srgb, var(--color-welcome-text) 75%, white)"
@@ -78,7 +78,7 @@ const cardStyle = {
     "radial-gradient(90% 35% at 50% 0%, rgb(255 255 255 / 95%) 0%, transparent 70%), linear-gradient(180deg, #FFFFFF 0%, color-mix(in srgb, var(--color-motif-silver) 12%, white) 100%)",
   border: `1px solid ${HAIRLINE}`,
   boxShadow:
-    "0 0 0 5px rgb(255 255 255 / 25%), 0 24px 50px -28px rgb(31 38 24 / 50%)",
+    "0 0 0 5px rgb(255 255 255 / 25%), 0 24px 50px -28px rgb(24 31 38 / 50%)",
 } as const
 
 
@@ -86,7 +86,7 @@ function OutsideDivider() {
   return (
     <div className="flex items-center justify-center gap-1.5">
       <span className="h-px w-6 sm:w-10" style={outsideDividerLineStyle} />
-      <span className="h-1 w-1 rounded-full sm:h-1.5 sm:w-1.5" style={{ background: YELLOW, boxShadow: "0 1px 3px rgb(18 22 14 / 50%)" }} aria-hidden />
+      <span className="h-1 w-1 rounded-full sm:h-1.5 sm:w-1.5" style={{ background: YELLOW, boxShadow: "0 1px 3px rgb(14 18 22 / 50%)" }} aria-hidden />
       <span className="h-px w-6 sm:w-10" style={outsideDividerLineStyle} />
     </div>
   )
@@ -179,7 +179,7 @@ function MomentPhoto({ src, alt, sizes, className = "" }: { src: string; alt: st
       className={`group relative h-full w-full overflow-hidden rounded-xl ${className}`}
       style={{
         background: PALE,
-        boxShadow: `0 0 0 1px ${HAIRLINE}, 0 10px 22px -16px rgb(31 38 24 / 55%)`,
+        boxShadow: `0 0 0 1px ${HAIRLINE}, 0 10px 22px -16px rgb(24 31 38 / 55%)`,
       }}
     >
       <Image
@@ -277,7 +277,7 @@ export function SnapShare() {
   ) => (
     <div
       className="mx-auto flex w-full max-w-[240px] flex-col items-center rounded-2xl p-3 sm:p-4"
-      style={{ background: "#FFFFFF", boxShadow: `0 0 0 1px ${HAIRLINE}, 0 0 0 5px color-mix(in srgb, ${YELLOW} 18%, transparent), 0 14px 28px -20px rgb(31 38 24 / 45%)` }}
+      style={{ background: "#FFFFFF", boxShadow: `0 0 0 1px ${HAIRLINE}, 0 0 0 5px color-mix(in srgb, ${YELLOW} 18%, transparent), 0 14px 28px -20px rgb(24 31 38 / 45%)` }}
     >
       <div className="flex w-full max-w-full justify-center overflow-hidden rounded-xl bg-white">
         <QRCodeCanvas
@@ -355,7 +355,7 @@ export function SnapShare() {
               </span>
               <span
                 className={`${cinzel.className} flex flex-shrink-0 items-center gap-1 whitespace-nowrap ${sectionType.label} font-semibold uppercase tracking-wider`}
-                style={{ color: isCopied ? "color-mix(in srgb, #E8833A 75%, #44413C)" : BLUE }}
+                style={{ color: isCopied ? "color-mix(in srgb, #6A8F98 75%, #3E4A5C)" : BLUE }}
               >
                 {isCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                 {isCopied ? content.hashtags.copied : content.hashtags.copy}
@@ -473,10 +473,10 @@ export function SnapShare() {
           <div className="mx-auto mb-5 sm:mb-6 md:mb-7">
             <OutsideDivider />
           </div>
-          <div className="mx-auto mt-2 sm:mt-3 md:mt-4">
+          <div data-part="snapShare:title" className="mx-auto mt-2 sm:mt-3 md:mt-4">
             <SnapShareTitle title={content.title} subtitle={content.subtitle} />
           </div>
-          <p
+          <p data-part="snapShare:description"
             className={`font-goudy-italic mx-auto mt-4 max-w-2xl whitespace-pre-line px-2 sm:mt-5 md:mt-6 ${ct.bodyLg}`}
             style={{ color: OUTSIDE_TEXT_MUTED, textShadow: READABLE_SHADOW }}
           >
@@ -484,7 +484,7 @@ export function SnapShare() {
           </p>
           {/* Official hashtag right under the verse */}
           {hashtags[0] ? (
-            <p
+            <p data-part="snapShare:hashtag"
               className={`${cinzel.className} mx-auto mt-3 break-all px-2 text-[0.95rem] font-semibold tracking-[0.06em] sm:mt-4 sm:text-lg md:text-xl`}
               style={{ color: OUTSIDE_TEXT, textShadow: READABLE_SHADOW }}
             >
@@ -502,7 +502,7 @@ export function SnapShare() {
               <CardTitle>{content.moments.title}</CardTitle>
               <span className="mx-auto block h-px w-24 sm:w-32" style={insideDividerLineStyle} aria-hidden />
               {/* Portrait photos: tall feature on the left, two stacked on the right */}
-              <div className="grid w-full min-w-0 grid-cols-5 grid-rows-2 gap-2 sm:gap-3">
+              <div data-part="snapShare:photos" className="grid w-full min-w-0 grid-cols-5 grid-rows-2 gap-2 sm:gap-3">
                 {momentA ? (
                   <MomentPhoto
                     src={momentA}

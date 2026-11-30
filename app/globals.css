@@ -64,89 +64,89 @@
 
 
 :root {
-  --background: #D9C3AB;
-  --foreground: #44413C;
-  --card: #F6E9DF;
-  --card-foreground: #44413C;
-  --popover: #F6E9DF;
-  --popover-foreground: #44413C;
+  --background: #D4DFEA;
+  --foreground: #3E4A5C;
+  --card: #F7F4EE;
+  --card-foreground: #3E4A5C;
+  --popover: #F7F4EE;
+  --popover-foreground: #3E4A5C;
   /* Primary: burgundy (buttons, focus rings) */
-  --primary: #6A0D28;
-  --primary-foreground: #F6E9DF;
+  --primary: #4D5C73;
+  --primary-foreground: #F7F4EE;
   /* Secondary: sage mist */
-  --secondary: #E3E2D2;
-  --secondary-foreground: #44413C;
+  --secondary: #E8ECEF;
+  --secondary-foreground: #3E4A5C;
   /* Sage — the motif's green */
-  --sage: #8A9A72;
+  --sage: #8FABC6;
   /* Muted / light surfaces: champagne */
-  --muted: #D9C3AB;
-  --muted-foreground: #44413C;
+  --muted: #D4DFEA;
+  --muted-foreground: #3E4A5C;
   /* Accent: sage mist */
-  --accent: #E3E2D2;
-  --accent-foreground: #44413C;
+  --accent: #E8ECEF;
+  --accent-foreground: #3E4A5C;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: #8A9A72;
-  --input: #8A9A72;
-  --ring: #6A0D28;
-  --chart-1: #C56A4A;
-  --chart-2: #D9C3AB;
-  --chart-3: #C56A4A;
-  --chart-4: #D9C3AB;
-  --chart-5: #F6E9DF;
+  --border: #8FABC6;
+  --input: #8FABC6;
+  --ring: #4D5C73;
+  --chart-1: #5B7A99;
+  --chart-2: #D4DFEA;
+  --chart-3: #5B7A99;
+  --chart-4: #D4DFEA;
+  --chart-5: #F7F4EE;
   --radius: 0.625rem;
-  --sidebar: #F6E9DF;
-  --sidebar-foreground: #44413C;
-  --sidebar-primary: #6A0D28;
-  --sidebar-primary-foreground: #F6E9DF;
-  --sidebar-accent: #D9C3AB;
-  --sidebar-accent-foreground: #44413C;
-  --sidebar-border: #8A9A72;
-  --sidebar-ring: #6A0D28;
+  --sidebar: #F7F4EE;
+  --sidebar-foreground: #3E4A5C;
+  --sidebar-primary: #4D5C73;
+  --sidebar-primary-foreground: #F7F4EE;
+  --sidebar-accent: #D4DFEA;
+  --sidebar-accent-foreground: #3E4A5C;
+  --sidebar-border: #8FABC6;
+  --sidebar-ring: #4D5C73;
 
   /* Keep the uploaded floral PNG colors intact. */
   --deco-filter: none;
 
   /* QR codes: dark navy on white for scannability. */
-  --color-qr-fg: #44413C;
+  --color-qr-fg: #3E4A5C;
   --color-qr-bg: #FFFFFF;
 }
 
 .dark {
-  --background: #44413C;
-  --foreground: #F6E9DF;
-  --card: color-mix(in srgb, #44413C 87%, #D9C3AB);
-  --card-foreground: #F6E9DF;
-  --popover: color-mix(in srgb, #44413C 87%, #D9C3AB);
-  --popover-foreground: #F6E9DF;
-  --primary: #C56A4A;
-  --primary-foreground: #44413C;
-  --secondary: #44413C;
+  --background: #3E4A5C;
+  --foreground: #F7F4EE;
+  --card: color-mix(in srgb, #3E4A5C 87%, #D4DFEA);
+  --card-foreground: #F7F4EE;
+  --popover: color-mix(in srgb, #3E4A5C 87%, #D4DFEA);
+  --popover-foreground: #F7F4EE;
+  --primary: #5B7A99;
+  --primary-foreground: #3E4A5C;
+  --secondary: #3E4A5C;
   --secondary-foreground: #FFFFFF;
   /* Legacy sage token */
-  --sage: #D9C3AB;
-  --muted: color-mix(in srgb, #44413C 85%, #D9C3AB);
-  --muted-foreground: #F6E9DF;
-  --accent: #D9C3AB;
-  --accent-foreground: #44413C;
+  --sage: #D4DFEA;
+  --muted: color-mix(in srgb, #3E4A5C 85%, #D4DFEA);
+  --muted-foreground: #F7F4EE;
+  --accent: #D4DFEA;
+  --accent-foreground: #3E4A5C;
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: #8A9A72;
-  --input: #8A9A72;
-  --ring: #C56A4A;
-  --chart-1: #C56A4A;
-  --chart-2: #44413C;
-  --chart-3: #D9C3AB;
-  --chart-4: #F6E9DF;
-  --chart-5: #44413C;
-  --sidebar: color-mix(in srgb, #44413C 92%, black);
-  --sidebar-foreground: #F6E9DF;
-  --sidebar-primary: #C56A4A;
-  --sidebar-primary-foreground: #44413C;
-  --sidebar-accent: #44413C;
+  --border: #8FABC6;
+  --input: #8FABC6;
+  --ring: #5B7A99;
+  --chart-1: #5B7A99;
+  --chart-2: #3E4A5C;
+  --chart-3: #D4DFEA;
+  --chart-4: #F7F4EE;
+  --chart-5: #3E4A5C;
+  --sidebar: color-mix(in srgb, #3E4A5C 92%, black);
+  --sidebar-foreground: #F7F4EE;
+  --sidebar-primary: #5B7A99;
+  --sidebar-primary-foreground: #3E4A5C;
+  --sidebar-accent: #3E4A5C;
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #8A9A72;
-  --sidebar-ring: #C56A4A;
+  --sidebar-border: #8FABC6;
+  --sidebar-ring: #5B7A99;
 }
 
 @theme inline {
@@ -156,13 +156,14 @@
 
   /* ==========================================
      MOTIF COLORS
-     Motif: terracotta #C56A4A · blush ivory #F6E9DF · sage #8A9A72 · champagne #D9C3AB · burgundy #6A0D28
-       blush ivory — paper, cards, light text on dark
-       champagne   — page backgrounds, soft surfaces, envelope paper
-       sage        — borders, inputs, botanical details (#E3E2D2 sage mist for washes)
-       terracotta  — accents, lines, ornaments, florals (#E0B09C soft terracotta for petals)
-       burgundy    — headings, couple names, buttons (matches the satin bow); hover #4E0A1E
-     Body text stays warm charcoal #44413C for readability.
+     Motif: soft blue & neutral elegance
+       serene blue  #5B7A99 — accents, lines, ornaments (#C5D6E8 powder blue for petals)
+       warm ivory   #F7F4EE — paper, cards, light text on dark
+       dusty blue   #8FABC6 — borders, inputs, botanical details (#E8ECEF pale mist for washes)
+       blue mist    #D4DFEA — page backgrounds, soft surfaces, envelope paper
+       silver blue  #4D5C73 — headings, couple names, buttons; hover #3A4658
+       soft sand    #E3D9CE — warm neutral backdrops
+     Body text is deep slate #3E4A5C for readability.
      Legacy token names are retained for existing components.
      ========================================== */
 
@@ -170,112 +171,112 @@
      Background / Linen
      ------------------------------------------ */
 
-  --color-motif-cream: #F6E9DF; /* warm ivory */
-  --color-motif-yellow: #C56A4A; /* terracotta */
-  --color-motif-soft: #F6E9DF; /* warm ivory paper */
+  --color-motif-cream: #F7F4EE; /* warm ivory */
+  --color-motif-yellow: #5B7A99; /* terracotta */
+  --color-motif-soft: #F7F4EE; /* warm ivory paper */
 
   /* ------------------------------------------
      Royal Romance Accents
      ------------------------------------------ */
 
-  --color-motif-accent: #6A0D28; /* burgundy */
-  --color-motif-deep: #6A0D28; /* burgundy */
-  --color-motif-medium: #C56A4A; /* terracotta */
+  --color-motif-accent: #4D5C73; /* burgundy */
+  --color-motif-deep: #4D5C73; /* burgundy */
+  --color-motif-medium: #5B7A99; /* terracotta */
 
   /* ------------------------------------------
      Royal Navy and Gold Accents
      ------------------------------------------ */
 
-  --color-motif-teal: #44413C; /* royal navy */
-  --color-motif-teal-medium: #44413C; /* slate navy */
-  --color-motif-teal-light: #D9C3AB; /* champagne */
+  --color-motif-teal: #3E4A5C; /* royal navy */
+  --color-motif-teal-medium: #3E4A5C; /* slate navy */
+  --color-motif-teal-light: #D4DFEA; /* champagne */
 
   /* ------------------------------------------
      Romantic Floral Accent
      ------------------------------------------ */
 
-  --color-motif-blush: #E0B09C; /* summer terracotta */
+  --color-motif-blush: #C5D6E8; /* summer terracotta */
 
   /* ------------------------------------------
      Neutral / Paper
      ------------------------------------------ */
 
-  --color-motif-silver: #8A9A72; /* sage */
+  --color-motif-silver: #8FABC6; /* sage */
 
   /* ==========================================
      WELCOME SECTION
      ========================================== */
 
   /* Main background */
-  --color-welcome-bg: #D9C3AB;
+  --color-welcome-bg: #D4DFEA;
 
   /* Soft background */
   --color-welcome-bg-soft:
-    color-mix(in srgb, #D9C3AB 12%, #F6E9DF);
+    color-mix(in srgb, #D4DFEA 12%, #F7F4EE);
 
   /* ==========================================
      TYPOGRAPHY
      ========================================== */
 
   /* Main body text */
-  --color-welcome-text: #44413C;
+  --color-welcome-text: #3E4A5C;
 
   /* Secondary / softer text */
   --color-welcome-text-soft:
-    color-mix(in srgb, #44413C 70%, #F6E9DF);
+    color-mix(in srgb, #3E4A5C 70%, #F7F4EE);
 
   /* Small headings */
-  --color-welcome-heading: #6A0D28;
+  --color-welcome-heading: #4D5C73;
 
   /* Script / romantic accent */
-  --color-welcome-script: #6A0D28;
+  --color-welcome-script: #4D5C73;
 
   /* Main hero heading */
-  --color-welcome-navy: #6A0D28;
+  --color-welcome-navy: #4D5C73;
 
   /* ==========================================
      BUTTONS / DECORATION
      ========================================== */
 
   /* Buttons */
-  --color-welcome-green: #6A0D28;
+  --color-welcome-green: #4D5C73;
 
   /* Royal ornaments / floral lines */
-  --color-welcome-botanical: #C56A4A;
+  --color-welcome-botanical: #5B7A99;
 
   /* Gold decorative details */
-  --color-welcome-gold: #C56A4A;
+  --color-welcome-gold: #5B7A99;
 
   /* Floral accents */
-  --color-welcome-blush: #E0B09C;
+  --color-welcome-blush: #C5D6E8;
 
   /* ==========================================
      ADDITIONAL ROYAL ROMANCE COLORS
      ========================================== */
 
-  --color-coastal-deep: #6A0D28;
-  --color-coastal-teal: #44413C;
-  --color-coastal-soft: #D9C3AB;
-  --color-coastal-light: #F6E9DF;
+  --color-coastal-deep: #4D5C73;
+  --color-coastal-teal: #3E4A5C;
+  --color-coastal-soft: #D4DFEA;
+  --color-coastal-light: #F7F4EE;
 
-  --color-romantic-coral: #44413C;
-  --color-romantic-deep: #6A0D28;
-  --color-romantic-peach: #D9C3AB;
-  --color-romantic-blush: #E0B09C;
+  --color-romantic-coral: #3E4A5C;
+  --color-romantic-deep: #4D5C73;
+  --color-romantic-peach: #D4DFEA;
+  --color-romantic-blush: #C5D6E8;
 
-  --color-coastal-sand: #C56A4A;
-  --color-coastal-ivory: #F6E9DF;
+  --color-coastal-sand: #5B7A99;
+  --color-coastal-ivory: #F7F4EE;
 
   /* ==========================================
      COUPLE NAME MASK / LOCKUP
      ========================================== */
 
   /* Main name color */
-  --couple-name-fill: #6A0D28;
+  --couple-name-fill: #4D5C73;
 
   /* Dusty Pink + Gold accents */
-  --couple-name-fill-mid: #6A0D28;
-  --couple-name-fill-accent: #C56A4A;
+  --couple-name-fill-mid: #4D5C73;
+  --couple-name-fill-accent: #5B7A99;
   --couple-name-fill-soft: var(--color-motif-soft);
 
   /* ==========================================
@@ -284,34 +285,34 @@
 
   /* Light ivory background */
   --color-bg-pattern-base:
-    #D9C3AB;
+    #D4DFEA;
 
   /* Main circles */
   --color-bg-circle-deep:
-    color-mix(in srgb, #C56A4A 10%, transparent);
+    color-mix(in srgb, #5B7A99 10%, transparent);
 
   --color-bg-circle-mid:
-    color-mix(in srgb, #E8DDCF 28%, transparent);
+    color-mix(in srgb, #E3D9CE 28%, transparent);
 
   --color-bg-circle-light:
-    color-mix(in srgb, #F6E9DF 72%, transparent);
+    color-mix(in srgb, #F7F4EE 72%, transparent);
 
   /* Accent circles */
   --color-bg-circle-accent-1:
-    color-mix(in srgb, #C56A4A 17%, transparent);
+    color-mix(in srgb, #5B7A99 17%, transparent);
 
   --color-bg-circle-accent-2:
-    color-mix(in srgb, #F6E9DF 58%, transparent);
+    color-mix(in srgb, #F7F4EE 58%, transparent);
 
   --color-bg-circle-accent-3:
-    color-mix(in srgb, #D9C3AB 45%, transparent);
+    color-mix(in srgb, #D4DFEA 45%, transparent);
 
   /* Warm and romantic touches */
   --color-bg-circle-rose:
-    color-mix(in srgb, #D9C3AB 35%, transparent);
+    color-mix(in srgb, #D4DFEA 35%, transparent);
 
   --color-bg-circle-peach:
-    color-mix(in srgb, #C56A4A 9%, transparent);
+    color-mix(in srgb, #5B7A99 9%, transparent);
 
   /* Text and divider lines */
   --color-on-pattern: var(--color-welcome-navy);
@@ -320,73 +321,73 @@
   --color-on-pattern-glow:
     color-mix(in srgb, white 70%, transparent);
 
-  --color-on-pattern-line: #C56A4A;
+  --color-on-pattern-line: #5B7A99;
 
   /* ==========================================
      HERO COUNTDOWN
      ========================================== */
 
   /* Bottom fade */
-  --color-countdown-fade: #6A0D28;
+  --color-countdown-fade: #4D5C73;
 
   /* Numbers + heading */
   --color-countdown-text: var(--color-motif-soft);
 
   /* Unit labels */
-  --color-countdown-label: #C56A4A;
+  --color-countdown-label: #5B7A99;
 
   /* ==========================================
      ENVELOPE - CHAMPAGNE + TERRACOTTA
      ========================================== */
 
   /* Main envelope paper */
-  --color-envelope-paper: #D9C3AB;
+  --color-envelope-paper: #D4DFEA;
 
   /* Back panel / inside */
   --color-envelope-base:
-    color-mix(in srgb, #D9C3AB 92%, #C56A4A);
+    color-mix(in srgb, #D4DFEA 92%, #5B7A99);
 
   /* Light champagne highlights */
   --color-envelope-highlight:
-    #FAF2EB;
+    #F8F9FB;
 
   /* Flap folds */
   --color-envelope-fold:
-    color-mix(in srgb, #D9C3AB 88%, #C56A4A);
+    color-mix(in srgb, #D4DFEA 88%, #5B7A99);
 
   /* Shadows */
   --color-envelope-shadow:
-    color-mix(in srgb, #D9C3AB 65%, #6A0D28);
+    color-mix(in srgb, #D4DFEA 65%, #4D5C73);
 
   /* Terracotta crease lines */
-  --color-envelope-crease: rgb(197 106 74 / 45%);
+  --color-envelope-crease: rgb(91 122 153 / 45%);
 
   /* ==========================================
      OPTIONAL SEMANTIC COLORS
      ========================================== */
 
   /* Primary CTA */
-  --color-primary: #6A0D28;
+  --color-primary: #4D5C73;
 
   /* Primary CTA hover */
   --color-primary-hover:
-    #4E0A1E;
+    #3A4658;
 
   /* Romantic CTA */
-  --color-romantic: #6A0D28;
+  --color-romantic: #4D5C73;
 
   /* Romantic hover */
   --color-romantic-hover:
-    #4E0A1E;
+    #3A4658;
 
   /* Soft highlight */
-  --color-highlight: #D9C3AB;
+  --color-highlight: #D4DFEA;
 
   /* Highlight - Save the Date, couple names, day number */
-  --color-highlight-deep: #6A0D28;
+  --color-highlight-deep: #4D5C73;
 
   /* Decorations - corner leaves, ornaments */
-  --color-deco: #C56A4A;
+  --color-deco: #5B7A99;
 
   /* ==========================================
      INVITATION DESIGN SYSTEM
@@ -411,17 +412,17 @@
   --invite-paper: var(--color-motif-soft);
 
   --invite-paper-tint:
-    color-mix(in srgb, #D9C3AB 12%, var(--color-motif-soft));
+    color-mix(in srgb, #D4DFEA 12%, var(--color-motif-soft));
 
   /* Hairlines and gold frames */
   --invite-line:
-    color-mix(in srgb, #C56A4A 60%, transparent);
+    color-mix(in srgb, #5B7A99 60%, transparent);
 
   --invite-line-soft:
-    color-mix(in srgb, #C56A4A 28%, transparent);
+    color-mix(in srgb, #5B7A99 28%, transparent);
 
   /* Buttons */
-  --invite-button: #6A0D28;
+  --invite-button: #4D5C73;
   --invite-button-text: var(--color-motif-soft);
 
   /* Depth */
@@ -438,28 +439,28 @@
   --invite-page-bg: var(--color-welcome-bg);
 
   /* Section accent */
-  --color-section-accent: #C56A4A;
+  --color-section-accent: #5B7A99;
 
   /* Light section */
-  --color-section-light: #D9C3AB;
+  --color-section-light: #D4DFEA;
 
   /* Card background */
-  --color-card: #F6E9DF;
+  --color-card: #F7F4EE;
 
   /* Border */
-  --color-border: #C56A4A;
+  --color-border: #5B7A99;
 
   /* Dark text */
-  --color-text-dark: #44413C;
+  --color-text-dark: #3E4A5C;
 
   /* Deepest ink */
-  --color-ink-deep: #44413C;
+  --color-ink-deep: #3E4A5C;
 
   /* Deep accent ink */
-  --color-ink-accent: #6A0D28;
+  --color-ink-accent: #4D5C73;
 
   /* Muted text */
-  --color-text-muted: #745E58;
+  --color-text-muted: #6B7A8C;
 
   /* ==========================================
      DASHBOARD
@@ -483,12 +484,12 @@
 
   --color-dash-muted: var(--color-text-muted);
 
-  --color-dash-faint: #745E58;
+  --color-dash-faint: #6B7A8C;
 
   /* Lines + borders */
   --color-dash-line: var(--color-section-light);
 
-  --color-dash-focus: #44413C;
+  --color-dash-focus: #3E4A5C;
 
   --color-dash-border:
     color-mix(in srgb, var(--color-section-light) 50%, white);
@@ -714,17 +715,17 @@ img[src*="%2Flovestorydeco%2F"] {
 }
 
 ::-webkit-scrollbar-track {
-  background: #E8DDCF;
+  background: #E3D9CE;
 }
 
 /* Updated scrollbar color to primary */
 ::-webkit-scrollbar-thumb {
-  background: #44413C;
+  background: #3E4A5C;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8A9A72;
+  background: #8FABC6;
 }
 
 /* Shimmer animation for countdown cards */
@@ -809,7 +810,7 @@ img[src*="%2Flovestorydeco%2F"] {
 
 /* Countdown gradient text — champagne to charcoal */
 .countdown-gradient-text * {
-  background: linear-gradient(180deg, #D9C3AB 0%, #44413C 100%);
+  background: linear-gradient(180deg, #D4DFEA 0%, #3E4A5C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -822,7 +823,7 @@ img[src*="%2Flovestorydeco%2F"] {
 }
 
 .bg-wedding-paper {
-  background-color: #F6E9DF;
+  background-color: #F7F4EE;
 }
 
 .text-wedding-brown {
@@ -830,7 +831,7 @@ img[src*="%2Flovestorydeco%2F"] {
 }
 
 .text-wedding-paper {
-  color: #F6E9DF;
+  color: #F7F4EE;
 }
 
 /* Font utilities for Love Story section */
@@ -938,7 +939,7 @@ img[src*="%2Flovestorydeco%2F"] {
   inset: 0;
   transform: rotateY(180deg);
   z-index: 0;
-  box-shadow: inset 0 0 24px rgba(68, 65, 60, 0.06);
+  box-shadow: inset 0 0 24px rgba(62, 74, 92, 0.06);
 }
 
 .album-flipbook-page-turning {
@@ -948,15 +949,15 @@ img[src*="%2Flovestorydeco%2F"] {
 @keyframes album-page-turn-out {
   0% {
     transform: rotateY(0deg);
-    box-shadow: 0 6px 28px -8px rgba(68, 65, 60, 0.16);
+    box-shadow: 0 6px 28px -8px rgba(62, 74, 92, 0.16);
   }
   45% {
     transform: rotateY(-92deg);
-    box-shadow: -12px 6px 36px -6px rgba(68, 65, 60, 0.22);
+    box-shadow: -12px 6px 36px -6px rgba(62, 74, 92, 0.22);
   }
   100% {
     transform: rotateY(-180deg);
-    box-shadow: 0 2px 12px -4px rgba(68, 65, 60, 0.1);
+    box-shadow: 0 2px 12px -4px rgba(62, 74, 92, 0.1);
   }
 }
 
@@ -985,8 +986,8 @@ img[src*="%2Flovestorydeco%2F"] {
 /* Story section — shared flip stage for portrait spreads and landscape singles */
 .album-flipbook-story-shell {
   box-shadow:
-    0 2px 4px rgba(68, 65, 60, 0.06),
-    0 12px 40px -8px rgba(68, 65, 60, 0.18),
+    0 2px 4px rgba(62, 74, 92, 0.06),
+    0 12px 40px -8px rgba(62, 74, 92, 0.18),
     inset 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
@@ -999,8 +1000,8 @@ img[src*="%2Flovestorydeco%2F"] {
 /* Open-book spread — two portrait photos per page */
 .album-flipbook-spread-shell {
   box-shadow:
-    0 2px 4px rgba(68, 65, 60, 0.06),
-    0 12px 40px -8px rgba(68, 65, 60, 0.18),
+    0 2px 4px rgba(62, 74, 92, 0.06),
+    0 12px 40px -8px rgba(62, 74, 92, 0.18),
     inset 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 
@@ -1015,15 +1016,15 @@ img[src*="%2Flovestorydeco%2F"] {
   transform: translateX(-50%);
   background: linear-gradient(
     to right,
-    rgba(68, 65, 60, 0.14),
-    rgba(68, 65, 60, 0.04) 35%,
+    rgba(62, 74, 92, 0.14),
+    rgba(62, 74, 92, 0.04) 35%,
     rgba(255, 255, 255, 0.35) 50%,
-    rgba(68, 65, 60, 0.04) 65%,
-    rgba(68, 65, 60, 0.14)
+    rgba(62, 74, 92, 0.04) 65%,
+    rgba(62, 74, 92, 0.14)
   );
   box-shadow:
-    -2px 0 6px rgba(68, 65, 60, 0.08),
-    2px 0 6px rgba(68, 65, 60, 0.08);
+    -2px 0 6px rgba(62, 74, 92, 0.08),
+    2px 0 6px rgba(62, 74, 92, 0.08);
 }
 
 .album-flipbook-half {
@@ -1033,11 +1034,11 @@ img[src*="%2Flovestorydeco%2F"] {
 }
 
 .album-flipbook-half-left {
-  box-shadow: inset -6px 0 12px -8px rgba(68, 65, 60, 0.1);
+  box-shadow: inset -6px 0 12px -8px rgba(62, 74, 92, 0.1);
 }
 
 .album-flipbook-half-right {
-  box-shadow: inset 6px 0 12px -8px rgba(68, 65, 60, 0.1);
+  box-shadow: inset 6px 0 12px -8px rgba(62, 74, 92, 0.1);
 }
 
 .album-flipbook-blank-page {
@@ -1352,7 +1353,7 @@ img[src*="%2Flovestorydeco%2F"] {
   position: absolute;
   inset: 0;
   /* Beige → light paper wash so the photos sit softly under the warm gray palette */
-  background: linear-gradient(180deg, #E8DDCF 0%, #F6E9DF 50%, #E8DDCF 100%);
+  background: linear-gradient(180deg, #E3D9CE 0%, #F7F4EE 50%, #E3D9CE 100%);
 }
 
 /* ==========================================================================
@@ -1448,10 +1449,10 @@ img[src*="%2Flovestorydeco%2F"] {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, #D9C3AB 85%, transparent) 0%, transparent 65%),
-    radial-gradient(80% 40% at 0% 100%, color-mix(in srgb, #8A9A72 10%, transparent) 0%, transparent 70%),
-    radial-gradient(80% 40% at 100% 100%, color-mix(in srgb, #8A9A72 10%, transparent) 0%, transparent 70%),
-    linear-gradient(180deg, #E8DDCF 0%, #F6E9DF 55%, #E8DDCF 100%);
+    radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, #D4DFEA 85%, transparent) 0%, transparent 65%),
+    radial-gradient(80% 40% at 0% 100%, color-mix(in srgb, #8FABC6 10%, transparent) 0%, transparent 70%),
+    radial-gradient(80% 40% at 100% 100%, color-mix(in srgb, #8FABC6 10%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, #E3D9CE 0%, #F7F4EE 55%, #E3D9CE 100%);
 }
 
 .invite-blush-backdrop::after {
@@ -1461,7 +1462,7 @@ img[src*="%2Flovestorydeco%2F"] {
   opacity: 0.35;
   background:
     repeating-linear-gradient(90deg, transparent 0 2px, rgb(255 255 255 / 18%) 2px 3px),
-    repeating-linear-gradient(0deg, transparent 0 3px, rgb(68 65 60 / 1.5%) 3px 4px);
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(62 74 92 / 1.5%) 3px 4px);
 }
 
 
@@ -1548,7 +1549,7 @@ img[src*="%2Flovestorydeco%2F"] {
 
 /* Floral corners: soft shadow so they sit on the page instead of looking pasted on */
 .deco-corner-overlay {
-  filter: drop-shadow(0 6px 10px rgb(68 65 60 / 14%));
+  filter: drop-shadow(0 6px 10px rgb(62 74 92 / 14%));
 }
 
 
@@ -1566,9 +1567,9 @@ img[src*="%2Flovestorydeco%2F"] {
   pointer-events: none;
   background:
     radial-gradient(90% 18% at 50% 0%, rgb(255 255 255 / 60%) 0%, transparent 70%),
-    radial-gradient(60% 16% at 0% 40%, color-mix(in srgb, #D9C3AB 28%, transparent) 0%, transparent 70%),
-    radial-gradient(60% 16% at 100% 70%, color-mix(in srgb, #D9C3AB 24%, transparent) 0%, transparent 70%),
-    linear-gradient(180deg, rgb(255 255 255 / 52%) 0%, color-mix(in srgb, #E8DDCF 46%, transparent) 50%, rgb(255 255 255 / 46%) 100%);
+    radial-gradient(60% 16% at 0% 40%, color-mix(in srgb, #D4DFEA 28%, transparent) 0%, transparent 70%),
+    radial-gradient(60% 16% at 100% 70%, color-mix(in srgb, #D4DFEA 24%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 52%) 0%, color-mix(in srgb, #E3D9CE 46%, transparent) 50%, rgb(255 255 255 / 46%) 100%);
 }
 
 .deco-frame {
@@ -1699,12 +1700,12 @@ img[src*="%2Flovestorydeco%2F"] {
   inset: 0;
   padding: 3px;
   border-radius: 999px 999px 0 0;
-  background: linear-gradient(165deg, #F3E3B0 0%, #D9BE74 22%, #8A9A72 55%, #5F6F4E 80%, #C9B26A 100%);
+  background: linear-gradient(165deg, #E8ECEF 0%, #BCC5D6 22%, #8FABC6 55%, #4F647A 80%, #8FABC6 100%);
   box-shadow:
-    0 0 0 4px #FFFBF2,
-    0 0 0 5px color-mix(in srgb, #8A9A72 55%, transparent),
-    0 0 0 9px color-mix(in srgb, #E8D29A 22%, transparent),
-    0 24px 44px -24px rgb(62 78 44 / 65%);
+    0 0 0 4px #F6F8FB,
+    0 0 0 5px color-mix(in srgb, #8FABC6 55%, transparent),
+    0 0 0 9px color-mix(in srgb, #C5D6E8 22%, transparent),
+    0 24px 44px -24px rgb(48 60 74 / 65%);
 }
 .proposal-door__inner {
   position: relative;
@@ -1714,17 +1715,18 @@ img[src*="%2Flovestorydeco%2F"] {
   border-radius: 999px 999px 0 0;
   /* Garden at golden hour: warm gold halo behind the couple, butter-yellow sky, sage below */
   background:
-    radial-gradient(58% 40% at 50% 55%, rgb(255 246 214 / 95%) 0%, rgb(247 226 160 / 55%) 45%, transparent 75%),
-    radial-gradient(120% 55% at 50% 0%, #FBF1CF 0%, transparent 72%),
-    linear-gradient(180deg, #EFE3AE 0%, #C9D0A0 32%, #A3B183 60%, #7E8F63 85%, #66764E 100%);
-  box-shadow: inset 0 0 0 1px rgb(255 251 238 / 80%), inset 0 0 28px rgb(52 66 36 / 35%);
+    radial-gradient(52% 38% at 50% 52%, rgb(255 255 255 / 92%) 0%, rgb(226 234 243 / 70%) 38%, transparent 72%),
+    radial-gradient(58% 40% at 50% 55%, rgb(226 234 243 / 95%) 0%, rgb(183 202 224 / 55%) 45%, transparent 75%),
+    radial-gradient(120% 55% at 50% 0%, #DBE4EF 0%, transparent 72%),
+    linear-gradient(180deg, #E8ECEF 0%, #C5D6E8 32%, #9DB2C7 60%, #7F95AB 85%, #4F647A 100%);
+  box-shadow: inset 0 0 0 1px rgb(243 246 250 / 80%), inset 0 0 28px rgb(40 50 62 / 35%);
 }
 /* Soft golden rays fanning up from behind the couple */
 .proposal-door__rays {
   position: absolute;
   inset: -20% -40% 0;
   z-index: 0;
-  background: repeating-conic-gradient(from 0deg at 50% 70%, rgb(255 244 205 / 30%) 0deg 4deg, transparent 4deg 14deg);
+  background: repeating-conic-gradient(from 0deg at 50% 70%, rgb(220 229 240 / 30%) 0deg 4deg, transparent 4deg 14deg);
   -webkit-mask-image: radial-gradient(60% 60% at 50% 70%, #000 0%, transparent 75%);
   mask-image: radial-gradient(60% 60% at 50% 70%, #000 0%, transparent 75%);
   animation: proposal-rays 30s linear infinite;
@@ -1740,35 +1742,36 @@ img[src*="%2Flovestorydeco%2F"] {
   z-index: 1;
   background-image:
     radial-gradient(1.5px 1.5px at 22% 18%, #fff 50%, transparent 100%),
-    radial-gradient(1px 1px at 70% 12%, #FFF6D8 50%, transparent 100%),
-    radial-gradient(2px 2px at 82% 30%, #F2D98C 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 12%, #E4EBF3 50%, transparent 100%),
+    radial-gradient(2px 2px at 82% 30%, #A5BDD9 50%, transparent 100%),
     radial-gradient(1px 1px at 14% 38%, #fff 50%, transparent 100%),
-    radial-gradient(2px 2px at 48% 8%, #F2D98C 50%, transparent 100%),
+    radial-gradient(2px 2px at 48% 8%, #A5BDD9 50%, transparent 100%),
     radial-gradient(1px 1px at 36% 26%, #fff 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 62% 34%, #FFF6D8 50%, transparent 100%);
+    radial-gradient(1.5px 1.5px at 62% 34%, #E4EBF3 50%, transparent 100%);
   animation: proposal-twinkle 3.2s ease-in-out infinite alternate;
 }
 @keyframes proposal-twinkle {
   from { opacity: 0.35; }
   to { opacity: 1; }
 }
-/* The couple stands in front of the doorway, a little larger than it, so they overlap the arch */
+/* The couple stands in front of the doorway, a little larger than it, so they overlap the arch.
+   The image always fills --couple-w; its --couple-focus point (proposal.coupleImageFocusX in
+   content/site.ts) is placed on the doorway's centre line. */
 .proposal-door__img {
+  --couple-w: 136%;
   position: absolute;
-  left: -22%;
+  left: calc(50% - var(--couple-focus, 0.5) * var(--couple-w));
   bottom: 0;
   z-index: 2;
-  width: 144%;
-  height: 126%;
+  width: var(--couple-w);
+  height: auto;
   max-width: none;
-  object-fit: contain;
-  object-position: bottom center;
-  filter: drop-shadow(0 10px 14px rgb(52 66 36 / 28%));
+  filter: drop-shadow(0 10px 14px rgb(40 50 62 / 28%));
 }
 /* Titles: burgundy → terracotta lettering */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .proposal-title-gradient {
-    background: linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #A9463A 100%);
+    background: linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #7F95AB 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;

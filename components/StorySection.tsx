@@ -12,10 +12,10 @@ import { RisingHearts, HEART_PATH } from "@/components/rising-hearts"
 
 // Love story motif: golden yellow · cream · olive sage · warm taupe
 const STORY_HEART_COLORS = [
-  "#F6C44F", // golden yellow
-  "#7A8F5A", // olive sage
-  "#C4B49A", // warm taupe
-  "color-mix(in srgb, #F6C44F 60%, #C4B49A)", // honey
+  "#A7C4C9", // golden yellow
+  "#6A8F98", // olive sage
+  "#BCC5D6", // warm taupe
+  "color-mix(in srgb, #A7C4C9 60%, #BCC5D6)", // honey
 ] as const
 
 const theSeasons = localFont({
@@ -223,19 +223,19 @@ function PlainOpenChapter({
 
       {showDivider && !isLast && (
         <div className="story-open-divider flex items-center justify-center gap-2" aria-hidden>
-          <span className="h-px w-12 sm:w-20" style={{ background: "linear-gradient(to right, transparent, #C4B49A)" }} />
+          <span className="h-px w-12 sm:w-20" style={{ background: "linear-gradient(to right, transparent, #BCC5D6)" }} />
           {/* Golden heart with an olive edge — the one accent between chapters */}
           <svg
             viewBox="0 0 24 24"
             className="h-3.5 w-3.5 sm:h-4 sm:w-4"
-            fill="#F6C44F"
-            stroke="#7A8F5A"
+            fill="#A7C4C9"
+            stroke="#6A8F98"
             strokeWidth="1.4"
-            style={{ filter: "drop-shadow(0 1px 1.5px rgb(122 143 90 / 35%))" }}
+            style={{ filter: "drop-shadow(0 1px 1.5px rgb(90 115 143 / 35%))" }}
           >
             <path d={HEART_PATH} />
           </svg>
-          <span className="h-px w-12 sm:w-20" style={{ background: "linear-gradient(to left, transparent, #C4B49A)" }} />
+          <span className="h-px w-12 sm:w-20" style={{ background: "linear-gradient(to left, transparent, #BCC5D6)" }} />
         </div>
       )}
     </div>

@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import localFont from 'next/font/local';
 import {
@@ -19,9 +20,9 @@ import { useSiteConfig } from '@/hooks/use-site-config';
 import { siteConfig as defaultSiteConfig } from '@/content/site';
 import { parseWeddingDate } from '@/lib/wedding-date';
 import { InviteParticles } from '@/components/loader/InviteParticles';
-import { InvitePhotoBackdrop, PhotoBackground } from '@/components/loader/invite-photo-backdrop';
+import { InvitePhotoBackdrop } from '@/components/loader/invite-photo-backdrop';
 import { TintedDeco } from '@/components/tinted-deco';
-import { SectionBackdrop } from '@/components/section-backdrop';
+import { SilkBackdrop } from '@/components/silk-backdrop';
 import { PosterBackdrop, posterThemeVars } from '@/components/loader/PosterBackdrop';
 import './envelope-invite.css';
 
@@ -37,7 +38,8 @@ const aboveTheBeyond = localFont({
 
 interface HeroProps {
   onOpen: () => void;
-  onTransitionStart?: () => void;
+  /** 'photo' — the photo card is flying into the home hero cover (the page shows the hero in place, no wipe) */
+  onTransitionStart?: (mode?: 'photo') => void;
   visible: boolean;
   enterFromLoading?: boolean;
 }
@@ -94,14 +96,21 @@ const INVITE_EXIT_MS = 2500;
 // "View the invitation" photo reveal — the envelope, letter and portraits never move:
 //   pull   — right on click, a photo card slides up out of the pocket
 //   center — it lifts off and glides to the middle of the screen (envelope softly dims behind)
-//   expand — it opens to full screen
-//   fade   — the screen fades into the home hero (same photo)
+//   land   — the envelope screen fades away and the card flies into the home hero's arched
+//            cover frame (same photo, same spot), then melts into it
+//   (fallback when the hero has no cover: expand to full screen, then fade)
 const PHOTO_PULL_MS = 1900;
 const PHOTO_CENTER_MS = 700;
 const PHOTO_CENTER_HOLD_MS = 250;
 const PHOTO_EXPAND_MS = 850;
 const PHOTO_HOLD_MS = 400;
 const PHOTO_FADE_MS = 700;
+const PHOTO_LAND_MS = 1150;
+const PHOTO_SETTLE_MS = 450;
+// How long the home hero copy takes to rise in once the photo has landed
+const HERO_HANDOFF_CLEAR_MS = 1600;
+// <html data-hero-handoff> hides the hero cover + copy while the card is in flight (loading-screen.css)
+const HANDOFF_ATTR = 'heroHandoff';
 // Slow pull in three beats: the top edge peeks over the pocket lip, pauses, then glides all the way out
 const PHOTO_RISE_S = 1.8;
 const photoCardRiseEase: Transition = {
@@ -113,6 +122,40 @@ const photoCenterEase: Transition = { duration: PHOTO_CENTER_MS / 1000, ease: [0
 const photoExpandEase: Transition = { duration: PHOTO_EXPAND_MS / 1000, ease: [0.76, 0, 0.24, 1] };
 
 type FlyRect = { top: number; left: number; width: number; height: number };
+type LandRect = FlyRect & { mat: number; radiusTop: number; radiusBottom: number; matColor: string };
+const photoLandEase: Transition = { duration: PHOTO_LAND_MS / 1000, ease: [0.65, 0, 0.25, 1] };
+
+function nextFrames(count = 2) {
+  return new Promise<void>((resolve) => {
+    const step = (n: number) => (n <= 0 ? resolve() : requestAnimationFrame(() => step(n - 1)));
+    step(count);
+  });
+}
+
+/** Where the home hero's arched cover frame sits on screen (null when the hero has no cover) */
+function measureHeroCover(): LandRect | null {
+  const frame = document.querySelector<HTMLElement>('#home .home-hero-cover__frame');
+  if (!frame) return null;
+  const rect = frame.getBoundingClientRect();
+  if (rect.width < 10 || rect.height < 10) return null;
+  const style = getComputedStyle(frame);
+  const px = (v: string) => Number.parseFloat(v) || 0;
+  return {
+    top: rect.top,
+    left: rect.left,
+    width: rect.width,
+    height: rect.height,
+    mat: px(style.borderTopWidth),
+    // "999px" arches clamp to half the width
+    radiusTop: Math.min(px(style.borderTopLeftRadius), rect.width / 2),
+    radiusBottom: Math.min(px(style.borderBottomLeftRadius), rect.width / 2),
+    matColor: style.borderTopColor || '#F8F9FB',
+  };
+}
+
+function clearHeroHandoff() {
+  delete document.documentElement.dataset[HANDOFF_ATTR];
+}
 
 // Romantic entrance (poster backdrop): rose petals drifting down while the envelope floats in
 // (deterministic, so SSR and client agree)
@@ -155,7 +198,10 @@ export const Hero: React.FC<HeroProps> = ({
   const [liveMessage, setLiveMessage] = useState('');
   const [liftedPhoto, setLiftedPhoto] = useState<PhotoSide | null>(null);
   const [isExiting, setIsExiting] = useState(false);
-  const [exitStage, setExitStage] = useState<'none' | 'pull' | 'center' | 'expand' | 'fade'>('none');
+  const [exitStage, setExitStage] = useState<
+    'none' | 'pull' | 'center' | 'land' | 'landed' | 'expand' | 'fade'
+  >('none');
+  const [landRect, setLandRect] = useState<LandRect | null>(null);
   // Where the photo card sat in the envelope when it lifted off, and where it rests mid-screen
   const [flyRect, setFlyRect] = useState<FlyRect | null>(null);
   const [centerRect, setCenterRect] = useState<FlyRect | null>(null);
@@ -288,8 +334,17 @@ export const Hero: React.FC<HeroProps> = ({
       setExitStage('none');
       setFlyRect(null);
       setCenterRect(null);
+      setLandRect(null);
     }
   }, [visible]);
+
+  // Never leave the home hero hidden if the envelope goes away mid-flight
+  useEffect(
+    () => () => {
+      if (document.documentElement.dataset[HANDOFF_ATTR] === 'flying') clearHeroHandoff();
+    },
+    [],
+  );
 
   useEffect(() => {
     // The photo reveal keeps the page locked so nothing behind the envelope shifts
@@ -355,10 +410,31 @@ export const Hero: React.FC<HeroProps> = ({
       setCenterRect({ top: (vh - h) / 2, left: (vw - w) / 2, width: w, height: h });
       setExitStage('center');
       await wait(PHOTO_CENTER_MS + PHOTO_CENTER_HOLD_MS);
+
+      // Show the home hero underneath (cover + copy held back), let it lay out, then find its cover
+      document.documentElement.dataset[HANDOFF_ATTR] = 'flying';
+      onTransitionStart?.('photo');
+      await nextFrames(2);
+      const target = measureHeroCover();
+
+      if (target) {
+        // The envelope screen fades out while the card flies into the hero's arched frame
+        setLandRect(target);
+        setExitStage('land');
+        await wait(PHOTO_LAND_MS);
+        // Real cover appears exactly under the card; the hero copy rises in; the card melts away
+        document.documentElement.dataset[HANDOFF_ATTR] = 'landing';
+        setExitStage('landed');
+        await wait(PHOTO_SETTLE_MS);
+        window.setTimeout(clearHeroHandoff, HERO_HANDOFF_CLEAR_MS);
+        onOpen();
+        return;
+      }
+
+      // No hero cover to land in: open to full screen, then fade into the hero
+      clearHeroHandoff();
       setExitStage('expand');
       await wait(PHOTO_EXPAND_MS + PHOTO_HOLD_MS);
-      // Hero mounts underneath while the photo screen fades away
-      onTransitionStart?.();
       setExitStage('fade');
       await wait(PHOTO_FADE_MS);
       onOpen();
@@ -584,8 +660,9 @@ export const Hero: React.FC<HeroProps> = ({
   const romanticArrival = isArriving && posterBackdrop;
 
   // With the photo reveal, the envelope stays put while the card is pulled out, then fades
+  const photoLanding = exitStage === 'land' || exitStage === 'landed';
   const envelopeLeaving = usePhotoExit
-    ? exitStage === 'expand' || exitStage === 'fade'
+    ? exitStage === 'expand' || exitStage === 'fade' || photoLanding
     : isExiting;
 
   const letterState =
@@ -627,7 +704,11 @@ export const Hero: React.FC<HeroProps> = ({
       initial={false}
       animate={
         isExiting
-          ? { opacity: usePhotoExit && exitStage !== 'fade' ? 1 : 0, y: 0, scale: 1 }
+          ? {
+              opacity: usePhotoExit && exitStage !== 'fade' && !photoLanding ? 1 : 0,
+              y: 0,
+              scale: 1,
+            }
           : visible
             ? { opacity: 1, y: 0, scale: 1 }
             : isPlain
@@ -638,7 +719,9 @@ export const Hero: React.FC<HeroProps> = ({
       transition={
         isExiting
           ? usePhotoExit
-            ? { duration: PHOTO_FADE_MS / 1000, ease: [0.4, 0, 0.2, 1] }
+            ? photoLanding
+              ? { duration: 0.9, ease: [0.4, 0, 0.2, 1] }
+              : { duration: PHOTO_FADE_MS / 1000, ease: [0.4, 0, 0.2, 1] }
             : inviteExitEase
           : posterBackdrop && visible
             ? // Same backdrop as the poster loader underneath: show it at once (a fade would let the
@@ -702,7 +785,8 @@ export const Hero: React.FC<HeroProps> = ({
 
       {isPlain && !posterBackdrop && (
         <>
-          <PhotoBackground photos={backgroundPhotos} desktopPhotos={backgroundPhotosDesktop} />
+          {/* Same silk as the loading screen — no photos */}
+          <SilkBackdrop />
           <div className="env-invite-plain-corners" aria-hidden="true">
             {(
               [
@@ -723,9 +807,6 @@ export const Hero: React.FC<HeroProps> = ({
             ))}
           </div>
           <div className="env-invite-plain-frame" aria-hidden="true" />
-          {/* Paper grain + rising pink hearts, same as the loader and invitation sections
-              (section-backdrop.tsx); no extra wash — the photo background has its blush veil */}
-          <SectionBackdrop wash={false} overlay />
         </>
       )}
 
@@ -776,42 +857,85 @@ export const Hero: React.FC<HeroProps> = ({
             }
             transition={{ duration: exitStage === 'center' ? 0.9 : 1.1, ease: 'easeOut' }}
           />
-          <motion.div
-            className="env-invite-exit-photo"
-            aria-hidden="true"
-            initial={{ ...flyRect, padding: 6, borderRadius: 4, rotate: 0 }}
-            animate={
-              exitStage === 'center'
-                ? { ...centerRect, padding: 8, borderRadius: 6, rotate: [0, -5, -2] }
-                : {
-                    top: 0,
-                    left: 0,
-                    width: window.innerWidth,
-                    height: window.innerHeight,
-                    padding: 0,
-                    borderRadius: 0,
-                    rotate: 0,
-                  }
-            }
-            transition={exitStage === 'center' ? photoCenterEase : photoExpandEase}
-          >
-            <div className="env-invite-exit-photo__frame">
+          {/* Portaled to <body> so it stays visible while the envelope screen fades out */}
+          {createPortal(
+            <motion.div
+              className={`env-invite-exit-photo${photoLanding && landRect ? ' is-landing' : ''}`}
+              aria-hidden="true"
+              initial={{ ...flyRect, padding: 6, borderRadius: '4px 4px 4px 4px', rotate: 0, opacity: 1 }}
+              animate={
+                exitStage === 'center'
+                  ? { ...centerRect, padding: 8, borderRadius: '6px 6px 6px 6px', rotate: [0, -5, -2], opacity: 1 }
+                  : photoLanding && landRect
+                    ? {
+                        top: landRect.top,
+                        left: landRect.left,
+                        width: landRect.width,
+                        height: landRect.height,
+                        padding: landRect.mat,
+                        backgroundColor: landRect.matColor,
+                        borderRadius: `${landRect.radiusTop}px ${landRect.radiusTop}px ${landRect.radiusBottom}px ${landRect.radiusBottom}px`,
+                        rotate: 0,
+                        opacity: exitStage === 'landed' ? 0 : 1,
+                      }
+                    : {
+                        top: 0,
+                        left: 0,
+                        width: window.innerWidth,
+                        height: window.innerHeight,
+                        padding: 0,
+                        borderRadius: '0px 0px 0px 0px',
+                        rotate: 0,
+                        opacity: exitStage === 'fade' ? 0 : 1,
+                      }
+              }
+              transition={
+                exitStage === 'center'
+                  ? photoCenterEase
+                  : exitStage === 'land'
+                    ? photoLandEase
+                    : exitStage === 'landed'
+                      ? { duration: PHOTO_SETTLE_MS / 1000, ease: 'easeOut' }
+                      : exitStage === 'fade'
+                        ? { duration: PHOTO_FADE_MS / 1000, ease: [0.4, 0, 0.2, 1] }
+                        : photoExpandEase
+              }
+            >
               <motion.div
-                className="env-invite-exit-photo__img"
-                initial={{ scale: 1 }}
-                animate={{ scale: exitStage === 'center' ? 1 : 1.07 }}
-                transition={{ duration: (PHOTO_EXPAND_MS + PHOTO_HOLD_MS + PHOTO_FADE_MS) / 1000, ease: 'easeOut' }}
+                className="env-invite-exit-photo__frame"
+                initial={{ borderRadius: '2px 2px 2px 2px' }}
+                animate={{
+                  borderRadius:
+                    photoLanding && landRect
+                      ? (() => {
+                          const t = Math.max(0, landRect.radiusTop - landRect.mat);
+                          const b = Math.max(0, landRect.radiusBottom - landRect.mat);
+                          return `${t}px ${t}px ${b}px ${b}px`;
+                        })()
+                      : exitStage === 'center'
+                        ? '2px 2px 2px 2px'
+                        : '0px 0px 0px 0px',
+                }}
+                transition={exitStage === 'land' ? photoLandEase : photoExpandEase}
               >
-                <Image src={exitPhoto} alt="" fill priority sizes="100vw" className="object-cover" />
+                <motion.div
+                  className="env-invite-exit-photo__img"
+                  initial={{ scale: 1 }}
+                  animate={{ scale: exitStage === 'expand' || exitStage === 'fade' ? 1.07 : 1 }}
+                  transition={{ duration: (PHOTO_EXPAND_MS + PHOTO_HOLD_MS + PHOTO_FADE_MS) / 1000, ease: 'easeOut' }}
+                >
+                  <Image src={exitPhoto} alt="" fill priority sizes="100vw" className="object-cover" />
+                </motion.div>
+                <motion.span
+                  className="env-invite-exit-photo__veil"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: exitStage === 'expand' || exitStage === 'fade' ? 1 : 0 }}
+                  transition={{ duration: 0.8, delay: exitStage === 'expand' ? PHOTO_EXPAND_MS / 1000 - 0.3 : 0 }}
+                />
               </motion.div>
-              <motion.span
-                className="env-invite-exit-photo__veil"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: exitStage === 'center' ? 0 : 1 }}
-                transition={{ duration: 0.8, delay: exitStage === 'center' ? 0 : PHOTO_EXPAND_MS / 1000 - 0.3 }}
-              />
-            </div>
-          </motion.div>
+            </motion.div>,
+            document.body,
+          )}
         </>
       )}
 
@@ -1349,7 +1473,7 @@ type FoldGeo = {
 
 // Shading for the folds — follows the envelope's --env-fold-shade (ivory/gold poster paper),
 // falling back to warm brown for the peach paper
-const FOLD_SHADE = 'var(--env-fold-shade, #9B6554)';
+const FOLD_SHADE = 'var(--env-fold-shade, #4F647A)';
 
 /** A paper fold: a crisp dark crease with light catching the edge just below it */
 function FoldCrease({ d }: { d: string }) {

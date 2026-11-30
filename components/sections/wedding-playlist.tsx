@@ -102,10 +102,10 @@ const aboveTheBeyond = localFont({
 // White card, navy headings, body-blue text; dusty-blue buttons (no yellow for text).
 const TEAL = "var(--color-welcome-navy)"
 const BUTTON =
-  "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)"
+  "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)"
 const BUTTON_SHADOW =
   "0 0 0 3px color-mix(in srgb, var(--color-motif-medium) 22%, transparent), 0 12px 24px -12px color-mix(in srgb, var(--color-welcome-navy) 55%, transparent)"
-const IVORY = "#FFF8F2"
+const IVORY = "#F8F9FB"
 const NAVY = TEAL
 const BODY = "var(--color-welcome-text)"
 const ACCENT = "var(--color-welcome-heading)"
@@ -224,7 +224,7 @@ function CdAlbum({ cover, label, kicker, playing, still }: { cover: string; labe
       >
         <div
           className="relative h-full w-full rounded-full"
-          style={{ boxShadow: "0 10px 22px -8px rgb(31 38 24 / 55%), 0 0 0 1px rgb(0 0 0 / 35%), inset 0 0 0 2px rgb(255 255 255 / 10%)" }}
+          style={{ boxShadow: "0 10px 22px -8px rgb(24 31 38 / 55%), 0 0 0 1px rgb(0 0 0 / 35%), inset 0 0 0 2px rgb(255 255 255 / 10%)" }}
         >
           {/* Spinning part: rainbow foil, grooves and the printed label */}
           <div
@@ -232,7 +232,7 @@ function CdAlbum({ cover, label, kicker, playing, still }: { cover: string; labe
             style={{
               background: [
                 "repeating-radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0%) 0 1.5px, rgb(255 255 255 / 6%) 1.5px 2.5px)",
-                "conic-gradient(from 0deg, #23252B, #3A4152, #5A4A63, #2E4740, #5C5238, #34445A, #4B3B55, #2C3E3A, #514630, #23252B)",
+                "conic-gradient(from 0deg, #23252B, #3A4152, #4A5663, #2E3A47, #3A495A, #34445A, #3B4755, #2C343E, #32404F, #23252B)",
               ].join(", "),
             }}
           >
@@ -268,7 +268,7 @@ function CdAlbum({ cover, label, kicker, playing, still }: { cover: string; labe
       {/* Album sleeve */}
       <div
         className="absolute left-0 top-0 z-10 h-full aspect-square overflow-hidden rounded-[6px]"
-        style={{ boxShadow: "0 14px 28px -12px rgb(31 38 24 / 55%), 0 0 0 1px rgb(255 255 255 / 70%)" }}
+        style={{ boxShadow: "0 14px 28px -12px rgb(24 31 38 / 55%), 0 0 0 1px rgb(255 255 255 / 70%)" }}
       >
         {cover ? (
           <Image src={encodeURI(cover)} alt="" fill sizes="(max-width: 640px) 96px, 160px" className="object-cover" />
@@ -278,7 +278,7 @@ function CdAlbum({ cover, label, kicker, playing, still }: { cover: string; labe
         {/* Printed title strip */}
         <div
           className="absolute inset-x-0 bottom-0 flex flex-col items-center px-1.5 pb-1.5 pt-6 text-center sm:px-2.5 sm:pb-2.5 sm:pt-9"
-          style={{ background: "linear-gradient(to top, rgb(20 22 18 / 88%) 0%, rgb(20 22 18 / 60%) 50%, transparent 100%)" }}
+          style={{ background: "linear-gradient(to top, rgb(18 20 22 / 88%) 0%, rgb(18 20 22 / 60%) 50%, transparent 100%)" }}
         >
           {kicker ? (
             <span
@@ -406,7 +406,7 @@ export function WeddingPlaylist() {
 
         <div className="relative z-20 mx-auto max-w-5xl px-4 sm:px-6 md:px-8">
           {/* Header */}
-          <motion.div
+          <motion.div data-part="playlist:header"
             className="relative px-4 text-center sm:px-10"
             variants={revealVariants}
             initial={initial}
@@ -444,7 +444,7 @@ export function WeddingPlaylist() {
           </motion.div>
 
           {/* Playlist card — phones: CD + title side by side above the player; desktop: two columns */}
-          <motion.div
+          <motion.div data-part="playlist:player"
             className="relative mt-6 overflow-hidden rounded-[1.5rem] sm:mt-10 sm:rounded-[2.25rem] md:mt-12"
             style={cardStyle}
             variants={revealVariants}

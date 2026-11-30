@@ -1,3 +1,4 @@
+import type { SectionTextStyle } from "@/lib/site-text-styles"
 import {
   proposalRoleDefinitions,
   proposalRoleIdAliases,
@@ -67,19 +68,19 @@ export type AttireColor = string | { name: string; hex: string }
 
 // ── The couple ──────────────────────────────────────────────────────────────
 const COUPLE = {
-  bride: "Olivia Bernadette Papilla Reodique",
-  brideNickname: "Via",
-  groom: "Benedict Mariano Dumlao",
-  groomNickname: "Ben",
+  bride: "Karla Kaye Bastida",
+  brideNickname: "Kaye",
+  groom: "Engr. Felix Marturillas Jr",
+  groomNickname: "Felix",
 }
 
 // ── Date & times ────────────────────────────────────────────────────────────
-const WEDDING_DATE = "January 8, 2027" // e.g. "June 5, 2027"
-const WEDDING_DAY = "Friday" //
+const WEDDING_DATE = "April 11, 2027" // e.g. "June 5, 2027"
+const WEDDING_DAY = "Sunday" //
 const TIMES = {
-  entourageCall: "2:00 PM", // entourage assembly
-  guestArrival: "2:00 PM", // arrival at the church (shown in Event Details + reminders)
-  ceremony: "2:30 PM", // wedding ceremony
+  entourageCall: "12:00 PM", // entourage assembly
+  guestArrival: "1:00 PM", // arrival at the church (shown in Event Details + reminders)
+  ceremony: "1:30 PM", // wedding ceremony
   reception: "5:30 PM", // arrival at the reception venue
 }
 
@@ -88,16 +89,16 @@ const TIMES = {
 // map: a Google Maps search link — swap in the venue's own share link (maps.app.goo.gl/…) if you have it
 // photos: couple photos as placeholders until venue photos are added (files in /public)
 const CEREMONY_VENUE = {
-  name: "Shrine of the Holy Face of Jesus",
-  address: "Nampicuan, Nueva Ecija",
-  map: "https://maps.app.goo.gl/ztiuT56C6wUepQNRA",
-  photos: ["/Details/venue (1).png", "/Details/venue (2).png", "/Details/venue (3).png", "/Details/venue (4).png"],
+  name: "Chapel of San Pedro Calungsod, SRP, Cebu City",
+  address: "Chapel of San Pedro Calungsod, SRP, Cebu City",
+  map: "https://maps.app.goo.gl/Cs6ASzTrMY5imd1M6",
+  photos: ["/Details/ceremony.png"],
 }
 const RECEPTION_VENUE = {
-  name: "Sirmata Eco Farm and Nature Park",
-  address: "Cuyapo, Nueva Ecija",
-  map: "https://maps.app.goo.gl/VoxQwBFhx4avpwMz6",
-  photos: ["/Details/reception (1).jpg", "/Details/reception (2).jpg", "/Details/reception (3).jpg"],
+  name: "Golden Peak Hotel Gorordo, Cebu City",
+  address: "Gorordo Avenue, corner N Escario St, Cebu City, 6000 Cebu, Philippines",
+  map: "https://maps.app.goo.gl/eM9AcEfj3Z8g1JW8A",
+  photos: ["/Details/reception1.png", "/Details/reception2.png"],
 }
 
 // ── Venue cards (Event Details section) ─────────────────────────────────────
@@ -142,11 +143,12 @@ const VENUE_CARDS = {
 
 // ── RSVP & contact ──────────────────────────────────────────────────────────
 const RSVP = {
-  deadline: " December 31, 2026",
-  coordinator: "{groom} / {bride}", // {groom} / {bride} → couple nicknames
-  phone: "to be announced",
+  deadline: "",
+  coordinator: "Karla Kaye Bastida", // {groom} / {bride} → couple nicknames
+  contact: "Karla Kaye Bastida",
+  phone: "+63 956 482 5255",
 }
-const HASHTAGS = ["#itsalwaysBENVIAafterAll"] // official wedding hashtag (Snap & Share, reminders)
+const HASHTAGS = ["#KalexToForever"] // official wedding hashtag (Snap & Share, reminders)
 
 // ── Attire guide (Event Details → Attire Guidelines) ────────────────────────
 // SHOW = which cards to display AND their order, top to bottom. Examples:
@@ -269,11 +271,12 @@ const ATTIRE = {
 const SITE_URL = "https://ben-and-via-wedding.digitalinvitationrsvp.com/"
 // Image shown when the link is shared (Facebook, Messenger, Viber, WhatsApp, X, …).
 // Keep it a 1200×630 JPG under ~300 KB — Messenger/WhatsApp silently drop larger images,
-// which is why forwarded links can lose their preview. Exported from /Details/imagepreview.png.
+// which is why forwarded links can lose their preview. Made from /Details/newLinkPreview.png.
 // Use a NEW filename whenever the image changes — Facebook caches images by URL.
-const LINK_PREVIEW_IMAGE = "/Details/newLinkPreview.png"
-// Square fallback (600×600) for apps that show a small square thumbnail
-const LINK_PREVIEW_IMAGE_SQUARE = "/Details/newLinkPreview.png"
+// (Dashboard → Site content → Link preview can replace both images and the wording.)
+const LINK_PREVIEW_IMAGE = "/Details/link-preview-1200x630.jpg"
+// Square (600×600) for apps that show a small square thumbnail (WhatsApp, Viber)
+const LINK_PREVIEW_IMAGE_SQUARE = "/Details/link-preview-square-600.jpg"
 
 // Site address with env override applied and no trailing slash — no need to edit
 export const canonicalSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL).replace(/\/$/, "")
@@ -285,10 +288,10 @@ const DISPLAY_MODE = "plain" as "photos" | "plain"
 
 // ── Shared images ───────────────────────────────────────────────────────────
 const BRAND = {
-  monogram: "/monogram/new-mono.webp", // monogram (loader, envelope, closing)
+  monogram: "/Details/monogram.png", // monogram (loader, envelope, closing)
   coupleNameImage: "/monogram/new-mono.png", // couple-name lettering (loader, envelope)
-  seal: "/monogram/new-seal.png", // envelope wax seal
-  backgroundMusic: "/background_music/PALAGI (Wedding Version) - TJ Monterde OFFICIAL AUDIO.mp3",
+  seal: "/Details/seal.png", // envelope wax seal
+  backgroundMusic: "/background_music/Michal Leah - The Way I Love You.mp3",
 }
 
 // Couple photos reused across the site (gallery, loader, reminders, snap & share, closing)
@@ -300,21 +303,21 @@ const COUPLE_PHOTOS = Array.from(
 
 // Portraits for the envelope reveal + the main cover photo (soft natural light, no heavy filters)
 const COUPLE_PORTRAITS = {
-  groom: "/mobile-background/couple (2).webp", // left photo in the envelope
-  bride: "/mobile-background/couple (15).webp", // right photo in the envelope
-  cover: "/Details/couple.JPG", // photo pulled out of the envelope + home hero cover photo
+  groom: "", // left photo in the envelope ("" = none — plain invitation without photos)
+  bride: "", // right photo in the envelope ("" = none)
+  cover: "", // photo pulled out of the envelope + home hero cover photo ("" = none)
 }
 
-// Sliding photo marquee behind the loader and envelope.
+// Sliding photo marquee (currently off — loadingScreen.backgroundPhotos is []; set it back to MARQUEE_PHOTOS to restore).
 // Phones use the portrait shots in /public/mobile-background, desktop the landscape
 // shots in /public/desktop-background — update the counts when files are added/removed.
 const MARQUEE_PHOTO_COUNT = 24
-const MARQUEE_PHOTOS = Array.from(
+export const MARQUEE_PHOTOS = Array.from(
   { length: MARQUEE_PHOTO_COUNT },
   (_, i) => `/mobile-background/couple (${i + 1}).webp`,
 )
 const MARQUEE_PHOTO_COUNT_DESKTOP = 41
-const MARQUEE_PHOTOS_DESKTOP = Array.from(
+export const MARQUEE_PHOTOS_DESKTOP = Array.from(
   { length: MARQUEE_PHOTO_COUNT_DESKTOP },
   (_, i) => `/desktop-background/couple (${i + 1}).webp`,
 )
@@ -323,14 +326,14 @@ const MARQUEE_PHOTOS_DESKTOP = Array.from(
 // Change a path here to swap it on every section at once.
 // To change ONE section only, override it there, e.g. decos: { ...SECTION_DECOS, footerVine: "" }
 const DECOR = {
-  cornerTopLeft: "/deco/new/top-left.png",
-  cornerTopRight: "/deco/new/top-right.png",
-  cornerBottomLeft: "/deco/new/bottom-left.png",
-  cornerBottomRight: "/deco/new/bottom-right.png",
+  cornerTopLeft: "/deco/top-left.png",
+  cornerTopRight: "/deco/top-right.png",
+  cornerBottomLeft: "/deco/bottom-left.png",
+  cornerBottomRight: "/deco/bottom-right.png",
   cornerOverlayTopLeft: "/deco/ivory-peach-v1/top-left-corner.png", // floral corner layered over the top vines (loader + envelope)
   cornerOverlayTopRight: "/deco/ivory-peach-v1/top-right-corner.png",
-  headerOrnament:  "/deco/new/header.png", // small sprig above titles
-  footerVine: "/deco/new-deco/header.png", // long vine at section ends
+  headerOrnament:  "/deco/bottom.png", // small sprig above titles
+  footerVine: "/deco/bottom.png", // long vine at section ends
   sideLeft: "/deco/ivory-peach-v1/side-left.png", // love story side sprigs
   sideRight: "/deco/ivory-peach-v1/side-right.png",
 }
@@ -370,7 +373,7 @@ const COUPLE_LABEL = `${COUPLE.groomNickname} & ${COUPLE.brideNickname}`
    ============================================================================ */
 
 // Principal sponsors Google Apps Script — used by the main page and /inviteone
-const SPONSORS_API = "https://script.google.com/macros/s/AKfycbw9eopvVX3LEibMCmmhxl_c8R_qH3PpFs7EGFCPa4dv5t_HjTeq_HW45peNzPOfZWvp/exec"
+const SPONSORS_API = "https://script.google.com/macros/s/AKfycbwe788KcaYXkSdjX1-AsBbhLc8FkU8d7xar-yiScOOFTmHr2pI36sDDj4kDVroqgJ8m/exec"
 
 export const siteConfig = {
   siteUrl: SITE_URL,
@@ -382,17 +385,22 @@ export const siteConfig = {
     backgroundMusic: BRAND.backgroundMusic,
   },
   googleAPI:{
-    messageForm: "https://docs.google.com/forms/d/e/1lIGmsKkD1MFMAbS3pbZVJ5rTvckQObmq3zV1cxGaXj4/formResponse",   //done
-    message: "https://script.google.com/macros/s/AKfycbzcUGTUWqmxp1hVtiz3RoGufmxj1vNjjo8sKdjjf-Qe3dYSfjZvX9e2Ndd-GYwvTIWS/exec",//done
-    guestList: "https://script.google.com/macros/s/AKfycbx23NgTY5JU9xis3Z_O3O-ENBXKSHzaygusNK8ejjF6v_6Bga7MtJWtVXmLmA_g0L7P/exec",  //d  
-    guestRequest: "https://script.google.com/macros/s/AKfycbxIhTj0KaRNlUIXg6PKTA4UCvdqc_HGO_B-WQigoJ5RuFcv5zp9oUGsVN3gBSmMk1kH/exec",  //d
-    entourage: "https://script.google.com/macros/s/AKfycbz_Yq0wiJqwwvsfb8Q9-Sz9bSDU5IDVC8xjJWxNEdh1Sz-e0M_MdRZkSv0OBaGm77s/exec",  //d
-    sponsors: SPONSORS_API,  //done 
+    messageForm: "https://docs.google.com/forms/d/e/1FAIpQLSdddDGJNsAf2bKrOBayXhrd0Tpe8HWA9xskqf-lizr6qngS4A/formResponse",   //done
+    message: "https://script.google.com/macros/s/AKfycbxyv3JVUkCGvuE79LUkzPhYjzNEY9IIdJ71OrVL0lcFRiVyYUP1z2QW4RzDOdL8dV7H/exec",  //done
+    guestList: "https://script.google.com/macros/s/AKfycbyDZ8-58LPAHFvKjeWKvysTgaC1h49mdW2rTgy_yz-LrPIs4r9wHfSf9eJJy85DuFbT/exec",  //done
+    guestRequest: "https://script.google.com/macros/s/AKfycbyhE9XQCO5hu6ZRlz_xa4LtcC3knQQ03IDwinTtxMDnuEz8ig8tkSZfgzn8N8ARLqF_/exec",  //done
+    entourage: "https://script.google.com/macros/s/AKfycbyGlfi9VGZvLTKqnEq8gExPj7hdmHGpf5g_FK_8zqD5ykJVgWqggCwljr7T6YKS8n5n/exec",  //done
+    sponsors: SPONSORS_API,  //done
     // Principal sponsors shown on /inviteone and /invitetwo (entourage section)
     sponsorsInviteOne: SPONSORS_API, // same sheet as sponsors above
-    sponsorsInviteTwo: "https://script.google.com/macros/s/AKfycbw9eopvVX3LEibMCmmhxl_c8R_qH3PpFs7EGFCPa4dv5t_HjTeq_HW45peNzPOfZWvp/exec",
+    sponsorsInviteTwo: SPONSORS_API,
+    weddingDetails: "https://script.google.com/macros/s/AKfycbyUpOW3O9U3KRUylMnSkVaFcc-LwUv1mkb3d0YrkZwfU31ErCGedIvxrCan8gYllSUZ/exec",   //done
+    proposalResponses: "https://script.google.com/macros/s/AKfycbxrFIvR2m2CbYyS9NE8WOkmw_fQhmCGcyAUpUgyqR75FaMuiKOK9WpGTj7RHughrTI8/exec",  //done
+    // Dashboard → Site content: section order, content edits and uploaded images
+    // (google-apps-script/site-content.js). Leave "" until the script is deployed.
+    siteContent: "https://script.google.com/macros/s/AKfycbyQoyo7D4FCUqu_KPmDUyfXpoTreOQ15bn40aIwauZNy-qrrRvPIqNqUzr1Q3FibW4q/exec",
 ////google share 
-    googleShare: "https://docs.google.com/spreadsheets/d/1Y9cp8E3S8M3fo0lNR3uL0hv8nWR0AUmev9y53I-gEss/edit?usp=sharing",
+    googleShare: "https://docs.google.com/spreadsheets/d/1pDrDKrfwtEbFZHfQnxyp8ALxxC59ymURp9D91jdwqAM/edit?usp=sharing", //done
     videoMessageForm:
       "https://docs.google.com/forms/d/e/1FAIpQLSfeGlEl4CMXWefdvCw6AOPHFS1ROku_rs-Gbofa2LkVJ0sLGQ/viewform", 
   },
@@ -400,9 +408,9 @@ export const siteConfig = {
     date: WEDDING_DATE,
     time: TIMES.ceremony,
     venue: CEREMONY_VENUE.name,
-    tagline: "are getting married!!!!!",
-    theme: "Classic Filipino · Summer Palette",
-    motif: "#C56A4A, #F6E9DF, #8A9A72, #D9C3AB, #6A0D28",
+    tagline: "are getting married!",
+    theme: "Our wedding palette is inspired by timeless elegance and warmth.Motif Colors: Champagne Gold, Soft Beige, Warm Soft Brown",
+    motif: "#BBCED5, #B9C3A8, #F3D8C5, #D1C4D4, #ECD8BA, #F4E8D8, #E1DCCF",
   },
   // Tap-to-open card shown before the loading screen (components/loader/OpeningCard.tsx):
   // a gate-fold card tied with a satin bow. On tap the bow unties, light runs through the gold,
@@ -419,13 +427,13 @@ export const siteConfig = {
     ribbonY: "47.5%",
     images: {
       // Front of the card, split down the middle into the two doors (portrait, ~9:16)
-      card: "/loading-deco/front-card.png",
+      card: "/loading-deco/card.png",
       // Bow with its tails and short band ends, transparent background (1322×1190 — knot at
       // 50% across, 29% down; band ends are 0.22× its width tall)
-      bow: "/loading-deco/ribbon-whole.png",
+      bow: "/loading-deco/full-ribbon.png",
       // A straight piece of the same satin band, transparent margins (1402×1122) — one copy per
       // side of the card, meeting under the bow
-      band: "/loading-deco/ribbon-band.png",
+      band: "/loading-deco/band.png",
       // Close-up of the knot laid over the bow's own knot, so the knot can loosen on its own
       // (same 1322×1190 canvas as `bow`, lined up with it: loops + knot only; "" to hide)
       knot: "/loading-deco/Knot.png",
@@ -445,7 +453,7 @@ export const siteConfig = {
     //   "photos" = photo strip + photo date cards
     //   "plain"  = invitation card wording over a soft background
     //   "poster" = couple cut-out in the middle, "Save the Date" on top, details below (see `poster`)
-    loaderDisplay: "poster" as "photos" | "plain" | "poster",
+    loaderDisplay: "plain" as "photos" | "plain" | "poster",
     // Poster layout (loaderDisplay: "poster") — names, date, time and venue come from
     // couple / wedding / ceremony; corners from `cornerDecos` below; headline from `headline`
     poster: {
@@ -463,13 +471,13 @@ export const siteConfig = {
       photoVeil: 0.35,
       // Colors — shared with the envelope screen that follows, so the look carries over
       theme: {
-        goldDark: "#6a0d28", // lettering: shadow side (plain burgundy — all three the same = no gradient)
-        gold: "#6a0d28", // lettering: main tone (burgundy)
-        goldLight: "#6a0d28", // lettering: sheen (burgundy)
-        ink: "#5e4535", // small capital lines (kicker, date line, venue, status)
-        inkSoft: "#6f5a48", // venue address
-        washTop: "#f6e9df", // color washed over the top of the photos (blush ivory)
-        washBottom: "#e3e2d2", // color washed over the bottom of the photos (sage mist)
+        goldDark: "#4d5c73", // lettering: shadow side (plain silver blue — all three the same = no gradient)
+        gold: "#4d5c73", // lettering: main tone (silver blue)
+        goldLight: "#4d5c73", // lettering: sheen (silver blue)
+        ink: "#39485a", // small capital lines (kicker, date line, venue, status)
+        inkSoft: "#485a6f", // venue address
+        washTop: "#f7f4ee", // color washed over the top of the photos (warm ivory)
+        washBottom: "#e8ecef", // color washed over the bottom of the photos (pale mist)
       },
       // Optional image for the envelope paper that follows the poster (portrait image; its middle
       // band is used, lined up across the flap, front and pocket), e.g. "/loadingImages/kart.webp".
@@ -485,8 +493,9 @@ export const siteConfig = {
       accent: "var(--color-welcome-gold)",
     },
     // Sliding photo marquee behind the loader and envelope (both display modes); files live in /public
-    backgroundPhotos: MARQUEE_PHOTOS,
-    backgroundPhotosDesktop: MARQUEE_PHOTOS_DESKTOP, // same marquee on screens 768px and up
+    // Plain invitation: no photo marquee — the loader, envelope and home hero use the silk backdrop
+    backgroundPhotos: [] as string[], // MARQUEE_PHOTOS
+    backgroundPhotosDesktop: [] as string[], // MARQUEE_PHOTOS_DESKTOP
     // Opening title on the loader and the envelope letter — short joining words ("of", "the") are set in script
     headline: "Save the Date", // "the" is set in the Brittany script (loader + envelope letter)
     // Word between the couple's names on the loader and the envelope letter ("and", "&", "y", …)
@@ -544,13 +553,65 @@ export const siteConfig = {
   },
   // Home hero (components/sections/hero.tsx) — the first section after the envelope.
   // Cover photo + background photos come from loadingScreen (coverPhoto / backgroundPhotos).
+  // Order of the sections between the hero and the footer (ids from lib/site-sections.ts).
+  // The dashboard's Site content tab saves its own order over this one.
+  sectionOrder: [
+    "welcome",
+    "loveStory",
+    "countdown",
+    "gallery",
+    "messages",
+    "details",
+    "weddingTimeline",
+    "entourage",
+    "guestList",
+    "bookOfGuestsFaq",
+    "registry",
+    "playlist",
+    "snapShare",
+    "seeYouThere",
+  ] as string[],
+  // Sections left off the page (same ids, e.g. ["registry"]); the dashboard can hide/show them
+  hiddenSections: [] as string[],
+  // Parts hidden inside sections, e.g. ["details:attire"] (ids from lib/site-sections.ts → SECTION_PARTS)
+  hiddenParts: [] as string[],
+  // What shows when the invitation link is shared (app/layout.tsx, lib/link-preview.ts).
+  // {couple}, {groom}, {bride}, {date} and {venue} are filled in automatically.
+  linkPreview: {
+    title: "{couple} | {date}",
+    description:
+      "Celebrate the union of {groom} & {bride} on {date}. Discover their story, RSVP, and find important details for the ceremony and reception.",
+    image: LINK_PREVIEW_IMAGE, // 1200×630 JPG
+    imageSquare: LINK_PREVIEW_IMAGE_SQUARE, // 600×600 JPG
+  },
+  // Font / style / size / colour per section, set in dashboard → Site content → Text style
+  // (shape and font ids: lib/site-text-styles.ts)
+  textStyles: {} as Record<string, SectionTextStyle>,
+  // Welcome card (components/sections/welcome.tsx)
+  welcome: {
+    title: "Welcome",
+    script: "to our love story",
+    quote: "Clothe yourselves with love, for it is a perfect bond of union.",
+    quoteSource: "Colossians 3:14",
+    paragraphs: [
+      "Dear family and friends, we are overjoyed to begin this new chapter together and grateful to God for every step that led us here. What began as a simple story has grown into a love we cherish deeply — and we cannot imagine celebrating without you.",
+      "This invitation holds everything you may need for our wedding day: the schedule, venue details, and a few gentle reminders along the way. Whether near or far, your presence, prayers, and warm wishes will mean more to us than words can say.",
+      "Thank you for being part of our journey. We look forward to sharing this beautiful day with the people who have shaped our lives and our hearts.",
+    ],
+    signOff: "With all our love,",
+  },
   homeHero: {
     // Four corner florals, sized per corner like the loader and envelope ("" hides a corner)
-    decos: { ...CORNER_DECOS },
+    decos: { ...CORNER_DECOS, bottomLeft: "", bottomRight: "" },
     // Thin double border around the section, under the corner florals (false hides it)
     showFrame: true,
     // Sprig tucked under the bottom of the couple's cover photo ("" hides it)
     coverVine: DECOR.headerOrnament,
+    // Background photos behind the hero. One photo fills the section; several slowly cross-fade.
+    // Leave empty to keep the plain silk background.
+    backgroundImages: [] as string[],
+    // Ivory wash over the background photos so the wording stays readable (0 = none, 1 = solid)
+    backgroundVeil: 0.55,
   },
   // Couple video (components/sections/couple-video.tsx)
   coupleVideo: {
@@ -1138,7 +1199,30 @@ chapters: [
   },
   // Messages wall (components/sections/message-wall-display.tsx)
   // Small decorations on each message card — leave "" to hide
+  // Wording for the Messages section — "{couple}" is replaced by the couple's names
   messageWall: {
+    title: "Love Notes",
+    script: "and prayers",
+    intro: "Share a short note, wish, or prayer for {couple}. Every message becomes part of our story.",
+    formTitle: "Share Your Love",
+    formSubtitle: "Leave a note for {couple} to read and keep.",
+    nameLabel: "Your Name",
+    namePlaceholder: "Full name",
+    messageLabel: "Your Message",
+    messagePlaceholder: "Write your wishes, prayer, or kind words for {couple}...",
+    sendButton: "Send Message",
+    sendingText: "Sending...",
+    sentText: "Sent!",
+    successTitle: "Message sent",
+    successText: "Thank you for your kind words.",
+    errorTitle: "Unable to send message",
+    errorText: "Please try again in a moment.",
+    wallTitle: "Messages from Loved Ones",
+    wallSubtitle: "Warm words from family and friends",
+    readMore: "Read full message",
+    emptyTitle: "No messages yet",
+    emptyText: "Be the first to leave a note for the happy couple.",
+    emptyBadge: "Your message will appear here",
     cardDecos: {
       topRight: DECOR.cornerTopRight, // sprig tucked in the card's top-right corner
       bottomLeft: "", // e.g. DECOR.cornerBottomLeft (sits behind the text — keep it subtle)
@@ -1330,18 +1414,18 @@ chapters: [
     // Light motif: white / sage surfaces, charcoal text, yellow + orange accents; burgundy for buttons only
     colors: {
       title: "var(--color-welcome-text)",                                              // account names, numbers
-      script: "color-mix(in srgb, var(--color-motif-silver) 62%, #1F2618)",            // drop cap, couple signature (deep sage)
-      eyebrow: "color-mix(in srgb, var(--color-motif-silver) 62%, #1F2618)",           // small caps labels, icons (deep sage)
+      script: "color-mix(in srgb, var(--color-motif-silver) 62%, #2E3A4A)",            // drop cap, couple signature (deep sage)
+      eyebrow: "color-mix(in srgb, var(--color-motif-silver) 62%, #2E3A4A)",           // small caps labels, icons (deep sage)
       body: "var(--color-welcome-text)",                                               // paragraphs
       soft: "color-mix(in srgb, var(--color-welcome-text) 75%, white)",                // "With joyful hearts," and secondary text
       card: "#FFFFFF",                                                                 // letter card
       cardEdge: "color-mix(in srgb, var(--color-motif-silver) 55%, transparent)",      // card borders (sage)
-      accountCard: "color-mix(in srgb, var(--color-motif-silver) 10%, white)",         // e-gift account card (sage mist)
-      button: "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)",        // selected tab, Save QR, close
+      accountCard: "color-mix(in srgb, var(--color-motif-silver) 10%, white)",         // e-gift account card (pale mist)
+      button: "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)",        // selected tab, Save QR, close
       line: "var(--color-motif-silver)",                                               // sage dividers
-      glow: "color-mix(in srgb, #F2C230 30%, transparent)",                            // soft yellow fill (account without a QR)
-      accent: "#E8833A",                                                               // orange: heart, "&"
-      highlight: "#F2C230",                                                            // yellow: seal ring, diamonds
+      glow: "color-mix(in srgb, #A7C4C9 30%, transparent)",                            // soft yellow fill (account without a QR)
+      accent: "#6A8F98",                                                               // orange: heart, "&"
+      highlight: "#A7C4C9",                                                            // yellow: seal ring, diamonds
       background: "var(--color-motif-cream)",                                          // section background
     },
     // E-gift accounts — optional, as many as you like.
@@ -1395,13 +1479,16 @@ chapters: [
   proposal: {
     decos: { ...CORNER_DECOS },
     coupleNameImage: BRAND.coupleNameImage, // unused: names are set in type like the loader
-    coupleImage: "/Details/new-couple.png", // couple illustration above the question
+    coupleImage: "/loading/Romantic Anime Bride and Groom.png", // couple illustration above the question
+    // Where the couple stand across the illustration (0 = left edge, 0.5 = middle, 1 = right edge);
+    // that point is placed in the centre of the arched doorway. This image: veil flows off to the right.
+    coupleImageFocusX: 0.35,
     ornament: DECOR.headerOrnament, // small sprig at the top of the card; "" to hide
     // Eucalyptus sprigs on either side of the couple name; "" to hide one
     nameDecos: { left: DECOR.sideLeft, right: DECOR.sideRight },
     showDate: true, // big date under the couple name (Month / Day / Day-number / Time / Year)
     // Use "Maid of Honor" for unmarried, "Matron of Honor" for married
-    honorAttendant: "Matron of Honor" as "Matron of Honor" | "Maid of Honor",
+    honorAttendant: "Maid of Honor" as "Matron of Honor" | "Maid of Honor",
     roles: proposalRoleDefinitions,
     roleIdAliases: proposalRoleIdAliases,
     // Shared labels used on every invitation.
@@ -1663,13 +1750,13 @@ chapters: [
         label: "Ninang",
         description: "Long gown in the shade of silver gray.",
         image: "/Details/Ninang.png",
-        palette: ["#D8D3CD", "#C0C0C0", "#A9A9A9", "#969090", "#8C8686"],
+        palette: ["#CDD2D8", "#C0C0C0", "#A9A9A9", "#969090", "#8C8686"],
       },
       ninong: {
         label: "Ninong",
         description: "Barong Tagalog and black slacks.",
         image: "/Details/Ninong.png",
-        palette: ["#D0A386", "#E3C5B3", "#E4DCD1"],
+        palette: ["#89A9CD", "#B6CAE0", "#E1E4E9"],
       },
     },
     entourage: {
@@ -1684,7 +1771,7 @@ chapters: [
         label: "Groomsmen",
         description: "Long sleeve Barong Tagalog and black slacks.",
         image: "/Details/Groomsmen.png",
-        palette: ["#D0A386", "#E3C5B3", "#E4DCD1"],
+        palette: ["#89A9CD", "#B6CAE0", "#E1E4E9"],
       },
     },
     guests: {
@@ -1692,7 +1779,7 @@ chapters: [
       label: "Guests",
       description: "Casual attire: Whimsical Spring.",
       image: "/Details/guest.png",
-      palette: ["#835643", "#C48C73", "#E3CAC5", "#CBAFA1", "#F2E9E2"],
+      palette: ["#436183", "#7499C3", "#C5D3E3", "#A1B5CB", "#E2E9F2"],
     },
     paletteNote:
       "Our theme is Whimsical Spring Minimalist. Entourage: women, a flowy spring sage green dress, strictly floor length; gentlemen, a black and white suit, a white and gray suit, or sage green long sleeves with gray or brown pants — strictly no rubber shoes. Guests: casual attire, Whimsical Spring.",
@@ -1708,8 +1795,8 @@ Sa loob ng isang taon na pagmamahalan, sa wakas magaganap o mangyayari na ang am
     bride: `Isang mahalumigmig na umaga noong Setyembre 3, 2026 sa Lungsod ng Baguio, nagtungo kami sa Mirador Heritage and Eco-Spirituality Park—ang mismong araw na itinakda ng Maykapal upang hilingin ang kanyang kamay sa pag-iisang-dibdib. Sa harap ng altar, lumuhod ako habang nakatitig sa kanyang mga mata at mahigpit na hawak ang singsing. Sa kanyang matamis na pagbigkas ng salitang “oo”, naging saksi ang Langit sa pagbubukas ng isang bagong kabanata ng aming buhay.`,
   },
   colors: {
-    primary: "#C56A4A", // terracotta
-    secondary: "#F6E9DF", // blush ivory
+    primary: "#5B7A99", // terracotta
+    secondary: "#F7F4EE", // blush ivory
   },
   // Wedding playlist (components/sections/wedding-playlist.tsx). {couple} → "Groom & Bride" nicknames.
   playlist: {
@@ -1730,8 +1817,8 @@ Sa loob ng isang taon na pagmamahalan, sa wakas magaganap o mangyayari na ang am
     showFrame: true,
     embedUrl:
     //https://open.spotify.com/embed/playlist/5sT43YjdM8pJ3xtEkrxyEY?utm_source=generator&si=e5e64aa63fd04356
-      "https://open.spotify.com/embed/playlist/7C4HRnOxlSQLY3k3PXAboT?utm_source=generator&si=217968ea51b34ca6",
-    spotifyUrl: "https://open.spotify.com/playlist/7C4HRnOxlSQLY3k3PXAboT?si=HXBehL6-TWWUuqNeUAHoNA",
+      "https://open.spotify.com/embed/playlist/2FUZHCJs6Z5iBvP0rKvQdu?utm_source=generator",
+    spotifyUrl: "https://open.spotify.com/playlist/2FUZHCJs6Z5iBvP0rKvQdu",
   },
   // Closing "See you there!" section (components/sections/see-you-there.tsx).
   //   photos mode (loadingScreen.display "photos") → full-screen couple photo
@@ -1830,7 +1917,7 @@ Sa loob ng isang taon na pagmamahalan, sa wakas magaganap o mangyayari na ang am
   // Snap & Share (components/sections/snap-share.tsx). {couple} → "Groom & Bride" nicknames.
   snapShare: {
     googleDriveLink:
-      "https://drive.google.com/drive/folders/1UG5DBKcoQ0a8_yRBq8AH6MaiwcVCPV4S?usp=sharing",
+      "https://weduploader.com/upload/x2kqPwdYOMbQ5Dto?utm_source=site&utm_medium=qrcode&utm_campaign=dashboard&utm_content=x2kqPwdYOMbQ5Dto",
     albumQR: "/QR/AlbumQR.png",
     hashtag: HASHTAGS,
     instructions: "Please scan this QR Code and upload the photos and videos you have taken during our wedding reception. We are delighted to see your snaps too!",

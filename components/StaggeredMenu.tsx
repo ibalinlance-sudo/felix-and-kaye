@@ -547,7 +547,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-panel-item::before { content: ''; position: absolute; left: 0; bottom: 0.2em; height: 1px; width: 0; background: var(--color-motif-deep); transition: width 0.35s ease; }
 .sm-scope .sm-panel-item:hover::before, .sm-scope .sm-panel-item[data-active]::before { width: 100%; }
 /* Backdrop beside the panel */
-.sm-scope .sm-backdrop { background: rgb(34 22 24 / 45%); opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+.sm-scope .sm-backdrop { background: rgb(22 28 34 / 45%); opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
 .sm-scope[data-open] .sm-backdrop { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .sm-scope .sm-panel-item::before, .sm-scope .sm-backdrop { transition: none; } }
 @media (max-width: 1024px) { .sm-scope .staggered-menu-panel, .sm-scope .sm-prelayers { width: min(calc(100% - 4rem), 26rem); left: 0; right: auto; } .sm-scope .staggered-menu-wrapper[data-open] .sm-logo-img { filter: invert(100%); } }

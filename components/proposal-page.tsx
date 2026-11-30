@@ -23,7 +23,7 @@ import { useSiteConfig } from "@/hooks/use-site-config"
 import { Hero as InvitationHero } from "@/components/loader/Hero"
 import { LoadingScreen } from "@/components/loader/LoadingScreen"
 import { OpeningCard, OPENING_CARD_MOBILE_MEDIA } from "@/components/loader/OpeningCard"
-import { InvitePhotoBackdrop, PhotoBackground } from "@/components/loader/invite-photo-backdrop"
+import { SilkBackdrop } from "@/components/silk-backdrop"
 import { sectionType, welcomeTitleSize } from "@/lib/section-typography"
 import { sectionBackground } from "@/lib/section-background"
 import { siteConfig as defaultSiteConfig } from "@/content/site"
@@ -100,7 +100,7 @@ const dividerLineStyle = {
 // Dusty blue → navy pill with white text (matches the rest of the invitation)
 const primaryBtnStyle: CSSProperties = {
   background:
-    "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)",
+    "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)",
   borderColor: "rgb(255 255 255 / 70%)",
   color: "#FFFFFF",
   boxShadow:
@@ -110,7 +110,7 @@ const primaryBtnStyle: CSSProperties = {
 // Ivory pill with a terracotta border and burgundy text
 const secondaryBtnStyle: CSSProperties = {
   color: "var(--color-motif-accent)",
-  background: "linear-gradient(180deg, #FFFDFB 0%, #F8EDE5 100%)",
+  background: "linear-gradient(180deg, #FFFDFB 0%, #E8EEF5 100%)",
   borderColor: "color-mix(in srgb, var(--color-motif-medium) 55%, transparent)",
   boxShadow: "0 8px 18px -14px var(--invite-shadow)",
 }
@@ -357,7 +357,7 @@ function ProposalCard({ children, compact = false }: { children: ReactNode; comp
           background: [
             "radial-gradient(110% 38% at 50% 0%, #FFFDFB 0%, transparent 72%)",
             "radial-gradient(90% 32% at 50% 100%, color-mix(in srgb, var(--color-motif-blush) 32%, transparent) 0%, transparent 78%)",
-            `linear-gradient(180deg, rgb(255 252 249 / 97%) 0%, color-mix(in srgb, ${IVORY} 96%, transparent) 55%, color-mix(in srgb, #EFD8CA 95%, transparent) 100%)`,
+            `linear-gradient(180deg, rgb(255 252 249 / 97%) 0%, color-mix(in srgb, ${IVORY} 96%, transparent) 55%, color-mix(in srgb, #CFDCEA 95%, transparent) 100%)`,
           ].join(", "),
           borderColor: "color-mix(in srgb, var(--color-motif-accent) 28%, transparent)",
           boxShadow:
@@ -475,6 +475,7 @@ function ProposalDirectAsk({
   const reduceMotion = useReducedMotion()
   const copy = siteConfig.proposal.copy[copyKey]
   const { labels, ornament, coupleImage } = siteConfig.proposal
+  const coupleFocusX = siteConfig.proposal.coupleImageFocusX ?? 0.5
   const roleMessages: Record<string, string> =
     siteConfig.proposal.roleMessages ?? defaultSiteConfig.proposal.roleMessages ?? {}
 
@@ -511,7 +512,10 @@ function ProposalDirectAsk({
           {/* Arched doorway: sage & gold frame, glowing garden sky inside; the couple stands in
               front and overlaps the arch, and the whole doorway fades out at the bottom */}
           <div className="proposal-door-wrap">
-          <div className="proposal-door">
+          <div
+            className="proposal-door"
+            style={{ "--couple-focus": Math.min(1, Math.max(0, coupleFocusX)) } as CSSProperties}
+          >
             <div className="proposal-door__frame" aria-hidden>
               <div className="proposal-door__inner">
                 <span className="proposal-door__rays" />
@@ -521,8 +525,8 @@ function ProposalDirectAsk({
             <Image
               src={encodeURI(coupleImage)}
               alt="Our wedding party"
-              width={765}
-              height={1360}
+              width={1166}
+              height={1349}
               sizes="(max-width: 640px) 200px, 248px"
               className="proposal-door__img select-none"
               draggable={false}
@@ -619,8 +623,8 @@ function FlowHeader({
         className="relative flex h-14 w-14 items-center justify-center rounded-full border sm:h-16 sm:w-16"
         style={{
           borderColor: "rgb(255 255 255 / 70%)",
-          background: "radial-gradient(circle at 35% 30%, #A8324F 0%, #84183A 45%, #540920 100%)",
-          color: "#FFF8F2",
+          background: "radial-gradient(circle at 35% 30%, #A8324F 0%, #5B7A99 45%, #3A4658 100%)",
+          color: "#F8F9FB",
           boxShadow: `0 0 0 4px ${IVORY}, 0 0 0 5px ${GOLD_BORDER_SOFT}, 0 16px 30px -14px color-mix(in srgb, var(--color-motif-accent) 60%, transparent)`,
         }}
       >
@@ -731,13 +735,6 @@ function ProposalPageInner({ role }: ProposalPageProps) {
 
   const siteConfig = useSiteConfig()
   const { labels } = siteConfig.proposal
-  // Background: the same photo strip as the loader / envelope (shared clock, so it carries on seamlessly)
-  const loaderContent = siteConfig.loadingScreen ?? defaultSiteConfig.loadingScreen
-  const bgPhotos = useMemo(() => (loaderContent.backgroundPhotos ?? []).map((src) => encodeURI(src)), [loaderContent.backgroundPhotos])
-  const bgPhotosDesktop = useMemo(
-    () => (loaderContent.backgroundPhotosDesktop ?? []).map((src) => encodeURI(src)),
-    [loaderContent.backgroundPhotosDesktop],
-  )
   const copyKey = copyKeyFor(role)
   const copy = siteConfig.proposal.copy[copyKey]
   const confirmedDisplayName = (inviteeFromLink || preferredName).trim()
@@ -853,15 +850,10 @@ function ProposalPageInner({ role }: ProposalPageProps) {
       className={`${theSeasons.variable} ${aboveTheBeyond.variable} relative min-h-[100dvh] select-none px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] sm:px-6 sm:py-16 md:py-20 ${pageScrollLocked ? "overflow-hidden" : "overflow-x-hidden"}`}
       style={{ background: sectionBackground, color: CREAM }}
     >
+      {/* Plain silk behind the whole page — same fabric as the loader, envelope and home hero */}
       <div className="pointer-events-none fixed inset-0 z-0" aria-hidden>
-        <PhotoBackground photos={bgPhotos} desktopPhotos={bgPhotosDesktop} />
+        <SilkBackdrop />
       </div>
-
-      {loadingOverlayVisible && (
-        <div className="invite-photo-backdrop-wrap invite-photo-backdrop-wrap--loading" aria-hidden="true">
-          <InvitePhotoBackdrop />
-        </div>
-      )}
 
       {openingCardVisible && (
         <OpeningCard onOpenStart={handleOpeningCardOpenStart} onOpened={handleOpeningCardOpened} />
@@ -907,7 +899,7 @@ function ProposalPageInner({ role }: ProposalPageProps) {
             <motion.div
               key="modal-veil"
               className="pointer-events-none fixed inset-0 z-[5] backdrop-blur-[3px]"
-              style={{ background: "radial-gradient(120% 80% at 50% 45%, rgb(255 248 242 / 35%), color-mix(in srgb, var(--color-motif-accent) 22%, transparent))" }}
+              style={{ background: "radial-gradient(120% 80% at 50% 45%, rgb(248 249 251 / 35%), color-mix(in srgb, var(--color-motif-accent) 22%, transparent))" }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -964,7 +956,7 @@ function ProposalPageInner({ role }: ProposalPageProps) {
                     className="font-goudy-italic w-full select-text rounded-2xl px-5 py-3.5 text-base transition-all focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--color-motif-medium)_45%,transparent)] placeholder:text-[color-mix(in_srgb,var(--color-welcome-text)_55%,white)] focus:border-[var(--color-welcome-heading)]"
                     style={{
                       color: INK,
-                      background: "linear-gradient(180deg, #FFFFFF 0%, #FFF8F2 100%)",
+                      background: "linear-gradient(180deg, #FFFFFF 0%, #F8F9FB 100%)",
                       border: "1px solid color-mix(in srgb, var(--color-motif-medium) 45%, transparent)",
                       boxShadow: "inset 0 1px 2px color-mix(in srgb, var(--invite-ink) 6%, transparent)",
                     }}
@@ -999,7 +991,7 @@ function ProposalPageInner({ role }: ProposalPageProps) {
                   className="relative mx-auto mb-6 max-w-sm rounded-2xl border px-5 py-4 sm:mb-7"
                   style={{
                     borderColor: "color-mix(in srgb, var(--color-motif-medium) 35%, transparent)",
-                    background: "linear-gradient(180deg, #FFFDFB 0%, color-mix(in srgb, var(--color-motif-blush) 18%, #FFF8F2) 100%)",
+                    background: "linear-gradient(180deg, #FFFDFB 0%, color-mix(in srgb, var(--color-motif-blush) 18%, #F8F9FB) 100%)",
                     boxShadow: "inset 0 0 0 4px rgb(255 255 255 / 60%), 0 12px 26px -20px var(--invite-shadow)",
                   }}
                 >

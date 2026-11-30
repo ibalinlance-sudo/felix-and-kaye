@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { siteConfig, canonicalSiteUrl } from "@/content/site"
+import { getLinkPreview } from "@/lib/link-preview"
 
 const canonicalBase = canonicalSiteUrl
 
@@ -8,10 +9,12 @@ export const PROPOSAL_OG_IMAGE_URL = `${canonicalBase}${PROPOSAL_OG_IMAGE_PATH}`
 
 const coupleNames = `${siteConfig.couple.groomNickname} & ${siteConfig.couple.brideNickname}`
 
-export function buildProposalMetadata(options?: {
+export async function buildProposalMetadata(options?: {
   roleTitle?: string
   path?: string
-}): Metadata {
+}): Promise<Metadata> {
+  // Same image as the invitation's link preview (dashboard edits included)
+  const preview = await getLinkPreview()
   const roleTitle = options?.roleTitle
   const path = options?.path ?? "/will-you-be-proposal"
   const url = `${canonicalBase}${path}`
@@ -41,11 +44,11 @@ export function buildProposalMetadata(options?: {
       type: "website",
       images: [
         {
-          url: PROPOSAL_OG_IMAGE_URL,
-          secureUrl: PROPOSAL_OG_IMAGE_URL,
+          url: preview.image,
+          secureUrl: preview.image,
           width: 1200,
           height: 630,
-          type: "image/jpeg",
+          type: preview.imageType,
           alt: roleTitle
             ? `Will you be our ${roleTitle}? — ${coupleNames} Wedding Proposal`
             : `${coupleNames} Wedding Proposal`,
@@ -56,7 +59,7 @@ export function buildProposalMetadata(options?: {
       card: "summary_large_image",
       title: ogTitle,
       description,
-      images: [PROPOSAL_OG_IMAGE_URL],
+      images: [preview.image],
     },
   }
 }

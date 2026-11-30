@@ -11,6 +11,7 @@ import {
   Crown,
   Heart,
   MessageSquare,
+  PanelsTopLeft,
   UserCheck,
   UserPlus,
   Users,
@@ -20,7 +21,7 @@ import { TableFinderQrCard } from "@/components/table-finder-qr-card"
 import { playfair } from "@/lib/self-hosted-fonts"
 
 
-export type DashboardTab = "dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals"
+export type DashboardTab = "dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals" | "content"
 
 interface DashboardOverviewProps {
   stats: {
@@ -99,6 +100,17 @@ const GUIDE: {
       "Personalize a link with the person's name",
       "Share by Messenger, Viber or text in one tap",
       "A yes adds them to your entourage automatically",
+    ],
+  },
+  {
+    tab: "content",
+    title: "Site Content",
+    icon: <PanelsTopLeft className="h-5 w-5" />,
+    about: "The wording, photos and section order of your invitation page.",
+    highlights: [
+      "Move sections up or down (the hero and footer stay put)",
+      "Edit each section's text, lists and options",
+      "Upload new images straight from your phone or computer",
     ],
   },
 ]

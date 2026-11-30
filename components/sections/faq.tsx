@@ -29,7 +29,7 @@ const aboveTheBeyond = localFont({
 // dusty-blue hairlines and a slate-blue diamond for ornaments.
 const TEAL = "var(--color-welcome-navy)"
 const BUTTON = "var(--color-welcome-heading)" // dusty blue — open question number
-const IVORY = "#FFF8F2"
+const IVORY = "#F8F9FB"
 const BODY = "var(--color-welcome-text)"
 const ACCENT = "var(--color-welcome-heading)"
 const SKY_TINT = (pct: number) => `color-mix(in srgb, var(--color-motif-medium) ${pct}%, white)`
@@ -228,7 +228,7 @@ export function FAQ({ background = true }: { background?: boolean } = {}) {
         <DecoCorners decos={{ bottomLeft: decos.bottomLeft, bottomRight: decos.bottomRight }} />
 
         {/* Header */}
-        <motion.div
+        <motion.div data-part="faq:header"
           className="relative z-20 mx-auto mb-8 max-w-5xl px-3 text-center @container/faq sm:mb-10 sm:px-4 md:mb-12"
           variants={revealVariants}
           initial={initial}
@@ -270,7 +270,7 @@ export function FAQ({ background = true }: { background?: boolean } = {}) {
         </motion.div>
 
         {/* Questions */}
-        <div className="relative z-20 mx-auto max-w-3xl px-4 sm:px-6 md:px-8">
+        <div data-part="faq:questions" className="relative z-20 mx-auto max-w-3xl px-4 sm:px-6 md:px-8">
           <motion.div
             className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]"
             style={cardStyle}
@@ -315,7 +315,7 @@ export function FAQ({ background = true }: { background?: boolean } = {}) {
                           isOpen
                             ? {
                                 background:
-                                  "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)",
+                                  "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)",
                                 color: IVORY,
                                 boxShadow: "0 0 0 2px #FFFFFF, 0 0 0 3px color-mix(in srgb, var(--color-motif-medium) 70%, transparent)",
                               }

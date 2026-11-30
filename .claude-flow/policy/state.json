@@ -405,10 +405,50 @@
         "policyHash": "sha256:00b63b2f746eb8b9095bbd5e1dbae4ddd74fd92a6740b72f59f4069fbfda4737"
       },
       "hash": "sha256:80c54dcb95a5cfc5b1a7eb20eca120a6fd8fae150fac76d9ed6f35454d7c8ecf"
+    },
+    {
+      "payload": {
+        "receiptId": "sha256:ade198b16cbef2eb0a7c8fbee09c1cbdfbe2a086b882dfc589f154bd2514294b",
+        "previousReceiptHash": "sha256:80c54dcb95a5cfc5b1a7eb20eca120a6fd8fae150fac76d9ed6f35454d7c8ecf",
+        "sequence": 10,
+        "issuedAt": 1795360334626,
+        "request": {
+          "identity": {
+            "id": "legacy-cli",
+            "type": "legacy"
+          },
+          "action": {
+            "type": "mcp.tool.call",
+            "resource": "hooks_intelligence_verified-ingest",
+            "tool": "hooks_intelligence_verified-ingest",
+            "server": "ruflo",
+            "network": false,
+            "destructive": false
+          },
+          "context": {
+            "metadata": {
+              "inputDigest": "sha256:b72ed13cb525af2592de7b88e763277fa14592edc468666510c59a8cf02dd505"
+            },
+            "now": 1795360334626
+          },
+          "requestId": "640798f4-b09e-4f54-aac3-63e4653bd6d5"
+        },
+        "decision": {
+          "requestId": "640798f4-b09e-4f54-aac3-63e4653bd6d5",
+          "outcome": "allowed",
+          "enforcedOutcome": "allowed",
+          "mode": "legacy",
+          "reason": "legacy-default-allow",
+          "matchedRules": [],
+          "obligations": []
+        },
+        "policyHash": "sha256:00b63b2f746eb8b9095bbd5e1dbae4ddd74fd92a6740b72f59f4069fbfda4737"
+      },
+      "hash": "sha256:b6b68bfa944514debe557230e8364914b8e1d0b13033fcdff780307b8f2e70e6"
     }
   ],
   "migratedAt": 1794916713348,
   "migratedFrom": "pre-ADR-324; capabilities=.swarm/memory.db",
-  "ledgerLength": 10,
-  "ledgerHead": "sha256:80c54dcb95a5cfc5b1a7eb20eca120a6fd8fae150fac76d9ed6f35454d7c8ecf"
+  "ledgerLength": 11,
+  "ledgerHead": "sha256:b6b68bfa944514debe557230e8364914b8e1d0b13033fcdff780307b8f2e70e6"
 }

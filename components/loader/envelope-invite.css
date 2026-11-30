@@ -392,7 +392,7 @@
   width: 78%;
   height: 34px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse, rgba(68, 65, 60, 0.28) 0%, transparent 72%);
+  background: radial-gradient(ellipse, rgba(62, 74, 92, 0.28) 0%, transparent 72%);
   filter: blur(14px);
   pointer-events: none;
   z-index: 0;
@@ -405,7 +405,7 @@
   width: 62%;
   height: 10px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse, rgba(68, 65, 60, 0.2) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(62, 74, 92, 0.2) 0%, transparent 70%);
   filter: blur(4px);
   pointer-events: none;
   z-index: 0;
@@ -424,8 +424,8 @@
   perspective: 1400px;
   overflow: hidden;
   filter:
-    drop-shadow(0 22px 40px rgba(68, 65, 60, 0.18))
-    drop-shadow(0 8px 16px rgba(68, 65, 60, 0.1));
+    drop-shadow(0 22px 40px rgba(62, 74, 92, 0.18))
+    drop-shadow(0 8px 16px rgba(62, 74, 92, 0.1));
   transform: none;
   border-radius: 8px;
 }
@@ -472,12 +472,12 @@
     repeating-linear-gradient(
       90deg,
       transparent 0 2px,
-      rgba(185, 120, 101, 0.045) 2px 3px
+      rgba(127, 149, 171, 0.045) 2px 3px
     ),
     repeating-linear-gradient(
       0deg,
       transparent 0 3px,
-      rgba(68, 65, 60, 0.03) 3px 4px
+      rgba(62, 74, 92, 0.03) 3px 4px
     );
   pointer-events: none;
 }
@@ -634,8 +634,8 @@
   );
   border: 1px solid color-mix(in srgb, var(--env-border) 55%, transparent);
   box-shadow:
-    0 12px 32px rgba(68, 65, 60, 0.16),
-    0 4px 10px rgba(68, 65, 60, 0.08),
+    0 12px 32px rgba(62, 74, 92, 0.16),
+    0 4px 10px rgba(62, 74, 92, 0.08),
     inset 0 0 0 1px rgba(255, 255, 255, 0.45),
     inset 0 -18px 24px color-mix(in srgb, var(--env-ui-accent) 6%, transparent);
   overflow: hidden;
@@ -799,8 +799,8 @@
     linear-gradient(145deg, rgba(255, 255, 255, 0.55) 0%, transparent 42%),
     linear-gradient(180deg, var(--color-motif-silver) 0%, var(--color-motif-soft) 52%, var(--color-motif-cream) 100%);
   box-shadow:
-    0 16px 30px rgba(68, 65, 60, 0.14),
-    0 5px 12px rgba(68, 65, 60, 0.06),
+    0 16px 30px rgba(62, 74, 92, 0.14),
+    0 5px 12px rgba(62, 74, 92, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
     inset 0 -2px 4px color-mix(in srgb, var(--env-ui-brand) 6%, transparent);
   transform-origin: bottom center;
@@ -819,8 +819,8 @@
 .env-invite-polaroid:hover:not(:disabled),
 .env-invite-polaroid.is-lifted {
   box-shadow:
-    0 22px 38px rgba(68, 65, 60, 0.2),
-    0 10px 18px rgba(68, 65, 60, 0.1),
+    0 22px 38px rgba(62, 74, 92, 0.2),
+    0 10px 18px rgba(62, 74, 92, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.78),
     inset 0 -2px 4px color-mix(in srgb, var(--env-ui-brand) 6%, transparent);
 }
@@ -848,12 +848,12 @@
     repeating-linear-gradient(
       0deg,
       transparent 0 3px,
-      rgba(197, 189, 181, 0.025) 3px 4px
+      rgba(188, 197, 214, 0.025) 3px 4px
     ),
     repeating-linear-gradient(
       90deg,
       transparent 0 4px,
-      rgba(197, 189, 181, 0.018) 4px 5px
+      rgba(188, 197, 214, 0.018) 4px 5px
     );
   pointer-events: none;
 }
@@ -948,8 +948,8 @@
     radial-gradient(ellipse 70% 55% at 18% 22%, color-mix(in srgb, var(--env-highlight) 55%, transparent) 0%, transparent 58%),
     radial-gradient(ellipse 60% 50% at 82% 18%, color-mix(in srgb, var(--env-base) 40%, transparent) 0%, transparent 55%),
     radial-gradient(ellipse 85% 60% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, transparent 52%),
-    radial-gradient(ellipse 55% 45% at 82% 92%, rgba(68, 65, 60, 0.1) 0%, transparent 52%),
-    radial-gradient(ellipse 40% 35% at 18% 78%, rgba(68, 65, 60, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 45% at 82% 92%, rgba(62, 74, 92, 0.1) 0%, transparent 52%),
+    radial-gradient(ellipse 40% 35% at 18% 78%, rgba(62, 74, 92, 0.06) 0%, transparent 50%),
     linear-gradient(175deg, var(--env-highlight) 0%, var(--env-base) 36%, var(--env-fold) 70%, var(--env-shadow) 100%);
   transition: opacity 0.45s ease 0.15s;
   opacity: 1;
@@ -964,12 +964,12 @@
     repeating-linear-gradient(
       90deg,
       transparent 0 2px,
-      rgba(185, 120, 101, 0.05) 2px 3px
+      rgba(127, 149, 171, 0.05) 2px 3px
     ),
     repeating-linear-gradient(
       0deg,
       transparent 0 3px,
-      rgba(68, 65, 60, 0.035) 3px 4px
+      rgba(62, 74, 92, 0.035) 3px 4px
     );
   pointer-events: none;
 }
@@ -1241,8 +1241,8 @@
   box-shadow: none;
   -webkit-tap-highlight-color: transparent;
   overflow: visible;
-  filter: drop-shadow(0 8px 16px rgba(68, 65, 60, 0.22))
-    drop-shadow(0 2px 5px rgba(185, 120, 101, 0.28));
+  filter: drop-shadow(0 8px 16px rgba(62, 74, 92, 0.22))
+    drop-shadow(0 2px 5px rgba(127, 149, 171, 0.28));
 }
 
 .env-invite-seal-img {
@@ -1258,7 +1258,7 @@
   font-weight: 500;
   font-style: normal;
   paint-order: stroke fill;
-  stroke: rgba(68, 65, 60, 0.25);
+  stroke: rgba(62, 74, 92, 0.25);
   stroke-width: 0.35px;
   filter: drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.15));
 }
@@ -1280,12 +1280,12 @@
 @keyframes env-seal-breathe {
   0%,
   100% {
-    filter: drop-shadow(0 8px 16px rgba(68, 65, 60, 0.22))
-      drop-shadow(0 2px 5px rgba(185, 120, 101, 0.28));
+    filter: drop-shadow(0 8px 16px rgba(62, 74, 92, 0.22))
+      drop-shadow(0 2px 5px rgba(127, 149, 171, 0.28));
   }
   50% {
-    filter: drop-shadow(0 12px 22px rgba(185, 120, 101, 0.38))
-      drop-shadow(0 4px 10px rgba(68, 65, 60, 0.22));
+    filter: drop-shadow(0 12px 22px rgba(127, 149, 171, 0.38))
+      drop-shadow(0 4px 10px rgba(62, 74, 92, 0.22));
   }
 }
 
@@ -2094,8 +2094,8 @@
     height: var(--env-letter-h);
     overflow: visible;
     box-shadow:
-      0 22px 48px rgba(68, 65, 60, 0.16),
-      0 8px 18px rgba(68, 65, 60, 0.08),
+      0 22px 48px rgba(62, 74, 92, 0.16),
+      0 8px 18px rgba(62, 74, 92, 0.08),
       inset 0 0 0 1px rgba(255, 255, 255, 0.5),
       inset 0 -18px 24px color-mix(in srgb, var(--env-ui-accent) 6%, transparent);
   }
@@ -2748,13 +2748,13 @@
    one touch of sunshine (the glow around the wax seal).
    ========================================================================== */
 .env-invite-screen--plain {
-  --env-sky: var(--color-motif-medium);        /* #C5BDB5 */
-  --env-blue: var(--color-welcome-heading);    /* #44413C */
-  --env-navy: var(--color-welcome-navy);       /* #44413C */
-  --env-ink: var(--color-welcome-text);        /* #44413C */
-  --env-leaf: var(--color-motif-yellow);       /* #C5BDB5 sage */
-  --env-leaf-ink: color-mix(in srgb, var(--color-motif-yellow) 55%, #44413C);
-  --env-sun: var(--color-motif-blush);         /* #D9A08C — keyboard focus ring */
+  --env-sky: var(--color-motif-medium);        /* #BCC5D6 */
+  --env-blue: var(--color-welcome-heading);    /* #3E4A5C */
+  --env-navy: var(--color-welcome-navy);       /* #3E4A5C */
+  --env-ink: var(--color-welcome-text);        /* #3E4A5C */
+  --env-leaf: var(--color-motif-yellow);       /* #BCC5D6 sage */
+  --env-leaf-ink: color-mix(in srgb, var(--color-motif-yellow) 55%, #3E4A5C);
+  --env-sun: var(--color-motif-blush);         /* #9DB2C7 — keyboard focus ring */
   --env-shadow-tint: var(--env-navy);
 }
 
@@ -2797,7 +2797,7 @@
 
 /* Fine peach-beige stitched border inside the envelope front */
 .env-invite-screen--plain .env-invite-front-closed::after {
-  border: 1px dashed rgb(217 160 140 / 60%);
+  border: 1px dashed rgb(157 178 199 / 60%);
   border-radius: 8px;
   box-shadow: none;
 }
@@ -2805,7 +2805,7 @@
 /* Flap: brighter top edge like light catching the paper */
 .env-invite-screen--plain .env-invite-flap {
   background:
-    linear-gradient(145deg, rgb(217 160 140 / 28%) 0%, transparent 42%),
+    linear-gradient(145deg, rgb(157 178 199 / 28%) 0%, transparent 42%),
     linear-gradient(160deg, var(--env-highlight) 0%, var(--env-base) 55%, var(--env-fold) 100%);
   box-shadow:
     inset 0 -10px 18px color-mix(in srgb, var(--env-navy) 14%, transparent),
@@ -2920,22 +2920,22 @@
    and one of the bride rise out on either side of the letter.
    ========================================================================== */
 .env-invite-screen--plain {
-  --env-sky: #D9A08C;
-  --env-blue: #44413C;
-  --env-navy: #44413C;
-  --env-ink: #44413C;
-  --env-leaf: #B97865;
-  --env-leaf-ink: #44413C;
-  --env-sun: #B97865;
-  --env-shadow-tint: #44413C;
-  --env-plain-bg: #FFF8F2;
-  --env-plain-accent: #B97865;
-  --env-paper: #FFF8F2;
-  --env-base: color-mix(in srgb, #D9A08C 88%, #44413C);
-  --env-highlight: #FFF8F2;
-  --env-fold: color-mix(in srgb, #D9A08C 70%, #44413C);
-  --env-envelope: #D9A08C;
-  --env-border: color-mix(in srgb, #B97865 45%, transparent);
+  --env-sky: #9DB2C7;
+  --env-blue: #3E4A5C;
+  --env-navy: #3E4A5C;
+  --env-ink: #3E4A5C;
+  --env-leaf: #7F95AB;
+  --env-leaf-ink: #3E4A5C;
+  --env-sun: #7F95AB;
+  --env-shadow-tint: #3E4A5C;
+  --env-plain-bg: #F8F9FB;
+  --env-plain-accent: #7F95AB;
+  --env-paper: #F8F9FB;
+  --env-base: color-mix(in srgb, #9DB2C7 88%, #3E4A5C);
+  --env-highlight: #F8F9FB;
+  --env-fold: color-mix(in srgb, #9DB2C7 70%, #3E4A5C);
+  --env-envelope: #9DB2C7;
+  --env-border: color-mix(in srgb, #7F95AB 45%, transparent);
 }
 
 .env-invite-screen--plain::before {
@@ -2944,27 +2944,27 @@
 
 .env-invite-screen--plain .env-invite-envelope {
   filter:
-    drop-shadow(0 26px 40px color-mix(in srgb, #44413C 14%, transparent))
-    drop-shadow(0 8px 14px color-mix(in srgb, #C5BDB5 22%, transparent));
+    drop-shadow(0 26px 40px color-mix(in srgb, #3E4A5C 14%, transparent))
+    drop-shadow(0 8px 14px color-mix(in srgb, #BCC5D6 22%, transparent));
 }
 
 .env-invite-screen--plain .env-invite-front-closed::after {
-  border-color: color-mix(in srgb, #FFF8F2 75%, transparent);
+  border-color: color-mix(in srgb, #F8F9FB 75%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-flap {
   background:
-    linear-gradient(145deg, rgb(255 248 242 / 55%) 0%, transparent 42%),
+    linear-gradient(145deg, rgb(248 249 251 / 55%) 0%, transparent 42%),
     linear-gradient(160deg, var(--env-highlight) 0%, var(--env-base) 55%, var(--env-fold) 100%);
   box-shadow:
-    inset 0 -10px 18px color-mix(in srgb, #C5BDB5 18%, transparent),
+    inset 0 -10px 18px color-mix(in srgb, #BCC5D6 18%, transparent),
     inset 0 2px 0 rgb(255 255 255 / 45%);
 }
 
 .env-invite-screen--plain .env-invite-seal-btn {
   filter:
-    drop-shadow(0 8px 14px color-mix(in srgb, #44413C 22%, transparent))
-    drop-shadow(0 2px 4px color-mix(in srgb, #44413C 14%, transparent));
+    drop-shadow(0 8px 14px color-mix(in srgb, #3E4A5C 22%, transparent))
+    drop-shadow(0 2px 4px color-mix(in srgb, #3E4A5C 14%, transparent));
 }
 
 .env-invite-screen--plain .env-invite-hint {
@@ -2975,27 +2975,27 @@
 
 .env-invite-screen--plain .env-invite-letter {
   background:
-    radial-gradient(85% 35% at 50% 0%, rgb(255 248 242 / 95%) 0%, transparent 72%),
-    linear-gradient(180deg, #FFF8F2 0%, #FFF8F2 60%, color-mix(in srgb, #D9A08C 55%, #FFF8F2) 100%);
-  border: 1px solid color-mix(in srgb, #B97865 45%, transparent);
+    radial-gradient(85% 35% at 50% 0%, rgb(248 249 251 / 95%) 0%, transparent 72%),
+    linear-gradient(180deg, #F8F9FB 0%, #F8F9FB 60%, color-mix(in srgb, #9DB2C7 55%, #F8F9FB) 100%);
+  border: 1px solid color-mix(in srgb, #7F95AB 45%, transparent);
   box-shadow:
-    0 18px 40px color-mix(in srgb, #44413C 12%, transparent),
-    0 6px 14px color-mix(in srgb, #44413C 16%, transparent),
-    inset 0 1px 0 rgb(255 248 242 / 90%);
+    0 18px 40px color-mix(in srgb, #3E4A5C 12%, transparent),
+    0 6px 14px color-mix(in srgb, #3E4A5C 16%, transparent),
+    inset 0 1px 0 rgb(248 249 251 / 90%);
 }
 
 .env-invite-screen--plain .env-invite-letter-frame {
-  border-color: color-mix(in srgb, #B97865 45%, transparent);
+  border-color: color-mix(in srgb, #7F95AB 45%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-letter-frame::after {
-  border-color: color-mix(in srgb, #B97865 40%, transparent);
+  border-color: color-mix(in srgb, #7F95AB 40%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-days-to-go,
 .env-invite-screen--plain .env-invite-reveal-copy h2,
 .env-invite-screen--plain .env-invite-reveal-copy p {
-  text-shadow: 0 0 12px rgb(255 248 242 / 90%);
+  text-shadow: 0 0 12px rgb(248 249 251 / 90%);
 }
 
 .env-invite-screen--plain .env-invite-reveal-copy h2 {
@@ -3004,27 +3004,27 @@
 
 /* "View the invitation": burgundy pill, the one strong accent on screen */
 .env-invite-screen--plain .env-invite-enter-btn {
-  color: #F6E9DF;
-  background: linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%);
-  border: 1px solid color-mix(in srgb, #D4B07A 60%, transparent);
+  color: #F7F4EE;
+  background: linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%);
+  border: 1px solid color-mix(in srgb, #84A5CA 60%, transparent);
   box-shadow:
-    0 0 0 4px rgb(246 233 223 / 60%),
-    inset 0 1px 0 rgb(255 214 222 / 22%),
-    0 12px 26px color-mix(in srgb, #6A0D28 35%, transparent);
+    0 0 0 4px rgb(247 244 238 / 60%),
+    inset 0 1px 0 rgb(226 234 243 / 22%),
+    0 12px 26px color-mix(in srgb, #4D5C73 35%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-enter-btn:hover {
-  color: #F6E9DF;
-  background: linear-gradient(180deg, #6A0D28 0%, #4E0A1E 100%);
+  color: #F7F4EE;
+  background: linear-gradient(180deg, #4D5C73 0%, #3A4658 100%);
 }
 
 .env-invite-screen--plain .env-invite-enter-btn:focus-visible {
-  outline: 2px solid #D4B07A;
+  outline: 2px solid #84A5CA;
   outline-offset: 4px;
 }
 
 .env-invite-screen--plain .env-invite-ghost-date {
-  color: #B97865;
+  color: #7F95AB;
 }
 
 /* Corner florals + double border — identical to the loading screen
@@ -3092,11 +3092,11 @@
   width: var(--env-portrait-w, clamp(92px, calc(var(--env-width) * 0.3), 170px));
   padding: 5px 5px 7px;
   border-radius: 999px 999px 6px 6px;
-  border: 1px solid color-mix(in srgb, #C5BDB5 50%, transparent);
-  background: #FFF8F2;
+  border: 1px solid color-mix(in srgb, #BCC5D6 50%, transparent);
+  background: #F8F9FB;
   box-shadow:
-    0 18px 32px -14px color-mix(in srgb, #44413C 30%, transparent),
-    0 4px 10px color-mix(in srgb, #C5BDB5 18%, transparent);
+    0 18px 32px -14px color-mix(in srgb, #3E4A5C 30%, transparent),
+    0 4px 10px color-mix(in srgb, #BCC5D6 18%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-photos-emerge--portraits .env-invite-polaroid--envelope-pair::before,
@@ -3109,7 +3109,7 @@
   aspect-ratio: 3 / 4.2;
   border: 0;
   border-radius: 999px 999px 3px 3px;
-  background: #D9A08C;
+  background: #9DB2C7;
 }
 
 .env-invite-screen--plain .env-invite-photos-emerge--portraits .env-invite-polaroid-photo::after {
@@ -3160,8 +3160,8 @@
 
 .env-invite-screen--plain .env-invite-letter-label__word {
   background: none;
-  color: #44413C;
-  -webkit-text-fill-color: #44413C;
+  color: #3E4A5C;
+  -webkit-text-fill-color: #3E4A5C;
 }
 
 /* Mobile: keep both portraits inside the screen, a little higher above the pocket */
@@ -3211,11 +3211,11 @@
   width: var(--env-portrait-w, calc(var(--env-letter-w) * 0.46));
   padding: 6px;
   border-radius: 3px;
-  border: 1px solid color-mix(in srgb, #C5BDB5 40%, transparent);
-  background: #FFF8F2;
+  border: 1px solid color-mix(in srgb, #BCC5D6 40%, transparent);
+  background: #F8F9FB;
   box-shadow:
-    0 14px 26px -12px color-mix(in srgb, #44413C 28%, transparent),
-    0 3px 8px color-mix(in srgb, #C5BDB5 16%, transparent);
+    0 14px 26px -12px color-mix(in srgb, #3E4A5C 28%, transparent),
+    0 3px 8px color-mix(in srgb, #BCC5D6 16%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-photos-emerge--portraits .env-invite-polaroid-photo {
@@ -3242,7 +3242,7 @@
   width: var(--env-flowers-w);
   max-width: none;
   height: auto;
-  filter: drop-shadow(0 6px 10px color-mix(in srgb, #44413C 14%, transparent));
+  filter: drop-shadow(0 6px 10px color-mix(in srgb, #3E4A5C 14%, transparent));
   /* Entrance: hidden inside the pocket until the photos come out */
   opacity: 0;
   transform: translateY(70%);
@@ -3326,30 +3326,30 @@
 
 /* ==========================================================================
    warm gray crumpled-paper envelope (plain). Kept last so it wins.
-   Paper built around warm gray #C5BDB5, deepening toward slate #44413C in the
+   Paper built around warm gray #BCC5D6, deepening toward slate #3E4A5C in the
    folds, with a fine grain and a soft crumpled relief (light ridges, slate
    creases) on every panel.
    ========================================================================== */
 .env-invite-screen--plain {
   --env-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.18 0 0 0 0 0.31 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --env-paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016 0.022' numOctaves='5' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='2' lighting-color='%23F1C8B8' result='l'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix in='l' result='dark' values='0 0 0 0 0.09 0 0 0 0 0.18 0 0 0 0 0.31 -0.75 0 0 0 0.5'/%3E%3CfeColorMatrix in='l' result='lite' values='0 0 0 0 0.97 0 0 0 0 0.95 0 0 0 0 0.95 0.9 0 0 0 -0.72'/%3E%3CfeMerge%3E%3CfeMergeNode in='dark'/%3E%3CfeMergeNode in='lite'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
-  --env-highlight: color-mix(in srgb, #44413C 82%, #B97865);
-  --env-base: #44413C;
-  --env-fold: color-mix(in srgb, #44413C 88%, #44413C);
-  --env-shadow: color-mix(in srgb, #44413C 92%, #44413C);
-  --env-envelope: #44413C;
-  --env-border: color-mix(in srgb, #B97865 40%, transparent);
+  --env-highlight: color-mix(in srgb, #3E4A5C 82%, #7F95AB);
+  --env-base: #3E4A5C;
+  --env-fold: color-mix(in srgb, #3E4A5C 88%, #3E4A5C);
+  --env-shadow: color-mix(in srgb, #3E4A5C 92%, #3E4A5C);
+  --env-envelope: #3E4A5C;
+  --env-border: color-mix(in srgb, #7F95AB 40%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-envelope {
-  --env-highlight: color-mix(in srgb, #44413C 82%, #B97865);
-  --env-base: #44413C;
-  --env-fold: color-mix(in srgb, #44413C 88%, #44413C);
-  --env-shadow: color-mix(in srgb, #44413C 92%, #44413C);
-  --env-envelope: #44413C;
+  --env-highlight: color-mix(in srgb, #3E4A5C 82%, #7F95AB);
+  --env-base: #3E4A5C;
+  --env-fold: color-mix(in srgb, #3E4A5C 88%, #3E4A5C);
+  --env-shadow: color-mix(in srgb, #3E4A5C 92%, #3E4A5C);
+  --env-envelope: #3E4A5C;
   filter:
-    drop-shadow(0 26px 40px color-mix(in srgb, #44413C 22%, transparent))
-    drop-shadow(0 8px 14px color-mix(in srgb, #44413C 22%, transparent));
+    drop-shadow(0 26px 40px color-mix(in srgb, #3E4A5C 22%, transparent))
+    drop-shadow(0 8px 14px color-mix(in srgb, #3E4A5C 22%, transparent));
 }
 
 /* One paper surface for every panel (front, inside, flap, pocket) so the
@@ -3359,7 +3359,7 @@
   --env-paper-surface:
     var(--env-paper-grain),
     var(--env-paper-mottle),
-    radial-gradient(ellipse 70% 55% at 18% 18%, rgb(255 248 242 / 14%) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 18% 18%, rgb(248 249 251 / 14%) 0%, transparent 60%),
     linear-gradient(170deg, var(--env-highlight) 0%, var(--env-base) 45%, var(--env-fold) 100%);
 }
 
@@ -3378,13 +3378,13 @@
 .env-invite-screen--plain .env-invite-front-closed::before {
   opacity: 0.7;
   background:
-    repeating-linear-gradient(90deg, transparent 0 2px, rgb(255 248 242 / 7%) 2px 3px),
-    repeating-linear-gradient(0deg, transparent 0 3px, rgb(68 65 60 / 4%) 3px 4px);
+    repeating-linear-gradient(90deg, transparent 0 2px, rgb(248 249 251 / 7%) 2px 3px),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(62 74 92 / 4%) 3px 4px);
 }
 
 /* Ivory stitched border */
 .env-invite-screen--plain .env-invite-front-closed::after {
-  border: 1px dashed color-mix(in srgb, #B97865 70%, transparent);
+  border: 1px dashed color-mix(in srgb, #7F95AB 70%, transparent);
   box-shadow: none;
 }
 
@@ -3395,30 +3395,30 @@
 /* Depth comes from soft shadows only, never a different paper color */
 .env-invite-screen--plain .env-invite-flap {
   box-shadow:
-    inset 0 -10px 18px color-mix(in srgb, #44413C 18%, transparent),
-    inset 0 2px 0 rgb(255 248 242 / 40%);
+    inset 0 -10px 18px color-mix(in srgb, #3E4A5C 18%, transparent),
+    inset 0 2px 0 rgb(248 249 251 / 40%);
 }
 
 .env-invite-screen--plain .env-invite-pocket-front {
-  box-shadow: inset 0 10px 16px color-mix(in srgb, #44413C 14%, transparent);
+  box-shadow: inset 0 10px 16px color-mix(in srgb, #3E4A5C 14%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-pocket-left {
-  box-shadow: inset -4px 0 10px color-mix(in srgb, #44413C 10%, transparent);
+  box-shadow: inset -4px 0 10px color-mix(in srgb, #3E4A5C 10%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-pocket-right {
-  box-shadow: inset 4px 0 10px color-mix(in srgb, #44413C 10%, transparent);
+  box-shadow: inset 4px 0 10px color-mix(in srgb, #3E4A5C 10%, transparent);
 }
 
 /* Crease lines: deeper rose so they read on the pink paper */
 .env-invite-screen--plain .env-invite-creases line {
-  stroke: color-mix(in srgb, #B97865 38%, transparent);
+  stroke: color-mix(in srgb, #7F95AB 38%, transparent);
 }
 
 .env-invite-screen--plain .env-invite-creases line:nth-child(1),
 .env-invite-screen--plain .env-invite-creases line:nth-child(2) {
-  stroke: rgb(255 248 242 / 45%);
+  stroke: rgb(248 249 251 / 45%);
 }
 
 /* Wax seal stays after opening: it glides from the flap tip down onto the
@@ -3449,15 +3449,15 @@
   background: none;
   border: none;
   box-shadow: none;
-  color: #44413C;
-  -webkit-text-fill-color: #44413C;
+  color: #3E4A5C;
+  -webkit-text-fill-color: #3E4A5C;
   font-weight: 700;
   -webkit-font-smoothing: antialiased;
   text-shadow:
-    0 0 1px rgb(255 248 242 / 75%),
-    0 0 3px rgb(255 248 242 / 60%),
-    0 0 9px rgb(255 248 242 / 45%),
-    0 1px 2px rgb(68 65 60 / 12%);
+    0 0 1px rgb(248 249 251 / 75%),
+    0 0 3px rgb(248 249 251 / 60%),
+    0 0 9px rgb(248 249 251 / 45%),
+    0 1px 2px rgb(62 74 92 / 12%);
 }
 
 .env-invite-screen--plain .env-invite-hint {
@@ -3467,8 +3467,8 @@
 }
 
 .env-invite-screen--plain .env-invite-days-to-go {
-  color: #44413C;
-  -webkit-text-fill-color: #44413C;
+  color: #3E4A5C;
+  -webkit-text-fill-color: #3E4A5C;
   font-size: clamp(1.05rem, 4.5vw, 1.42rem);
   letter-spacing: 0.1em;
 }
@@ -3542,11 +3542,11 @@
 /* "View the invitation" — photo card slides out of the pocket, then opens to full screen */
 .env-invite-exit-card {
   padding: 6px;
-  background: #FFF8F2;
-  border: 1px solid color-mix(in srgb, #C5BDB5 45%, transparent);
+  background: #F8F9FB;
+  border: 1px solid color-mix(in srgb, #BCC5D6 45%, transparent);
   box-shadow:
-    0 18px 36px -14px rgb(68 65 60 / 40%),
-    0 4px 10px rgb(197 189 181 / 25%);
+    0 18px 36px -14px rgb(62 74 92 / 40%),
+    0 4px 10px rgb(188 197 214 / 25%);
 }
 
 /* Out of flow so the letter, portraits and flowers never shift; above them, under the pocket front (z 40) */
@@ -3579,8 +3579,8 @@
   z-index: 70;
   overflow: hidden;
   pointer-events: none;
-  background: #FFF8F2;
-  box-shadow: 0 40px 90px -30px rgb(68 65 60 / 55%);
+  background: #F8F9FB;
+  box-shadow: 0 40px 90px -30px rgb(62 74 92 / 55%);
   will-change: top, left, width, height;
 }
 
@@ -3589,13 +3589,28 @@
   inset: 0;
 }
 
+/* Landing in the home hero cover: match its crop, tone and softer shadow while it flies in */
+.env-invite-exit-photo__img img {
+  transition: object-position 1.1s cubic-bezier(0.65, 0, 0.25, 1), filter 1.1s ease;
+}
+
+.env-invite-exit-photo.is-landing {
+  transition: box-shadow 1.1s ease;
+  box-shadow: 0 30px 55px -30px rgb(62 74 92 / 40%), 0 10px 24px -14px rgb(127 149 171 / 45%);
+}
+
+.env-invite-exit-photo.is-landing .env-invite-exit-photo__img img {
+  object-position: center 12%;
+  filter: saturate(0.96) brightness(1.02);
+}
+
 /* Soft burgundy vignette once the photo fills the screen */
 .env-invite-exit-photo__veil {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(68 65 60 / 24%) 100%),
-    linear-gradient(180deg, rgb(255 248 242 / 12%) 0%, transparent 30%, transparent 70%, rgb(255 248 242 / 18%) 100%);
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(62 74 92 / 24%) 100%),
+    linear-gradient(180deg, rgb(248 249 251 / 12%) 0%, transparent 30%, transparent 70%, rgb(248 249 251 / 18%) 100%);
 }
 
 /* Blush light that blooms behind the card as it lifts off */
@@ -3604,7 +3619,7 @@
   inset: 0;
   z-index: 69;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 45%, rgb(255 248 242 / 95%) 0%, rgb(217 160 140 / 70%) 30%, transparent 65%);
+  background: radial-gradient(circle at 50% 45%, rgb(248 249 251 / 95%) 0%, rgb(157 178 199 / 70%) 30%, transparent 65%);
 }
 
 .env-invite-exit-preload {
@@ -3619,7 +3634,7 @@
 .env-invite-exit-card__shine {
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 30%, rgb(255 248 242 / 55%) 50%, transparent 70%);
+  background: linear-gradient(105deg, transparent 30%, rgb(248 249 251 / 55%) 50%, transparent 70%);
   pointer-events: none;
 }
 
@@ -3629,7 +3644,7 @@
   inset: 0;
   z-index: 68;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, rgb(241 200 184 / 55%) 0%, rgb(68 65 60 / 35%) 100%);
+  background: radial-gradient(circle at 50% 50%, rgb(195 211 230 / 55%) 0%, rgb(62 74 92 / 35%) 100%);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
 }
@@ -3645,9 +3660,9 @@
 .env-invite-screen--plain .env-invite-envelope {
   border-radius: 4px;
   filter:
-    drop-shadow(0 1px 1px rgb(68 65 60 / 22%))
-    drop-shadow(0 6px 10px rgb(68 65 60 / 16%))
-    drop-shadow(0 22px 34px rgb(68 65 60 / 22%));
+    drop-shadow(0 1px 1px rgb(62 74 92 / 22%))
+    drop-shadow(0 6px 10px rgb(62 74 92 / 16%))
+    drop-shadow(0 22px 34px rgb(62 74 92 / 22%));
 }
 
 .env-invite-screen--plain .env-invite-back,
@@ -3658,8 +3673,8 @@
 /* Paper edge: a hairline of light on top, a slightly darker cut edge all round */
 .env-invite-screen--plain .env-invite-front-closed {
   box-shadow:
-    inset 0 1px 0 rgb(255 248 242 / 38%),
-    inset 0 0 0 1px rgb(68 65 60 / 14%);
+    inset 0 1px 0 rgb(248 249 251 / 38%),
+    inset 0 0 0 1px rgb(62 74 92 / 14%);
 }
 
 /* One paper for every panel, closed or open: grain + crumple + soft studio
@@ -3671,8 +3686,8 @@
   --env-paper-surface:
     var(--env-paper-grain),
     var(--env-paper-mottle),
-    radial-gradient(120% 90% at 18% 6%, rgb(255 248 242 / 22%) 0%, transparent 55%),
-    radial-gradient(110% 80% at 90% 100%, rgb(68 65 60 / 16%) 0%, transparent 60%),
+    radial-gradient(120% 90% at 18% 6%, rgb(248 249 251 / 22%) 0%, transparent 55%),
+    radial-gradient(110% 80% at 90% 100%, rgb(62 74 92 / 16%) 0%, transparent 60%),
     linear-gradient(170deg, var(--env-highlight) 0%, var(--env-base) 45%, var(--env-fold) 100%);
 }
 
@@ -3724,8 +3739,8 @@
 .env-invite-screen--plain .env-invite-back {
   border: none;
   box-shadow:
-    inset 0 1px 0 rgb(255 248 242 / 38%),
-    inset 0 0 0 1px rgb(68 65 60 / 14%);
+    inset 0 1px 0 rgb(248 249 251 / 38%),
+    inset 0 0 0 1px rgb(62 74 92 / 14%);
 }
 
 /* No stitched border — real envelopes are clean paper */
@@ -3745,7 +3760,7 @@
 
 .env-invite-paper-folds__shadow {
   fill: none;
-  stroke: #44413C;
+  stroke: #3E4A5C;
   stroke-opacity: 0.32;
 }
 
@@ -3759,7 +3774,7 @@
 /* Fold lines — same weight closed and open so the envelope's lines never change */
 .env-invite-paper-folds__crease {
   fill: none;
-  stroke: rgb(68 65 60 / 38%);
+  stroke: rgb(62 74 92 / 38%);
   stroke-width: 1.25;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -3788,8 +3803,8 @@
 
 .env-invite-screen--plain .env-invite-flap::after {
   background:
-    linear-gradient(180deg, transparent 50%, rgb(68 65 60 / 10%) 100%),
-    radial-gradient(60% 40% at 50% 100%, rgb(68 65 60 / 10%) 0%, transparent 70%);
+    linear-gradient(180deg, transparent 50%, rgb(62 74 92 / 10%) 100%),
+    radial-gradient(60% 40% at 50% 100%, rgb(62 74 92 / 10%) 0%, transparent 70%);
 }
 
 /* Liner: navy patterned paper inside the flap. It swaps in at the
@@ -3802,7 +3817,7 @@
   opacity: 0;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='7' cy='7' r='1.3' fill='%23002059' fill-opacity='0.28'/%3E%3Ccircle cx='21' cy='21' r='1.3' fill='%23002059' fill-opacity='0.28'/%3E%3Cpath d='M14 3.5 l1.2 2.3 -1.2 2.3 -1.2 -2.3z M14 17.5 l1.2 2.3 -1.2 2.3 -1.2 -2.3z' fill='%23F1C8B8' fill-opacity='0.55'/%3E%3C/svg%3E"),
-    linear-gradient(0deg, #44413C 0%, color-mix(in srgb, #44413C 80%, #FFF8F2) 100%);
+    linear-gradient(0deg, #3E4A5C 0%, color-mix(in srgb, #3E4A5C 80%, #F8F9FB) 100%);
   background-size: 28px 28px, 100% 100%;
   box-shadow: inset 0 0 0 4px var(--env-base);
   transition: opacity 0s linear 0.55s;
@@ -3831,11 +3846,11 @@
 .env-invite-screen--plain[data-phase="revealed"] .env-invite-back,
 .env-invite-screen--plain[data-phase="cta"] .env-invite-back {
   background:
-    linear-gradient(180deg, rgb(68 65 60 / 30%) 0%, rgb(68 65 60 / 8%) 22%, transparent 45%),
+    linear-gradient(180deg, rgb(62 74 92 / 30%) 0%, rgb(62 74 92 / 8%) 22%, transparent 45%),
     var(--env-paper-surface);
   box-shadow:
-    inset 0 1px 0 rgb(255 248 242 / 38%),
-    inset 0 0 0 1px rgb(68 65 60 / 14%);
+    inset 0 1px 0 rgb(248 249 251 / 38%),
+    inset 0 0 0 1px rgb(62 74 92 / 14%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3856,45 +3871,45 @@
 .env-invite-screen--plain .env-invite-envelope {
   --env-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --env-paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016 0.022' numOctaves='5' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='2' lighting-color='%23F1C8B8' result='l'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix in='l' result='dark' values='0 0 0 0 0.6 0 0 0 0 0.35 0 0 0 0 0.24 -0.55 0 0 0 0.38'/%3E%3CfeColorMatrix in='l' result='lite' values='0 0 0 0 1 0 0 0 0 0.97 0 0 0 0 0.95 0.9 0 0 0 -0.7'/%3E%3CfeMerge%3E%3CfeMergeNode in='dark'/%3E%3CfeMergeNode in='lite'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
-  --env-highlight: #F1C8B8;
-  --env-base: #D9A08C;
-  --env-fold: #B97865;
-  --env-shadow: #AC705D;
-  --env-envelope: #D9A08C;
-  --env-border: color-mix(in srgb, #B97865 55%, transparent);
+  --env-highlight: #C5D6E8;
+  --env-base: #9DB2C7;
+  --env-fold: #7F95AB;
+  --env-shadow: #5D82AC;
+  --env-envelope: #9DB2C7;
+  --env-border: color-mix(in srgb, #7F95AB 55%, transparent);
   --env-liner-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 20 L20 0 L40 20 L20 40 Z' fill='none' stroke='%23B97865' stroke-opacity='0.5' stroke-width='0.8'/%3E%3Cg fill='%23B97865' fill-opacity='0.8'%3E%3Cellipse cx='20' cy='16.4' rx='1.9' ry='3.2'/%3E%3Cellipse cx='20' cy='23.6' rx='1.9' ry='3.2'/%3E%3Cellipse cx='16.4' cy='20' rx='3.2' ry='1.9'/%3E%3Cellipse cx='23.6' cy='20' rx='3.2' ry='1.9'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='1.3' fill='%23C5BDB5'/%3E%3Cg fill='%23C5BDB5' fill-opacity='0.45'%3E%3Ccircle cx='0' cy='0' r='1.1'/%3E%3Ccircle cx='40' cy='0' r='1.1'/%3E%3Ccircle cx='0' cy='40' r='1.1'/%3E%3Ccircle cx='40' cy='40' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
-  --env-liner-ground: linear-gradient(180deg, #F1C8B8 0%, #F1C8B8 100%);
+  --env-liner-ground: linear-gradient(180deg, #C5D6E8 0%, #C5D6E8 100%);
 }
 
 /* Warm, softer drop shadow under a light envelope */
 .env-invite-screen--plain .env-invite-envelope {
   filter:
-    drop-shadow(0 1px 1px rgb(155 101 84 / 18%))
-    drop-shadow(0 8px 14px rgb(155 101 84 / 16%))
-    drop-shadow(0 24px 38px rgb(68 65 60 / 14%));
+    drop-shadow(0 1px 1px rgb(84 117 155 / 18%))
+    drop-shadow(0 8px 14px rgb(84 117 155 / 16%))
+    drop-shadow(0 24px 38px rgb(62 74 92 / 14%));
 }
 
 /* Folds, creases and paper edges in warm brown instead of navy */
 .env-invite-screen--plain .env-invite-paper-folds__shadow {
-  stroke: #9B6554;
+  stroke: #4F647A;
   stroke-opacity: 0.26;
 }
 
 .env-invite-screen--plain .env-invite-paper-folds__crease {
-  stroke: rgb(155 101 84 / 42%);
+  stroke: rgb(84 117 155 / 42%);
 }
 
 .env-invite-screen--plain .env-invite-front-closed,
 .env-invite-screen--plain .env-invite-back {
   box-shadow:
-    inset 0 1px 0 rgb(255 248 242 / 60%),
-    inset 0 0 0 1px rgb(155 101 84 / 18%);
+    inset 0 1px 0 rgb(248 249 251 / 60%),
+    inset 0 0 0 1px rgb(84 117 155 / 18%);
 }
 
 .env-invite-screen--plain .env-invite-flap::after {
   background:
-    linear-gradient(180deg, transparent 50%, rgb(155 101 84 / 10%) 100%),
-    radial-gradient(60% 40% at 50% 100%, rgb(155 101 84 / 10%) 0%, transparent 70%);
+    linear-gradient(180deg, transparent 50%, rgb(84 117 155 / 10%) 100%),
+    radial-gradient(60% 40% at 50% 100%, rgb(84 117 155 / 10%) 0%, transparent 70%);
 }
 
 /* Liner inside the flap: cream paper, peach lattice + flowers, peach border */
@@ -3904,8 +3919,8 @@
   background-position: center top, 0 0;
   box-shadow:
     inset 0 0 0 5px var(--env-base),
-    inset 0 0 0 6px color-mix(in srgb, #B97865 70%, transparent),
-    inset 0 10px 18px -10px rgb(155 101 84 / 25%);
+    inset 0 0 0 6px color-mix(in srgb, #7F95AB 70%, transparent),
+    inset 0 10px 18px -10px rgb(84 117 155 / 25%);
 }
 
 /* Inside back once open: the same liner, shadowed under the hinge */
@@ -3915,14 +3930,14 @@
 .env-invite-screen--plain[data-phase="revealed"] .env-invite-back,
 .env-invite-screen--plain[data-phase="cta"] .env-invite-back {
   background:
-    linear-gradient(180deg, rgb(155 101 84 / 28%) 0%, rgb(155 101 84 / 8%) 22%, transparent 45%),
+    linear-gradient(180deg, rgb(84 117 155 / 28%) 0%, rgb(84 117 155 / 8%) 22%, transparent 45%),
     var(--env-liner-pattern),
     var(--env-liner-ground);
   background-size: 100% 100%, 40px 40px, 100% 100%;
   background-position: 0 0, center top, 0 0;
   box-shadow:
     inset 0 0 0 5px var(--env-base),
-    inset 0 0 0 6px color-mix(in srgb, #B97865 70%, transparent);
+    inset 0 0 0 6px color-mix(in srgb, #7F95AB 70%, transparent);
 }
 
 /* ==========================================================================

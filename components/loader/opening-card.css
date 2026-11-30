@@ -43,7 +43,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 80% at 50% 40%, #faf6ee 0%, #efe6d6 100%);
+  background: radial-gradient(120% 80% at 50% 40%, #f0f4f8 0%, #d7e2ee 100%);
 }
 
 .opening-card.is-opening {
@@ -71,7 +71,7 @@
   touch-action: manipulation;
 }
 .opening-card__stage:focus-visible .opening-card__hint {
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #c98a7a;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #7c9fc7;
 }
 
 /* Everything that moves in 3D lives in here; it also eases in toward the opening */
@@ -97,9 +97,9 @@
   opacity: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 14% 40% at 50% 50%, rgba(255, 255, 255, 0.85), rgba(255, 250, 240, 0) 100%),
-    radial-gradient(ellipse 30% 55% at 50% 50%, rgba(255, 244, 226, 0.95), rgba(255, 244, 226, 0) 100%),
-    radial-gradient(ellipse 65% 75% at 50% 50%, rgba(255, 226, 205, 0.7), rgba(255, 226, 205, 0) 100%);
+    radial-gradient(ellipse 14% 40% at 50% 50%, rgba(255, 255, 255, 0.85), rgba(244, 247, 251, 0) 100%),
+    radial-gradient(ellipse 30% 55% at 50% 50%, rgba(235, 240, 246, 0.95), rgba(235, 240, 246, 0) 100%),
+    radial-gradient(ellipse 65% 75% at 50% 50%, rgba(220, 229, 240, 0.7), rgba(220, 229, 240, 0) 100%);
   transform: scale(0.35, 0.8);
 }
 .is-opening .opening-card__light {
@@ -126,11 +126,11 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='1' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.78  0 0 0 0 0.6  0 0 0 8 -6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23h)'/%3E%3C/svg%3E"),
     /* bright core along the seam, softening outwards */
     linear-gradient(to right,
-      rgba(255, 248, 236, 0.55) 0%,
-      rgba(255, 251, 244, 0.9) 30%,
+      rgba(242, 245, 249, 0.55) 0%,
+      rgba(247, 249, 252, 0.9) 30%,
       #ffffff 47%, #ffffff 53%,
-      rgba(255, 251, 244, 0.9) 70%,
-      rgba(255, 248, 236, 0.55) 100%);
+      rgba(247, 249, 252, 0.9) 70%,
+      rgba(242, 245, 249, 0.55) 100%);
   background-size: 220px 220px, 300px 300px, 100% 100%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
@@ -153,10 +153,10 @@
   pointer-events: none;
   mix-blend-mode: screen;
   background:
-    radial-gradient(circle, #ffffff 0%, rgba(255, 250, 238, 0.9) 4%, rgba(255, 236, 210, 0.35) 14%, rgba(255, 226, 200, 0) 38%),
+    radial-gradient(circle, #ffffff 0%, rgba(243, 246, 250, 0.9) 4%, rgba(224, 232, 242, 0.35) 14%, rgba(217, 227, 238, 0) 38%),
     /* four-point star streaks */
-    linear-gradient(to right, rgba(255, 248, 235, 0) 0%, rgba(255, 248, 235, 0.85) 50%, rgba(255, 248, 235, 0) 100%) center / 100% 1.5% no-repeat,
-    linear-gradient(to bottom, rgba(255, 248, 235, 0) 0%, rgba(255, 248, 235, 0.85) 50%, rgba(255, 248, 235, 0) 100%) center / 1.5% 100% no-repeat;
+    linear-gradient(to right, rgba(241, 245, 249, 0) 0%, rgba(241, 245, 249, 0.85) 50%, rgba(241, 245, 249, 0) 100%) center / 100% 1.5% no-repeat,
+    linear-gradient(to bottom, rgba(241, 245, 249, 0) 0%, rgba(241, 245, 249, 0.85) 50%, rgba(241, 245, 249, 0) 100%) center / 1.5% 100% no-repeat;
   will-change: transform, opacity;
 }
 .is-opening .opening-card__flare {
@@ -182,13 +182,13 @@
   transform: scaleY(0);
   background: linear-gradient(
     to bottom,
-    rgba(255, 252, 245, 0) 0%,
-    rgba(255, 252, 245, 0.9) 18%,
+    rgba(248, 250, 252, 0) 0%,
+    rgba(248, 250, 252, 0.9) 18%,
     #ffffff 50%,
-    rgba(255, 252, 245, 0.9) 82%,
-    rgba(255, 252, 245, 0) 100%
+    rgba(248, 250, 252, 0.9) 82%,
+    rgba(248, 250, 252, 0) 100%
   );
-  box-shadow: 0 0 6px 2px rgba(255, 246, 230, 0.9), 0 0 22px 8px rgba(255, 232, 205, 0.55);
+  box-shadow: 0 0 6px 2px rgba(237, 242, 248, 0.9), 0 0 22px 8px rgba(220, 229, 240, 0.55);
   will-change: transform, opacity;
 }
 /* Wider halo leaking out of the crack */
@@ -200,7 +200,7 @@
   left: 50%;
   width: 34cqw;
   margin-left: -17cqw;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 240, 222, 0.6), rgba(255, 240, 222, 0) 70%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(232, 238, 245, 0.6), rgba(232, 238, 245, 0) 70%);
   mix-blend-mode: screen;
 }
 .is-opening .opening-card__seam {
@@ -223,10 +223,10 @@
   mix-blend-mode: screen;
 }
 .opening-card__door--left .opening-card__door-rim {
-  background: linear-gradient(to left, rgba(255, 244, 228, 0.85), rgba(255, 232, 210, 0.3) 18%, rgba(255, 232, 210, 0) 45%);
+  background: linear-gradient(to left, rgba(236, 241, 247, 0.85), rgba(224, 232, 242, 0.3) 18%, rgba(224, 232, 242, 0) 45%);
 }
 .opening-card__door--right .opening-card__door-rim {
-  background: linear-gradient(to right, rgba(255, 244, 228, 0.85), rgba(255, 232, 210, 0.3) 18%, rgba(255, 232, 210, 0) 45%);
+  background: linear-gradient(to right, rgba(236, 241, 247, 0.85), rgba(224, 232, 242, 0.3) 18%, rgba(224, 232, 242, 0) 45%);
 }
 .is-opening .opening-card__door-rim {
   animation: oc-rim 1.9s linear calc(var(--oc-magic-start) + 0.35s) forwards;
@@ -253,8 +253,8 @@
   margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
   border-radius: 50%;
   opacity: 0;
-  background: radial-gradient(circle, #fffdf8 0%, rgba(255, 240, 205, 0.9) 35%, rgba(255, 220, 170, 0) 70%);
-  box-shadow: 0 0 6px 1px rgba(255, 236, 200, 0.7);
+  background: radial-gradient(circle, #fffdf8 0%, rgba(220, 229, 240, 0.9) 35%, rgba(195, 211, 230, 0) 70%);
+  box-shadow: 0 0 6px 1px rgba(217, 227, 238, 0.7);
   will-change: transform, opacity;
 }
 .is-opening .opening-card__mote {
@@ -317,11 +317,11 @@
 }
 .opening-card__door--left .opening-card__door-face::after {
   right: 0;
-  background: linear-gradient(to left, rgba(90, 45, 35, 0.28), rgba(255, 240, 230, 0.25) 60%, transparent);
+  background: linear-gradient(to left, rgba(49, 62, 76, 0.28), rgba(237, 242, 248, 0.25) 60%, transparent);
 }
 .opening-card__door--right .opening-card__door-face::after {
   left: 0;
-  background: linear-gradient(to right, rgba(90, 45, 35, 0.28), rgba(255, 240, 230, 0.25) 60%, transparent);
+  background: linear-gradient(to right, rgba(49, 62, 76, 0.28), rgba(237, 242, 248, 0.25) 60%, transparent);
 }
 
 /* Face darkens as it turns away from the light (darkest towards the free edge) */
@@ -332,10 +332,10 @@
   pointer-events: none;
 }
 .opening-card__door--left .opening-card__door-shade {
-  background: linear-gradient(to right, rgba(60, 28, 24, 0.15), rgba(60, 28, 24, 0.6));
+  background: linear-gradient(to right, rgba(33, 41, 51, 0.15), rgba(33, 41, 51, 0.6));
 }
 .opening-card__door--right .opening-card__door-shade {
-  background: linear-gradient(to left, rgba(60, 28, 24, 0.15), rgba(60, 28, 24, 0.6));
+  background: linear-gradient(to left, rgba(33, 41, 51, 0.15), rgba(33, 41, 51, 0.6));
 }
 
 /* A soft gloss band that slides across the face as the angle changes */
@@ -348,9 +348,9 @@
   pointer-events: none;
   background: linear-gradient(
     to right,
-    rgba(255, 248, 238, 0) 0%,
-    rgba(255, 248, 238, 0.42) 50%,
-    rgba(255, 248, 238, 0) 100%
+    rgba(243, 246, 250, 0) 0%,
+    rgba(243, 246, 250, 0.42) 50%,
+    rgba(243, 246, 250, 0) 100%
   );
   mix-blend-mode: soft-light;
 }
@@ -360,7 +360,7 @@
 /* Inside of the doors: cream paper, shaded towards the hinge */
 .opening-card__door-back {
   transform: translateZ(calc(var(--oc-thick) * -1)) rotateY(180deg);
-  background: linear-gradient(160deg, #fbf8f1 0%, #f3ecdf 100%);
+  background: linear-gradient(160deg, #f2f6fa 0%, #e0e8f2 100%);
 }
 .opening-card__door-back::after {
   content: '';
@@ -368,10 +368,10 @@
   inset: 0;
 }
 .opening-card__door--left .opening-card__door-back::after {
-  background: linear-gradient(to left, rgba(80, 40, 30, 0.35), rgba(80, 40, 30, 0.05) 60%);
+  background: linear-gradient(to left, rgba(43, 54, 67, 0.35), rgba(43, 54, 67, 0.05) 60%);
 }
 .opening-card__door--right .opening-card__door-back::after {
-  background: linear-gradient(to right, rgba(80, 40, 30, 0.35), rgba(80, 40, 30, 0.05) 60%);
+  background: linear-gradient(to right, rgba(43, 54, 67, 0.35), rgba(43, 54, 67, 0.05) 60%);
 }
 
 /* Board thickness along the free edge — visible while the door turns */
@@ -380,7 +380,7 @@
   top: 0;
   bottom: 0;
   width: var(--oc-thick);
-  background: linear-gradient(to bottom, #e9c9a4, #d9ac83 50%, #e9c9a4);
+  background: linear-gradient(to bottom, #b0c5dd, #8eacce 50%, #b0c5dd);
 }
 .opening-card__door--left .opening-card__door-edge {
   right: 0;
@@ -482,11 +482,11 @@
   top: 100%;
   background: linear-gradient(
     to top,
-    rgba(255, 214, 140, 0) 0%,
-    rgba(255, 214, 140, 0.5) 40%,
-    rgba(255, 236, 190, 0.75) 50%,
-    rgba(255, 214, 140, 0.5) 60%,
-    rgba(255, 214, 140, 0) 100%
+    rgba(174, 196, 220, 0) 0%,
+    rgba(174, 196, 220, 0.5) 40%,
+    rgba(210, 222, 235, 0.75) 50%,
+    rgba(174, 196, 220, 0.5) 60%,
+    rgba(174, 196, 220, 0) 100%
   );
   will-change: transform;
 }
@@ -521,7 +521,7 @@
   top: 0;
   height: 100%;
   width: 51%;
-  filter: drop-shadow(0 2px 3px rgba(70, 20, 30, 0.28));
+  filter: drop-shadow(0 2px 3px rgba(35, 44, 55, 0.28));
   will-change: transform, opacity;
 }
 /* The band art (ribbon-band.png) fills each half; the size/position crop its transparent margins
@@ -616,7 +616,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 6px 8px rgba(70, 20, 30, 0.32));
+  filter: drop-shadow(0 6px 8px rgba(35, 44, 55, 0.32));
 }
 
 /* Knot (openingCard.images.knot): Knot.png is drawn on the same 1322×1190 canvas as the bow, so
@@ -632,7 +632,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 6px 8px rgba(70, 20, 30, 0.32));
+  filter: drop-shadow(0 6px 8px rgba(35, 44, 55, 0.32));
 }
 /* Soft glow around the knot that invites the tap */
 .opening-card__knot-glow {
@@ -645,7 +645,7 @@
   transform: translateY(-50%) scale(0.8);
   z-index: 3; /* the tap flash stays over the ribbon */
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 244, 228, 0.55) 0%, rgba(255, 226, 200, 0.25) 40%, rgba(255, 226, 200, 0) 70%);
+  background: radial-gradient(circle, rgba(236, 241, 247, 0.55) 0%, rgba(217, 227, 238, 0.25) 40%, rgba(217, 227, 238, 0) 70%);
   mix-blend-mode: screen;
   opacity: 0;
 }
@@ -743,10 +743,10 @@
   margin: 0;
   padding: 7px 22px;
   border-radius: 999px;
-  background: rgba(253, 244, 238, 0.92);
-  border: 1px solid rgba(196, 150, 100, 0.45);
-  box-shadow: 0 2px 8px rgba(100, 50, 40, 0.15);
-  color: #6f4a3e;
+  background: rgba(242, 245, 249, 0.92);
+  border: 1px solid rgba(105, 145, 191, 0.45);
+  box-shadow: 0 2px 8px rgba(55, 69, 85, 0.15);
+  color: #3e556f;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -786,7 +786,7 @@
    (its <img>s are lazy, so hidden ones are never fetched). */
 @media not all and (max-width: 767px) {
   .opening-card--mobile-only::before {
-    background: #f9f5ec;
+    background: #faf7f0;
   }
   .opening-card--mobile-only .opening-card__stage {
     display: none;

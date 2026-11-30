@@ -18,6 +18,7 @@ import { GuestMessages } from "@/components/guest-messages"
 import { type Message } from "@/app/api/messages/route"
 import { EntourageSponsors, type SponsorsList } from "@/components/entourage-sponsors"
 import { ProposalDashboard } from "@/components/proposal-dashboard"
+import { DashboardSiteContent } from "@/components/dashboard-site-content"
 import { cinzel } from "@/lib/fonts"
 import { playfair } from "@/lib/self-hosted-fonts"
 
@@ -52,7 +53,7 @@ export default function DashboardPage() {
   const [filteredGuests, setFilteredGuests] = useState<Guest[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState<"dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals">("dashboard")
+  const [activeTab, setActiveTab] = useState<"dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals" | "content">("dashboard")
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   
   // Guest Request state
@@ -79,6 +80,12 @@ export default function DashboardPage() {
   // Check if already authenticated
   useEffect(() => {
     const authStatus = sessionStorage.getItem("dashboardAuth")
+    // Sessions from before Site content existed never stored the password that saves need —
+    // ask for it once more instead of failing later with "Unauthorized"
+    if (authStatus === "true" && !sessionStorage.getItem("dashboardKey")) {
+      sessionStorage.removeItem("dashboardAuth")
+      return
+    }
     if (authStatus === "true") {
       setIsAuthenticated(true)
       fetchGuests()
@@ -227,6 +234,8 @@ export default function DashboardPage() {
       setIsAuthenticated(true)
       setError(null)
       sessionStorage.setItem("dashboardAuth", "true")
+      // Sent with Site content saves and uploads (checked by /api/site-content)
+      sessionStorage.setItem("dashboardKey", password)
       fetchGuests()
       fetchGuestRequests()
       fetchEntourage()
@@ -241,6 +250,7 @@ export default function DashboardPage() {
   const handleLogout = () => {
     setIsAuthenticated(false)
     sessionStorage.removeItem("dashboardAuth")
+    sessionStorage.removeItem("dashboardKey")
     setPassword("")
     setGuests([])
     setFilteredGuests([])
@@ -638,6 +648,8 @@ export default function DashboardPage() {
           )}
 
           {activeTab === "proposals" && <ProposalDashboard />}
+
+          {activeTab === "content" && <DashboardSiteContent />}
         </div>
       </div>
     </div>

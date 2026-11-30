@@ -38,7 +38,7 @@ function OrnamentalDivider({ compact = false }: { compact?: boolean }) {
             `linear-gradient(to right, transparent, color-mix(in srgb, ${WELCOME_GOLD} 70%, transparent))`,
         }}
       />
-      <span className="h-1 w-1 rounded-full sm:h-1.5 sm:w-1.5" style={{ background: WELCOME_GOLD, boxShadow: "0 0 0 2px rgb(184 146 90 / 18%)" }} aria-hidden />
+      <span className="h-1 w-1 rounded-full sm:h-1.5 sm:w-1.5" style={{ background: WELCOME_GOLD, boxShadow: "0 0 0 2px rgb(90 134 184 / 18%)" }} aria-hidden />
       <span
         className={`h-px ${compact ? "w-6 sm:w-10" : "w-8 sm:w-12"}`}
         style={{
@@ -50,7 +50,7 @@ function OrnamentalDivider({ compact = false }: { compact?: boolean }) {
   )
 }
 
-function LayeredWelcomeTitle() {
+function LayeredWelcomeTitle({ title, script }: { title: string; script: string }) {
   return (
     <h2
       className="welcome-title-lockup relative mx-auto w-full max-w-full text-center"
@@ -69,7 +69,7 @@ function LayeredWelcomeTitle() {
           color: "var(--color-welcome-navy)",
         }}
       >
-        Welcome
+        {title}
       </span>
 
       <span
@@ -80,10 +80,10 @@ function LayeredWelcomeTitle() {
           color: "var(--color-welcome-navy)",
         }}
       >
-        to our love story
+        {script}
       </span>
 
-      <span className="sr-only"> to our love story</span>
+      <span className="sr-only"> {script}</span>
     </h2>
   )
 }
@@ -92,6 +92,7 @@ export function Welcome() {
   const siteConfig = useSiteConfig()
   const brideName = siteConfig.couple.brideNickname || siteConfig.couple.bride
   const groomName = siteConfig.couple.groomNickname || siteConfig.couple.groom
+  const welcome = siteConfig.welcome
 
   return (
     <section
@@ -112,16 +113,16 @@ export function Welcome() {
             background: [
               // soft light falling from the top, a little shade toward the foot
               "radial-gradient(120% 70% at 50% 0%, rgb(255 253 248 / 85%) 0%, transparent 60%)",
-              "radial-gradient(90% 50% at 50% 100%, rgb(214 190 150 / 18%) 0%, transparent 70%)",
+              "radial-gradient(90% 50% at 50% 100%, rgb(153 180 211 / 18%) 0%, transparent 70%)",
               WELCOME_LACE_FIELD,
-              "linear-gradient(180deg, #FBF6EE 0%, #F6EEE2 55%, #F0E5D5 100%)",
+              "linear-gradient(180deg, #FBF9F7 0%, #F7F4EE 55%, #EDE6E1 100%)",
             ].join(", "),
             backgroundSize: "100% 100%, 100% 100%, 44px 44px, 100% 100%",
             boxShadow: [
               "inset 0 1px 0 rgb(255 255 255 / 80%)",
-              "inset 0 0 40px rgb(214 190 150 / 18%)",
-              "0 18px 40px -18px rgb(120 90 50 / 30%)",
-              "0 4px 12px rgb(120 90 50 / 10%)",
+              "inset 0 0 40px rgb(153 180 211 / 18%)",
+              "0 18px 40px -18px rgb(51 83 119 / 30%)",
+              "0 4px 12px rgb(51 83 119 / 10%)",
             ].join(", "),
           }}
         >
@@ -149,60 +150,49 @@ export function Welcome() {
             aria-hidden
             className="pointer-events-none absolute inset-x-8 top-0 h-px sm:inset-x-10 md:inset-x-12"
             style={{
-              background: `linear-gradient(to right, transparent, ${WELCOME_GOLD}, #E9D3A6, ${WELCOME_GOLD}, transparent)`,
+              background: `linear-gradient(to right, transparent, ${WELCOME_GOLD}, #D4DFEA, ${WELCOME_GOLD}, transparent)`,
             }}
           />
 
           <div className="relative flex flex-col gap-8 sm:gap-9 md:gap-10">
-            <header className="space-y-3 pt-2 text-center sm:space-y-3.5 sm:pt-3 md:space-y-4 md:pt-4">
-              <LayeredWelcomeTitle />
+            <header data-part="welcome:title" className="space-y-3 pt-2 text-center sm:space-y-3.5 sm:pt-3 md:space-y-4 md:pt-4">
+              <LayeredWelcomeTitle title={welcome.title} script={welcome.script} />
               <OrnamentalDivider compact />
             </header>
 
-            <figure className="mx-auto max-w-[36rem] text-center">
+            <figure data-part="welcome:quote" className="mx-auto max-w-[36rem] text-center">
               <blockquote>
                 <p
                   className={`font-goudy-italic ${sectionType.textSnug}`}
                   style={{ color: "var(--color-welcome-navy)" }}
                 >
-                  &ldquo;Clothe yourselves with love, for it is a perfect bond of union.&rdquo;
+                  &ldquo;{welcome.quote}&rdquo;
                 </p>
                 <figcaption className="mt-2 sm:mt-2.5">
                   <cite
                     className={`${cinzel.className} ${sectionType.label} not-italic uppercase tracking-[0.2em] sm:tracking-[0.24em]`}
                     style={{ color: "var(--color-welcome-navy)" }}
                   >
-                    Colossians 3:14
+                    {welcome.quoteSource}
                   </cite>
                 </figcaption>
               </blockquote>
             </figure>
 
             {/* Body: Crimson Text (upright book serif), same reading style as the love story */}
-            <div
+            <div data-part="welcome:body"
               className="mx-auto max-w-[36rem] space-y-3 text-center text-[clamp(0.875rem,1vw+0.6rem,0.96875rem)] leading-[1.7] sm:space-y-3.5 md:space-y-4"
               style={{
                 color: "var(--color-welcome-navy)",
                 fontFamily: '"Crimson Text", "Cormorant Garamond", Georgia, serif',
               }}
             >
-              <p>
-                Dear family and friends, we are overjoyed to begin this new chapter together and
-                grateful to God for every step that led us here. What began as a simple story has
-                grown into a love we cherish deeply — and we cannot imagine celebrating without you.
-              </p>
-              <p>
-                This invitation holds everything you may need for our wedding day: the schedule,
-                venue details, and a few gentle reminders along the way. Whether near or far, your
-                presence, prayers, and warm wishes will mean more to us than words can say.
-              </p>
-              <p>
-                Thank you for being part of our journey. We look forward to sharing this beautiful
-                day with the people who have shaped our lives and our hearts.
-              </p>
+              {welcome.paragraphs.filter(Boolean).map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
 
-            <footer className="space-y-2 border-t pt-8 text-center sm:space-y-2.5 sm:pt-9 md:pt-10"
+            <footer data-part="welcome:signoff" className="space-y-2 border-t pt-8 text-center sm:space-y-2.5 sm:pt-9 md:pt-10"
               style={{
                 borderColor: `color-mix(in srgb, ${WELCOME_GOLD} 40%, transparent)`,
               }}
@@ -211,7 +201,7 @@ export function Welcome() {
                 className={`${aboveTheBeyond.className} ${sectionType.script}`}
                 style={{ color: "var(--color-welcome-navy)" }}
               >
-                With all our love,
+                {welcome.signOff}
               </p>
               <p
                 className={`${cinzel.className} ${sectionType.subheader} font-semibold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.18em]`}

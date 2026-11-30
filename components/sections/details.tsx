@@ -66,7 +66,7 @@ const softPanelStyle = {
 
 // Primary button: dusty rose → charcoal with white text (matches the rest of the invitation)
 const primaryButtonBg =
-  "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)"
+  "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)"
 
 
 
@@ -850,7 +850,7 @@ export function Details() {
         <DecoCorners decos={decos} />
 
         {/* Header */}
-        <div className="relative z-20 mb-6 px-6 text-center sm:mb-8 sm:px-10 md:mb-10 md:px-12">
+        <div data-part="details:header" className="relative z-20 mb-6 px-6 text-center sm:mb-8 sm:px-10 md:mb-10 md:px-12">
           <DecoImg
             src={decos.headerOrnament}
             className="mx-auto mb-3 block h-auto w-28 select-none sm:mb-4 sm:w-36 md:w-44"
@@ -896,7 +896,7 @@ export function Details() {
         </div>
 
         {/* Venue and Event Information */}
-        <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 md:px-8 mb-10 sm:mb-12 md:mb-14 space-y-6 sm:space-y-10 md:space-y-14">
+        <div data-part="details:venues" className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 md:px-8 mb-10 sm:mb-12 md:mb-14 space-y-6 sm:space-y-10 md:space-y-14">
           {isCombined && (
             <EventVenueCard
               badge={venues.combined.badge}
@@ -976,7 +976,7 @@ export function Details() {
         {/* Attire Guidelines */}
         <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
           {attireGroups.length > 0 && (
-          <div className="text-center mb-8 sm:mb-10 md:mb-12">
+          <div data-part="details:attire" className="text-center mb-8 sm:mb-10 md:mb-12">
             <SectionIconDivider icon={<Shirt className="h-3.5 w-3.5 sm:h-4 sm:w-4" style={{ color: C.blue }} aria-hidden />} />
             <h3
               className={`${theSeasons.className} ${ct.sectionTitle} mt-3 uppercase font-semibold leading-tight tracking-[0.12em] sm:mt-4 md:tracking-[0.15em]`}
@@ -991,7 +991,7 @@ export function Details() {
           )}
 
 
-          <div className="mx-auto mb-6 w-full max-w-3xl space-y-5 sm:mb-8 sm:space-y-6 md:mb-10">
+          <div data-part="details:attire" className="mx-auto mb-6 w-full max-w-3xl space-y-5 sm:mb-8 sm:space-y-6 md:mb-10">
             {attireGroups.map((group) => {
               const palette = toPaletteColors(group.palette)
               const hasPalette = palette.length > 0
@@ -1038,7 +1038,7 @@ export function Details() {
           </div>
 
           {/* Gentle Reminders */}
-          <motion.div
+          <motion.div data-part="details:reminders"
             className="relative mx-auto mt-10 max-w-2xl sm:mt-12"
             initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}

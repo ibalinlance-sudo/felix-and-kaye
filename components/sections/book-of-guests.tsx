@@ -29,30 +29,30 @@ const aboveTheBeyond = localFont({
 // Palette lives in globals.css → motif / welcome tokens. No yellow for text (hard to read):
 // deep slate headings, slate body text, slate-blue buttons and guest names.
 const TEAL = "var(--color-welcome-navy)"
-const IVORY = "#FFF8F2"
-const PAPER = "#FFF8F2"
+const IVORY = "#F8F9FB"
+const PAPER = "#F8F9FB"
 const NAVY = TEAL
 const BODY = "var(--color-welcome-text)"
 const ACCENT = "var(--color-welcome-heading)"
-// Sage green motif (globals.css → --color-motif-silver #8A9A72)
+// Sage green motif (globals.css → --color-motif-silver #8FABC6)
 const SAGE = "var(--color-motif-silver)"
 // Darker sage for small text and initials — plain sage is too light to read on white
-const SAGE_DEEP = "color-mix(in srgb, var(--color-motif-silver) 62%, #1F2618)"
+const SAGE_DEEP = "color-mix(in srgb, var(--color-motif-silver) 62%, #2E3A4A)"
 const SAGE_MIST = (pct: number) => `color-mix(in srgb, var(--color-motif-silver) ${pct}%, white)`
 const HAIRLINE = "color-mix(in srgb, var(--color-motif-silver) 55%, transparent)"
 const TEAL_SOFT = SAGE_DEEP
 // Summer accents from the guests' dress code palette (content/site.ts → DRESS_CODE_PALETTE)
-const YELLOW = "#F2C230"
-const ORANGE = "#E8833A"
+const YELLOW = "#A7C4C9"
+const ORANGE = "#6A8F98"
 const SUN_GRADIENT = `linear-gradient(135deg, ${YELLOW} 0%, ${ORANGE} 100%)`
 const SUN_RING = `color-mix(in srgb, ${YELLOW} 75%, ${ORANGE})`
 // Burgundy — guest names
 const LEAF = "var(--color-motif-accent)"
 const DEEP_GRADIENT =
-  "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)"
+  "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)"
 // Sage → deep sage — avatars (white initials stay readable on the darker lower half)
 const SAGE_GRADIENT =
-  "linear-gradient(160deg, color-mix(in srgb, var(--color-motif-silver) 88%, white) 0%, var(--color-motif-silver) 45%, color-mix(in srgb, var(--color-motif-silver) 70%, #1F2618) 100%)"
+  "linear-gradient(160deg, color-mix(in srgb, var(--color-motif-silver) 88%, white) 0%, var(--color-motif-silver) 45%, color-mix(in srgb, var(--color-motif-silver) 70%, #2E3A4A) 100%)"
 
 // Text sitting directly on the circle pattern: navy (or dusty blue) with a soft white edge
 const textGlow = "0 1px 0 rgb(255 255 255 / 90%), 0 0 12px rgb(255 255 255 / 75%)"
@@ -367,7 +367,7 @@ export function BookOfGuests({ background = true }: { background?: boolean } = {
       <DecoCorners decos={{ topLeft: decos.topLeft, topRight: decos.topRight }} />
 
       {/* Section Header */}
-      <motion.div
+      <motion.div data-part="bookOfGuests:header"
         className="relative z-20 mx-auto mb-8 max-w-5xl px-6 text-center @container/book-of-guests sm:mb-10 sm:px-10 md:px-12"
         variants={revealVariants}
         initial={initial}
@@ -404,7 +404,7 @@ export function BookOfGuests({ background = true }: { background?: boolean } = {
 
       <div className="relative z-20 px-5 sm:px-10 md:px-12">
         {/* Stats card */}
-        <motion.div
+        <motion.div data-part="bookOfGuests:stats"
           className="relative mx-auto mb-10 max-w-2xl text-center sm:mb-12 md:mb-14"
           variants={revealVariants}
           initial={initial}
@@ -517,7 +517,7 @@ export function BookOfGuests({ background = true }: { background?: boolean } = {
 
         {/* Guest List Display */}
         {confirmedGuests.length > 0 && (
-          <div className="relative mx-auto max-w-4xl">
+          <div data-part="bookOfGuests:list" className="relative mx-auto max-w-4xl">
             <motion.div
               className="mb-5 text-center sm:mb-7 md:mb-8"
               variants={revealVariants}
@@ -601,11 +601,11 @@ export function BookOfGuests({ background = true }: { background?: boolean } = {
                           className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full transition-transform duration-500 group-hover:scale-105 sm:h-[3.25rem] sm:w-[3.25rem]"
                           style={{
                             background: SAGE_GRADIENT,
-                            boxShadow: `0 0 0 2px #FFFFFF, 0 0 0 3.5px ${SUN_RING}, 0 6px 14px -6px color-mix(in srgb, var(--color-motif-silver) 80%, #1F2618)`,
+                            boxShadow: `0 0 0 2px #FFFFFF, 0 0 0 3.5px ${SUN_RING}, 0 6px 14px -6px color-mix(in srgb, var(--color-motif-silver) 80%, #2E3A4A)`,
                           }}
                           aria-hidden
                         >
-                          <span className={`${cinzel.className} text-[0.95rem] font-semibold tracking-[0.06em]`} style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgb(31 38 24 / 35%)" }}>
+                          <span className={`${cinzel.className} text-[0.95rem] font-semibold tracking-[0.06em]`} style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgb(24 31 38 / 35%)" }}>
                             {getInitials(guest.name)}
                           </span>
                         </div>

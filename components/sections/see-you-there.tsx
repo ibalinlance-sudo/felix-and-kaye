@@ -22,19 +22,19 @@ const aboveTheBeyond = localFont({
 })
 
 // Motif: deep sage (washes), terracotta warmth, summer yellow → orange accents, ivory type
-const IVORY = "#FFF8F2"
-const YELLOW = "#F2C230"
-const ORANGE = "#E8833A"
+const IVORY = "#F8F9FB"
+const YELLOW = "#A7C4C9"
+const ORANGE = "#6A8F98"
 const SUN_GRADIENT = `linear-gradient(90deg, ${YELLOW} 0%, ${ORANGE} 100%)`
 const DEEP = "31 38 24" // deep sage / olive (rgb) — shadows and fades
-const WARM = "197 106 74" // terracotta #C56A4A (rgb) — warm glow in the fade
+const WARM = "197 106 74" // terracotta #5B7A99 (rgb) — warm glow in the fade
 const BUTTER = YELLOW
 const entryEase = [0.22, 1, 0.36, 1] as const
 const SLIDE_MS = 5000
 
 const titleSize = "clamp(2.85rem, 13.5vw, 6.75rem)"
 const photoTitleShadow =
-  `0 1px 0 rgb(255 248 242 / 28%), 0 2px 18px rgb(${DEEP} / 65%), 0 12px 36px rgb(${DEEP} / 50%)`
+  `0 1px 0 rgb(248 249 251 / 28%), 0 2px 18px rgb(${DEEP} / 65%), 0 12px 36px rgb(${DEEP} / 50%)`
 const softShadow = `0 1px 2px rgb(${DEEP} / 85%), 0 2px 8px rgb(${DEEP} / 70%), 0 6px 24px rgb(${DEEP} / 55%)`
 
 const stagger: Variants = {
@@ -222,7 +222,7 @@ export function SeeYouThere() {
                   className="h-[3px] rounded-full transition-all duration-[1400ms] ease-in-out"
                   style={{
                     width: i === active ? "1.5rem" : "0.5rem",
-                    background: i === active ? SUN_GRADIENT : "rgb(255 248 242 / 45%)",
+                    background: i === active ? SUN_GRADIENT : "rgb(248 249 251 / 45%)",
                   }}
                 />
               ))}

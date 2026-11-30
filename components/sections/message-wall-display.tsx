@@ -13,26 +13,26 @@ import { useSiteConfig } from "@/hooks/use-site-config"
 
 // Light motif: white / sage-mist surfaces, sage edges, charcoal text, yellow + orange
 // accents from the guests' summer palette. Burgundy is kept for buttons only.
-const SAGE_DEEP = "color-mix(in srgb, var(--color-motif-silver) 62%, #1F2618)"
+const SAGE_DEEP = "color-mix(in srgb, var(--color-motif-silver) 62%, #2E3A4A)"
 const SAGE_MIST = (pct: number) => `color-mix(in srgb, var(--color-motif-silver) ${pct}%, white)`
 const SAGE_LINE = "color-mix(in srgb, var(--color-motif-silver) 55%, transparent)"
 const CHARCOAL = "var(--color-welcome-text)"
-const YELLOW = "#F2C230"
-const ORANGE = "#E8833A"
+const YELLOW = "#A7C4C9"
+const ORANGE = "#6A8F98"
 const SUN_GRADIENT = `linear-gradient(135deg, ${YELLOW} 0%, ${ORANGE} 100%)`
 const SUN_RING = `color-mix(in srgb, ${YELLOW} 75%, ${ORANGE})`
 const AVATAR_GRADIENT =
-  "linear-gradient(160deg, color-mix(in srgb, var(--color-motif-silver) 88%, white) 0%, var(--color-motif-silver) 45%, color-mix(in srgb, var(--color-motif-silver) 70%, #1F2618) 100%)"
+  "linear-gradient(160deg, color-mix(in srgb, var(--color-motif-silver) 88%, white) 0%, var(--color-motif-silver) 45%, color-mix(in srgb, var(--color-motif-silver) 70%, #2E3A4A) 100%)"
 
 // Palette lives in globals.css → motif / welcome tokens.
 // Cards are white paper with navy text; buttons are dusty blue with white text.
 const TEAL = CHARCOAL
 const BLUE = ORANGE
-const BUTTON = "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)"
+const BUTTON = "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)"
 const BUTTON_EDGE = "rgb(255 255 255 / 70%)"
 const SUN = ORANGE
 const PAPER = "#FFFFFF"
-const IVORY = "#FFF8F2"
+const IVORY = "#F8F9FB"
 const NAVY = TEAL
 const BODY = "var(--color-welcome-text)"
 const ACCENT = SAGE_DEEP
@@ -49,13 +49,13 @@ const messageCardStyle = {
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: SAGE_LINE,
-  boxShadow: "0 16px 34px -22px rgb(31 38 24 / 40%)",
+  boxShadow: "0 16px 34px -22px rgb(24 31 38 / 40%)",
 } as const
 
 const HAIRLINE = `color-mix(in srgb, ${YELLOW} 40%, transparent)`
 
 const freshShadow =
-  `0 0 0 3px color-mix(in srgb, ${YELLOW} 35%, transparent), 0 18px 36px -18px rgb(31 38 24 / 45%), inset 0 1px 0 rgb(255 255 255 / 80%)`
+  `0 0 0 3px color-mix(in srgb, ${YELLOW} 35%, transparent), 0 18px 36px -18px rgb(24 31 38 / 45%), inset 0 1px 0 rgb(255 255 255 / 80%)`
 
 const skeletonBg = SAGE_MIST(30)
 
@@ -144,7 +144,8 @@ function MessageCard({
   onOpen?: (msg: Message) => void
   full?: boolean
 }) {
-  const { topRight, bottomLeft } = useSiteConfig().messageWall.cardDecos
+  const { cardDecos, readMore } = useSiteConfig().messageWall
+  const { topRight, bottomLeft } = cardDecos
   const textRef = useRef<HTMLParagraphElement>(null)
   const [clamped, setClamped] = useState(false)
 
@@ -219,10 +220,10 @@ function MessageCard({
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9 md:h-10 md:w-10"
             style={{
               background: AVATAR_GRADIENT,
-              boxShadow: `0 0 0 2px #FFFFFF, 0 0 0 3.5px ${SUN_RING}, 0 6px 14px -6px rgb(31 38 24 / 45%)`,
+              boxShadow: `0 0 0 2px #FFFFFF, 0 0 0 3.5px ${SUN_RING}, 0 6px 14px -6px rgb(24 31 38 / 45%)`,
             }}
           >
-            <span className={`${cinzel.className} ${sectionType.label} font-semibold`} style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgb(31 38 24 / 35%)" }}>
+            <span className={`${cinzel.className} ${sectionType.label} font-semibold`} style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgb(24 31 38 / 35%)" }}>
               {initials(msg.name)}
             </span>
           </div>
@@ -292,7 +293,7 @@ function MessageCard({
                 >
                   <BookOpen className="h-2.5 w-2.5 sm:h-3 sm:w-3" style={{ color: IVORY }} />
                 </span>
-                <span className="relative">Read full message</span>
+                <span className="relative">{readMore}</span>
                 <ArrowRight
                   aria-hidden
                   className="relative h-3 w-3 transition-transform duration-300 group-hover/read:translate-x-0.5"
@@ -309,6 +310,7 @@ function MessageCard({
 
 export default function MessageWallDisplay({ messages, loading, freshKey = null }: MessageWallDisplayProps) {
   const reduceMotion = useReducedMotion()
+  const wallText = useSiteConfig().messageWall
   const seenKeys = useRef(new Set<string>())
   const initialized = useRef(false)
   const [newKeys, setNewKeys] = useState<Set<string>>(new Set())
@@ -399,13 +401,13 @@ export default function MessageWallDisplay({ messages, loading, freshKey = null 
           className={`${cinzel.className} mb-2 font-semibold uppercase tracking-[0.16em] sm:mb-3 ${sectionType.subheader}`}
           style={{ color: NAVY }}
         >
-          No messages yet
+          {wallText.emptyTitle}
         </h3>
         <p
           className={`font-goudy-italic mx-auto mb-5 max-w-md sm:mb-6 ${sectionType.textRelaxed}`}
           style={{ color: BODY }}
         >
-          Be the first to leave a note for the happy couple.
+          {wallText.emptyText}
         </p>
         <div className="flex justify-center">
           <span
@@ -416,7 +418,7 @@ export default function MessageWallDisplay({ messages, loading, freshKey = null 
               borderColor: SAGE_LINE,
             }}
           >
-            Your message will appear here
+            {wallText.emptyBadge}
           </span>
         </div>
       </div>

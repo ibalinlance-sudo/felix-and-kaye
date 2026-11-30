@@ -24,7 +24,7 @@ export function IvoryBackdrop() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-10 top-0 z-[1] h-px"
-        style={{ background: `linear-gradient(to right, transparent, ${IVORY_GOLD}, #E9D3A6, ${IVORY_GOLD}, transparent)` }}
+        style={{ background: `linear-gradient(to right, transparent, ${IVORY_GOLD}, #D4DFEA, ${IVORY_GOLD}, transparent)` }}
       />
     </>
   )

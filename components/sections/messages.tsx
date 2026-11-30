@@ -30,12 +30,12 @@ const aboveTheBeyond = localFont({
 // Light motif: white / sage-mist surfaces, sage edges, charcoal text, yellow + orange
 // accents from the guests' summer palette. Burgundy is kept for buttons only.
 const SAGE = "var(--color-motif-silver)"
-const SAGE_DEEP = "color-mix(in srgb, var(--color-motif-silver) 62%, #1F2618)"
+const SAGE_DEEP = "color-mix(in srgb, var(--color-motif-silver) 62%, #2E3A4A)"
 const SAGE_MIST = (pct: number) => `color-mix(in srgb, var(--color-motif-silver) ${pct}%, white)`
 const SAGE_LINE = "color-mix(in srgb, var(--color-motif-silver) 55%, transparent)"
 const CHARCOAL = "var(--color-welcome-text)"
-const YELLOW = "#F2C230"
-const ORANGE = "#E8833A"
+const YELLOW = "#A7C4C9"
+const ORANGE = "#6A8F98"
 
 // Palette lives in globals.css → motif / welcome tokens.
 // Form card: white paper with navy text; dusty-blue labels and button.
@@ -53,7 +53,7 @@ const palette = {
 
 const lightLineStyle = {
   background: "linear-gradient(to right, transparent, rgb(255 255 255 / 85%), transparent)",
-  boxShadow: "0 1px 3px rgb(36 22 18 / 35%)",
+  boxShadow: "0 1px 3px rgb(21 27 33 / 35%)",
 } as const
 
 // Text outside the cards sits straight on the dark brown / peach silk: white lettering with a
@@ -75,16 +75,25 @@ const silkGlowStyle = {
 
 // Primary button: burgundy satin with a soft blush ring
 const buttonStyle = {
-  background: "linear-gradient(180deg, #84183A 0%, #6A0D28 55%, #540920 100%)",
+  background: "linear-gradient(180deg, #5B7A99 0%, #4D5C73 55%, #3A4658 100%)",
   borderColor: "rgb(255 255 255 / 70%)",
   color: "#FFFFFF",
   boxShadow:
     `0 0 0 4px color-mix(in srgb, ${YELLOW} 30%, transparent), 0 12px 24px -10px color-mix(in srgb, var(--color-welcome-navy) 50%, transparent)`,
 } as const
 
-function SilkTextGlow({ children, className = "" }: { children: ReactNode; className?: string }) {
+function SilkTextGlow({
+  children,
+  className = "",
+  part,
+}: {
+  children: ReactNode
+  className?: string
+  /** data-part for dashboard → Site content "hide parts" */
+  part?: string
+}) {
   return (
-    <div className={`relative ${className}`}>
+    <div data-part={part} className={`relative ${className}`}>
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[140%] w-[min(100%,28rem)] -translate-x-1/2 -translate-y-1/2 blur-2xl"
         style={silkGlowStyle}
@@ -102,7 +111,7 @@ const cardStyle = {
   borderStyle: "solid",
   borderColor: SAGE_LINE,
   boxShadow:
-    "0 22px 48px -24px rgb(31 38 24 / 35%), inset 0 1px 0 rgb(255 255 255 / 80%)",
+    "0 22px 48px -24px rgb(24 31 38 / 35%), inset 0 1px 0 rgb(255 255 255 / 80%)",
 } as const
 
 interface Message {
@@ -149,7 +158,17 @@ function CardOrnament() {
   )
 }
 
+/** Section wording from content/site.ts → messageWall, with {couple} filled in */
+function useMessagesText() {
+  const siteConfig = useSiteConfig()
+  const { brideNickname, groomNickname } = siteConfig.couple
+  const couple = `${groomNickname} & ${brideNickname}`
+  const text = siteConfig.messageWall
+  return (key: Exclude<keyof typeof text, "cardDecos">) => String(text[key] ?? "").split("{couple}").join(couple)
+}
+
 function MessagesTitle() {
+  const t = useMessagesText()
   return (
     <h2
       className="welcome-title-lockup relative mx-auto w-full max-w-full text-center"
@@ -160,7 +179,7 @@ function MessagesTitle() {
         } as React.CSSProperties
       }
     >
-      <span className="sr-only">Love Notes and Prayers — Share your love with us</span>
+      <span className="sr-only">{`${t("title")} ${t("script")}`}</span>
       <span
         aria-hidden
         className={`${theSeasons.className} block uppercase leading-[0.9] tracking-[0.04em] min-[400px]:tracking-[0.08em] sm:tracking-[0.12em] md:tracking-[0.14em]`}
@@ -170,7 +189,7 @@ function MessagesTitle() {
           textShadow: silkTitleShadow,
         }}
       >
-        Love Notes
+        {t("title")}
       </span>
       <span
         aria-hidden
@@ -181,7 +200,7 @@ function MessagesTitle() {
           textShadow: silkScriptShadow,
         }}
       >
-        and prayers
+        {t("script")}
       </span>
     </h2>
   )
@@ -189,8 +208,6 @@ function MessagesTitle() {
 
 function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
   const siteConfig = useSiteConfig()
-  const { brideNickname, groomNickname } = siteConfig.couple
-  const coupleDisplayName = `${groomNickname} & ${brideNickname}`
 
   const formRef = useRef<HTMLFormElement>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -200,6 +217,7 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
   const [focusedField, setFocusedField] = useState<string | null>(null)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const { toast } = useToast()
+  const t = useMessagesText()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -234,16 +252,16 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
       })
 
       toast({
-        title: "Message sent",
-        description: "Thank you for your kind words.",
+        title: t("successTitle"),
+        description: t("successText"),
         duration: 3000,
       })
 
       onSuccess?.()
     } catch {
       toast({
-        title: "Unable to send message",
-        description: "Please try again in a moment.",
+        title: t("errorTitle"),
+        description: t("errorText"),
         variant: "destructive",
         duration: 3000,
       })
@@ -295,7 +313,7 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
               className={`${cinzel.className} font-semibold ${sectionType.subheader}`}
               style={{ color: palette.heading }}
             >
-              Sent!
+              {t("sentText")}
             </p>
           </div>
         )}
@@ -307,10 +325,10 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
               className={`${theSeasons.className} ${sectionType.subheader} mb-1.5 font-semibold tracking-[0.08em] uppercase`}
               style={{ color: NAVY }}
             >
-              Share Your Love
+              {t("formTitle")}
             </h3>
             <p className={`font-goudy-italic ${sectionType.text}`} style={{ color: BODY }}>
-              Leave a note for {coupleDisplayName} to read and keep.
+              {t("formSubtitle")}
             </p>
           </div>
 
@@ -326,7 +344,7 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                 className={`${cinzel.className} ${sectionType.label} font-semibold uppercase tracking-[0.16em]`}
                 style={{ color: ACCENT }}
               >
-                Your Name
+                {t("nameLabel")}
               </label>
               <Input
                 name="name"
@@ -335,7 +353,7 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                 onChange={(e) => setNameValue(e.target.value)}
                 onFocus={() => setFocusedField("name")}
                 onBlur={() => setFocusedField(null)}
-                placeholder="Full name"
+                placeholder={t("namePlaceholder")}
                 className={inputClass("name")}
                 style={{
                   color: NAVY,
@@ -351,7 +369,7 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                   className={`${cinzel.className} ${sectionType.label} font-semibold uppercase tracking-[0.16em]`}
                   style={{ color: ACCENT }}
                 >
-                  Your Message
+                  {t("messageLabel")}
                 </label>
                 {messageValue && (
                   <span
@@ -373,7 +391,7 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                 }}
                 onFocus={() => setFocusedField("message")}
                 onBlur={() => setFocusedField(null)}
-                placeholder={`Write your wishes, prayer, or kind words for ${coupleDisplayName}...`}
+                placeholder={t("messagePlaceholder")}
                 className={`message-form-textarea ${inputClass("message")} min-h-[90px] resize-none placeholder:leading-relaxed sm:min-h-[110px] md:min-h-[130px]`}
                 style={{
                   color: NAVY,
@@ -395,10 +413,10 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                   </svg>
-                  Sending...
+                  {t("sendingText")}
                 </span>
               ) : (
-                "Send Message"
+                t("sendButton")
               )}
             </Button>
           </form>
@@ -409,9 +427,7 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
 }
 
 export function Messages() {
-  const siteConfig = useSiteConfig()
-  const { brideNickname, groomNickname } = siteConfig.couple
-  const coupleDisplayName = `${groomNickname} & ${brideNickname}`
+  const t = useMessagesText()
 
   const [messages, setMessages] = useState<Message[]>([])
   const [loading, setLoading] = useState(true)
@@ -473,7 +489,7 @@ export function Messages() {
     >
       <div className="relative z-10 mx-auto max-w-6xl px-3 @container/messages sm:px-4 md:px-6 lg:px-8">
         {/* Header — outside container */}
-        <SilkTextGlow className="mb-6 text-center sm:mb-8 md:mb-10">
+        <SilkTextGlow part="messages:header" className="mb-6 text-center sm:mb-8 md:mb-10">
           <div className="mx-auto mb-5 sm:mb-6 md:mb-7">
             <OutsideDivider />
           </div>
@@ -484,7 +500,7 @@ export function Messages() {
             className={`font-goudy-italic mx-auto mt-4 max-w-2xl px-2 sm:mt-5 md:mt-6 ${sectionType.textRelaxed}`}
             style={{ color: OUTSIDE_TEXT, textShadow: silkBodyShadow }}
           >
-            Share a short note, wish, or prayer for {coupleDisplayName}. Every message becomes part of our story.
+            {t("intro")}
           </p>
           <div className="mt-4 flex items-center justify-center sm:mt-5">
             <span className="h-px w-16 sm:w-24 md:w-32" style={lightLineStyle} />
@@ -492,26 +508,26 @@ export function Messages() {
         </SilkTextGlow>
 
         {/* Form container */}
-        <div className="mb-6 flex justify-center sm:mb-8 md:mb-10">
+        <div data-part="messages:form" className="mb-6 flex justify-center sm:mb-8 md:mb-10">
           <div className="relative w-full max-w-xl">
             <MessageForm onMessageSent={handleMessageSent} />
           </div>
         </div>
 
      
-         <div className="relative mx-auto max-w-4xl pb-2 sm:pb-3">
+         <div data-part="messages:wall" className="relative mx-auto max-w-4xl pb-2 sm:pb-3">
           <SilkTextGlow className="mb-4 text-center sm:mb-6 md:mb-8">
             <h3
               className={`${theSeasons.className} mb-1.5 font-semibold tracking-[0.08em] uppercase sm:mb-2 ${sectionType.subheader}`}
               style={{ color: OUTSIDE_TEXT, textShadow: silkTitleShadow }}
             >
-              Messages from Loved Ones
+              {t("wallTitle")}
             </h3>
             <p
               className={`font-goudy-italic ${sectionType.text}`}
               style={{ color: OUTSIDE_TEXT, textShadow: silkBodyShadow }}
             >
-              Warm words from family and friends
+              {t("wallSubtitle")}
             </p>
             <div className="mt-4 sm:mt-5">
               <OutsideDivider />

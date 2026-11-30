@@ -116,7 +116,7 @@ function CountdownUnit({ value, label }: CountdownUnitProps) {
           className="relative rounded-xl border border-white/80 px-2.5 py-2.5 sm:rounded-2xl sm:px-3.5 sm:py-3.5 md:px-4 md:py-4"
           // Faint navy tint behind each number so it stands out on the peach silk
           style={{
-            background: "rgb(18 22 14 / 45%)",
+            background: "rgb(14 18 22 / 45%)",
             boxShadow: "0 6px 18px -10px rgb(0 0 0 / 55%)",
           }}
         >
@@ -259,7 +259,7 @@ export function Countdown() {
       className="relative overflow-hidden py-10 sm:py-12 md:py-16 lg:py-20"
     >
       {/* Monogram - centered at top */}
-      <div className="relative flex justify-center pt-8 sm:pt-10 md:pt-12 mb-6 sm:mb-8 md:mb-10 z-10">
+      <div data-part="countdown:monogram" className="relative flex justify-center pt-8 sm:pt-10 md:pt-12 mb-6 sm:mb-8 md:mb-10 z-10">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -279,7 +279,7 @@ export function Countdown() {
       </div>
 
       {/* Header */}
-      <div className="relative z-10 mb-6 px-3 text-center sm:mb-8 sm:px-4 md:mb-10">
+      <div data-part="countdown:header" className="relative z-10 mb-6 px-3 text-center sm:mb-8 sm:px-4 md:mb-10">
         <div className="mx-auto mb-4 sm:mb-5">
           <OutsideDivider />
         </div>
@@ -295,7 +295,7 @@ export function Countdown() {
           <div className="max-w-2xl w-full">
 
             {/* Numeric countdown: Days / Hours / Minutes / Seconds */}
-            <div className="mt-2 sm:mt-4 md:mt-6 font-inter">
+            <div data-part="countdown:timer" className="mt-2 sm:mt-4 md:mt-6 font-inter">
               <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6">
                 {/* 2x2 on mobile, 4 in a row from md+ */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 w-full max-w-sm sm:max-w-md md:max-w-xl">
@@ -311,7 +311,7 @@ export function Countdown() {
         </div>
         
             {/* Date Section - Layout matched with hero date block */}
-            <div className="relative sm:rounded-3xl p-6 sm:p-8 md:p-10 mb-6 sm:mb-8">
+            <div data-part="countdown:date" className="relative sm:rounded-3xl p-6 sm:p-8 md:p-10 mb-6 sm:mb-8">
               <div className="w-full max-w-2xl mx-auto">
                 <div
                   className={`${cinzel.className} flex flex-col items-center gap-1.5 font-bold sm:gap-2.5 md:gap-3`}

@@ -7,7 +7,8 @@ import localFont from "next/font/local"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { parseWeddingDate } from "@/lib/wedding-date"
 import Image from "next/image"
-import { InvitePhotoBackdrop, PhotoBackground } from "@/components/loader/invite-photo-backdrop"
+import { InvitePhotoBackdrop } from "@/components/loader/invite-photo-backdrop"
+import { SilkBackdrop } from "@/components/silk-backdrop"
 import { siteConfig as defaultSiteConfig } from "@/content/site"
 import "@/components/loader/loading-screen.css"
 
@@ -25,6 +26,34 @@ const aboveTheBeyond = localFont({
 })
 
 const entryEase = [0.22, 1, 0.36, 1] as const
+const HERO_BG_SLIDE_MS = 6000
+
+/** Photo background for the plain hero (homeHero.backgroundImages): one photo, or a slow cross-fade */
+function HeroPhotoBackground({ images, veil }: { images: string[]; veil: number }) {
+  const reduceMotion = useReducedMotion()
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    if (images.length < 2 || reduceMotion) return
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % images.length), HERO_BG_SLIDE_MS)
+    return () => window.clearInterval(timer)
+  }, [images.length, reduceMotion])
+
+  return (
+    <div className="home-hero-bg-photos" aria-hidden="true">
+      {images.map((src, index) => (
+        <div
+          key={`${index}-${src}`}
+          className="home-hero-bg-photo"
+          data-active={index === active % images.length ? "" : undefined}
+        >
+          <Image src={encodeURI(src)} alt="" fill priority={index === 0} sizes="100vw" className="object-cover" />
+        </div>
+      ))}
+      <div className="home-hero-bg-veil" style={{ opacity: Math.min(1, Math.max(0, veil)) }} />
+    </div>
+  )
+}
 const heroTitleSize = {
   main: "clamp(3.35rem, min(16vw, 18cqi), 8.25rem)",
   script: "clamp(2.55rem, min(12vw, 14cqi), 5.6rem)",
@@ -219,14 +248,12 @@ export function Hero() {
   const cornerDecos = homeHero.decos ?? defaultSiteConfig.homeHero.decos
   const showFrame = homeHero.showFrame ?? defaultSiteConfig.homeHero.showFrame
   const coverVine = homeHero.coverVine ?? defaultSiteConfig.homeHero.coverVine
-  const backgroundPhotos = loading.backgroundPhotos ?? []
-  // Same sliding photo marquee as the loader and envelope (plain mode)
-  const plainPhotos = useMemo(() => backgroundPhotos.map((src) => encodeURI(src)), [backgroundPhotos])
-  const backgroundPhotosDesktop = loading.backgroundPhotosDesktop ?? []
-  const plainPhotosDesktop = useMemo(
-    () => backgroundPhotosDesktop.map((src) => encodeURI(src)),
-    [backgroundPhotosDesktop],
+  // Optional photos behind the hero; none → the plain silk background
+  const heroBackgroundImages = (homeHero.backgroundImages ?? []).filter(
+    (src): src is string => typeof src === "string" && src.trim() !== "",
   )
+  const heroBackgroundVeil = homeHero.backgroundVeil ?? defaultSiteConfig.homeHero.backgroundVeil
+  const backgroundPhotos = loading.backgroundPhotos ?? []
   // Plain mode cover: one natural couple photograph beside the invitation wording
   const coverPhoto = loading.coverPhoto ?? defaultSiteConfig.loadingScreen.coverPhoto
   const coverPhotoAlt = loading.coverPhotoAlt ?? defaultSiteConfig.loadingScreen.coverPhotoAlt
@@ -267,8 +294,13 @@ export function Hero() {
     >
       {isPlain ? (
         <>
-          <PhotoBackground photos={plainPhotos} desktopPhotos={plainPhotosDesktop} />
-          <div className="home-hero-plain-corners" aria-hidden="true">
+          {heroBackgroundImages.length > 0 ? (
+            <HeroPhotoBackground images={heroBackgroundImages} veil={heroBackgroundVeil} />
+          ) : (
+            // Same silk as the loader and envelope — no photos
+            <SilkBackdrop />
+          )}
+          <div data-part="hero:corners" className="home-hero-plain-corners" aria-hidden="true">
             {(
               [
                 { src: cornerDecos.topLeft, pos: "tl", className: "left-0 top-0" },
@@ -305,7 +337,7 @@ export function Hero() {
 
       <div className={`home-hero-content relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 pb-[clamp(1rem,4vh,2rem)] pt-[clamp(6rem,24vw,7.5rem)] sm:pb-[clamp(2.5rem,9vh,5rem)] sm:pt-[clamp(3.75rem,10vw,6rem)] text-center sm:px-8${isPlain && coverPhoto ? " home-hero-content--cover" : ""}`}>
         {isPlain && coverPhoto && (
-          <motion.figure className="home-hero-cover" {...fadeUp(0)}>
+          <motion.figure data-part="hero:cover" className="home-hero-cover" {...fadeUp(0)}>
             <div className="home-hero-cover__frame">
               <Image
                 src={encodeURI(coverPhoto)}
@@ -326,7 +358,7 @@ export function Hero() {
         <div className="home-hero-copy relative flex w-full flex-col items-center">
         {/* Soft frosted mist behind the whole text block — no edges, fades into the photos */}
         <span aria-hidden className="home-hero-mist pointer-events-none" />
-        <motion.h1
+        <motion.h1 data-part="hero:title"
           className="relative mx-auto w-full max-w-full @container text-center"
           style={
             {
@@ -372,14 +404,14 @@ export function Hero() {
           </span>
         </motion.h1>
 
-        <motion.p
+        <motion.p data-part="hero:eyebrow"
           className="home-hero-eyebrow mt-5 text-[clamp(1.05rem,4.6vw,1.4rem)] italic leading-snug sm:mt-6"
           {...fadeUp(0.2)}
         >
           We are getting married
         </motion.p>
 
-        <motion.div className="home-hero-date-block mt-5 flex flex-col items-center sm:mt-6" {...fadeUp(0.28)}>
+        <motion.div data-part="hero:date" className="home-hero-date-block mt-5 flex flex-col items-center sm:mt-6" {...fadeUp(0.28)}>
           <span
             className={`${cinzel.className} home-hero-date-weekday text-[clamp(0.66rem,2.8vw,0.8rem)] font-semibold uppercase tracking-[0.42em]`}
           >
@@ -405,7 +437,7 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <motion.div className="home-hero-meta mt-5 flex flex-col items-center sm:mt-6" {...fadeUp(0.36)}>
+        <motion.div data-part="hero:meta" className="home-hero-meta mt-5 flex flex-col items-center sm:mt-6" {...fadeUp(0.36)}>
           {/* "3:30 in the afternoon" between peach dots, then the venue in title case */}
           <span className="home-hero-meta-time">{ceremonyTimePhrase}</span>
           {arrivalTime && (
@@ -416,7 +448,7 @@ export function Hero() {
         </div>
       </div>
 
-      <motion.div className="home-hero-countdown-bar relative z-10 mt-auto w-full" {...fadeUp(0.42)}>
+      <motion.div data-part="hero:countdown" className="home-hero-countdown-bar relative z-10 mt-auto w-full" {...fadeUp(0.42)}>
         <HeroCountdown />
       </motion.div>
     </section>

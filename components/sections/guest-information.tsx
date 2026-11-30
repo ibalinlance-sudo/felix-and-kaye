@@ -10,19 +10,19 @@ import { cormorantRegular as cormorant } from "@/lib/self-hosted-fonts"
 
 
 // Guest information color palette
-const GUEST_LIGHT = "#D9A08C"   // blush peach
-const GUEST_MEDIUM = "#44413C"   // slate navy
-const GUEST_DARK = "#44413C"    // midnight navy
-const GUEST_BG = "#FFF8F2"      // warm white container background
+const GUEST_LIGHT = "#9DB2C7"   // blush peach
+const GUEST_MEDIUM = "#3E4A5C"   // slate navy
+const GUEST_DARK = "#3E4A5C"    // midnight navy
+const GUEST_BG = "#F8F9FB"      // warm white container background
 
 // Guest attire motif palette (swatches shown in Wedding Attire)
 const GUEST_ATTIRE_PALETTE = [
-  "#44413C",
-  "#44413C",
-  "#B97865",
-  "#D9A08C",
+  "#3E4A5C",
+  "#3E4A5C",
+  "#7F95AB",
+  "#9DB2C7",
   "#FFFFFF",
-  "#FFF8F2",
+  "#F8F9FB",
 ]
 
 export function GuestInformation() {
@@ -240,7 +240,7 @@ export function GuestInformation() {
 
               <div className="rounded-lg sm:rounded-xl p-2.5 sm:p-3 border-2 min-w-0" style={{ borderColor: `${GUEST_LIGHT}99`, backgroundColor: GUEST_BG }}>
                 <p className={`${cormorant.className} text-xs sm:text-sm md:text-base font-semibold mb-1.5 sm:mb-2 flex items-center gap-2`} style={{ color: GUEST_DARK }}>
-                  <span className="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full flex-shrink-0" style={{ backgroundColor: "rgba(68, 65, 60, 0.12)", color: GUEST_DARK }}>
+                  <span className="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full flex-shrink-0" style={{ backgroundColor: "rgba(62, 74, 92, 0.12)", color: GUEST_DARK }}>
                     <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </span>
                   Quick Tips
