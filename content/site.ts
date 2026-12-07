@@ -310,6 +310,14 @@ const COUPLE_PHOTOS = Array.from(
   (_, i) => `/mobile-background/couple (${i + 1}).webp`,
 )
 
+// Gallery section + /gallery page — the photos in /public/images
+// (update the count when files are added/removed)
+const GALLERY_PHOTO_COUNT = 8
+const GALLERY_PHOTOS = Array.from(
+  { length: GALLERY_PHOTO_COUNT },
+  (_, i) => `/images/couples (${i + 1}).jpeg`,
+)
+
 // Portraits for the envelope reveal + the main cover photo (soft natural light, no heavy filters)
 const COUPLE_PORTRAITS = {
   groom: "", // left photo in the envelope ("" = none — plain invitation without photos)
@@ -808,9 +816,9 @@ chapters: [
       label: "Gallery", // top bar, beside the couple's names
       emptyText: "No images to display.",
     },
-    // Uses COUPLE_PHOTOS; replace with your own list if the gallery should differ.
+    // Uses GALLERY_PHOTOS (/public/images); replace with your own list if the gallery should differ.
     // text → caption used as the photo's description
-    images: COUPLE_PHOTOS.map((image, i) => ({ image, text: `${COUPLE_LABEL}, photo ${i + 1}` })),
+    images: GALLERY_PHOTOS.map((image, i) => ({ image, text: `${COUPLE_LABEL}, photo ${i + 1}` })),
   },
 
   // Event details section (components/sections/details.tsx)

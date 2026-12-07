@@ -274,6 +274,9 @@ export function Hero() {
     siteConfig.ceremony.time ?? siteConfig.wedding.time,
   )
   const arrivalTime = (siteConfig.ceremony.guestsTime ?? "").trim()
+  // Couple names from content/site.ts → couple (nicknames, falling back to full names)
+  const groomName = (siteConfig.couple.groomNickname || siteConfig.couple.groom || "").trim()
+  const brideName = (siteConfig.couple.brideNickname || siteConfig.couple.bride || "").trim()
   const ceremonyName = toTitleCase(siteConfig.ceremony.location || siteConfig.wedding.venue || "")
 
   const fadeUp = (delay: number) => {
@@ -411,7 +414,19 @@ export function Hero() {
           We are getting married
         </motion.p>
 
-        <motion.div data-part="hero:date" className="home-hero-date-block mt-5 flex flex-col items-center sm:mt-6" {...fadeUp(0.28)}>
+        {groomName && brideName && (
+          <motion.p
+            data-part="hero:names"
+            className="home-hero-names mt-4 flex flex-wrap items-baseline justify-center gap-x-[0.35em] sm:mt-5"
+            {...fadeUp(0.24)}
+          >
+            <span className={`${aboveTheBeyond.className} home-hero-names-name`}>{groomName}</span>
+            <span className={`${cinzel.className} home-hero-names-amp`} aria-label="and">&amp;</span>
+            <span className={`${aboveTheBeyond.className} home-hero-names-name`}>{brideName}</span>
+          </motion.p>
+        )}
+
+        <motion.div data-part="hero:date" className="home-hero-date-block mt-7 flex flex-col items-center sm:mt-8" {...fadeUp(0.28)}>
           <span
             className={`${cinzel.className} home-hero-date-weekday text-[clamp(0.66rem,2.8vw,0.8rem)] font-semibold uppercase tracking-[0.42em]`}
           >
@@ -437,7 +452,7 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <motion.div data-part="hero:meta" className="home-hero-meta mt-5 flex flex-col items-center sm:mt-6" {...fadeUp(0.36)}>
+        <motion.div data-part="hero:meta" className="home-hero-meta mt-6 flex flex-col items-center sm:mt-7" {...fadeUp(0.36)}>
           {/* "3:30 in the afternoon" between peach dots, then the venue in title case */}
           <span className="home-hero-meta-time">{ceremonyTimePhrase}</span>
           {arrivalTime && (

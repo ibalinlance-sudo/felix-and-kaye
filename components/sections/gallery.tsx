@@ -14,6 +14,7 @@ import { TintedDeco } from "@/components/tinted-deco"
 import { DecoCorners } from "@/components/deco-corners"
 import { HEART_PATH } from "@/components/rising-hearts"
 import { IvoryBackdrop, ivorySectionStyle } from "@/components/ivory-backdrop"
+import { siteConfig as defaultSiteConfig } from "@/content/site"
 
 
 const theSeasons = localFont({
@@ -341,7 +342,9 @@ function MobileInfiniteCarousel({
 
 export function Gallery() {
   const { gallery } = useSiteConfig()
-  const galleryItems: GalleryItem[] = gallery.images.slice(0, GALLERY_PREVIEW_COUNT)
+  // Always the photos in /public/images (content/site.ts → GALLERY_PHOTOS). The dashboard's saved
+  // gallery list is ignored here: it still points at old /mobile-background files that no longer exist.
+  const galleryItems: GalleryItem[] = defaultSiteConfig.gallery.images.slice(0, GALLERY_PREVIEW_COUNT)
   const decos = gallery.decos
 
   // Index of the photo open in the lightbox (null = closed)
