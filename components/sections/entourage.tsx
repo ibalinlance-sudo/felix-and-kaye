@@ -776,8 +776,8 @@ export function Entourage({ sponsorsList }: { sponsorsList?: SponsorsList } = {}
       if (!category || category === "Other") {
         return
       }
-      // Maid / Matron of Honor are hidden on this invitation
-      if (category === "Maid of Honor" || category === "Matron of Honor") {
+      // Matron of Honor is hidden on this invitation
+      if (category === "Matron of Honor") {
         return
       }
       if (!grouped[category]) {
