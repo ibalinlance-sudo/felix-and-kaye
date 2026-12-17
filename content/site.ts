@@ -1453,8 +1453,8 @@ chapters: [
     saveQrLabel: "Save QR",
     zoomNote: "Open your banking or e-wallet app, choose “Scan QR”, and scan this code — or save it and upload it from your gallery.",
     accounts: [
-      { show: true, label: "GCash", accountName: "BE*****T D.", accountNumber: "0909 906 ****", qr: "/QR/Gcash.jpg" },
-      { show: true, label: "BPI", accountName: "VV", accountNumber: "**** **** **** **006", qr: "/QR/BPI.jpg" },
+      { show: true, label: "GCash", accountName: "KA**A KA*E B.", accountNumber: "", qr: "/QR/newGcash.png" },
+      { show: true, label: "Chinabank", accountName: "KALEX ACCNT", accountNumber: "********5198", qr: "/QR/ChinaBank.png" },
     ] as { show: boolean; label: string; accountName: string; accountNumber: string; qr: string }[],
     // Leave any path "" to hide that decoration
     decos: { ...SECTION_DECOS },

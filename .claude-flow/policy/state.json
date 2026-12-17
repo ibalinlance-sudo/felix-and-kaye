@@ -645,10 +645,50 @@
         "policyHash": "sha256:00b63b2f746eb8b9095bbd5e1dbae4ddd74fd92a6740b72f59f4069fbfda4737"
       },
       "hash": "sha256:71ae3f39dd06854c2dd5fdf980ac3b2b423127b4712468b43ebfd7803ae0dff0"
+    },
+    {
+      "payload": {
+        "receiptId": "sha256:7dd058513c8775dce4b2a9ea9d8b1478953e2f9ac7c2d2436871bc896b7d3cc5",
+        "previousReceiptHash": "sha256:71ae3f39dd06854c2dd5fdf980ac3b2b423127b4712468b43ebfd7803ae0dff0",
+        "sequence": 16,
+        "issuedAt": 1796651892533,
+        "request": {
+          "identity": {
+            "id": "legacy-cli",
+            "type": "legacy"
+          },
+          "action": {
+            "type": "mcp.tool.call",
+            "resource": "hooks_intelligence_verified-ingest",
+            "tool": "hooks_intelligence_verified-ingest",
+            "server": "ruflo",
+            "network": false,
+            "destructive": false
+          },
+          "context": {
+            "metadata": {
+              "inputDigest": "sha256:b72ed13cb525af2592de7b88e763277fa14592edc468666510c59a8cf02dd505"
+            },
+            "now": 1796651892533
+          },
+          "requestId": "55b5a90e-c115-4c98-b0d1-81e06c504363"
+        },
+        "decision": {
+          "requestId": "55b5a90e-c115-4c98-b0d1-81e06c504363",
+          "outcome": "allowed",
+          "enforcedOutcome": "allowed",
+          "mode": "legacy",
+          "reason": "legacy-default-allow",
+          "matchedRules": [],
+          "obligations": []
+        },
+        "policyHash": "sha256:00b63b2f746eb8b9095bbd5e1dbae4ddd74fd92a6740b72f59f4069fbfda4737"
+      },
+      "hash": "sha256:b7b187c3f81ef5ba52667e08c99c349ebe02fcb6ffe62d88ea60ee28e24ef86c"
     }
   ],
   "migratedAt": 1794916713348,
   "migratedFrom": "pre-ADR-324; capabilities=.swarm/memory.db",
-  "ledgerLength": 16,
-  "ledgerHead": "sha256:71ae3f39dd06854c2dd5fdf980ac3b2b423127b4712468b43ebfd7803ae0dff0"
+  "ledgerLength": 17,
+  "ledgerHead": "sha256:b7b187c3f81ef5ba52667e08c99c349ebe02fcb6ffe62d88ea60ee28e24ef86c"
 }
